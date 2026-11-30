@@ -30,10 +30,16 @@ gcloud storage buckets add-iam-policy-binding "gs://$BUCKET" \
   --member "serviceAccount:$SA" --role roles/storage.objectAdmin >/dev/null
 
 # One instance at most: the daily counts live in one place, and costs stay bounded
+# Hosts the MCP endpoint (/mcp) answers: the service's Cloud Run addresses (known once it exists) and any custom
+# domain given in CITELUME_PUBLIC_HOSTS (semicolon-separated). On a first deploy, run the script twice.
+URLS="$(gcloud run services describe "$SERVICE" --project "$PROJECT" --region "$REGION" \
+  --format='value(metadata.annotations."run.googleapis.com/urls")' 2>/dev/null || true)"
+HOSTS="$(echo "$URLS" | tr -d '[]" ' | tr ',' '\n' | sed 's#https://##' | grep -v '^$' | paste -sd';' - || true)"
+[ -n "${CITELUME_PUBLIC_HOSTS:-}" ] && HOSTS="${HOSTS:+$HOSTS;}$CITELUME_PUBLIC_HOSTS"
 gcloud run deploy "$SERVICE" --source . --project "$PROJECT" --region "$REGION" \
   --allow-unauthenticated --cpu 1 --memory 2Gi --min-instances 0 --max-instances 1 \
   --concurrency 20 --timeout 1800 --execution-environment gen2 \
-  --set-env-vars CITELUME_DEMO=1,DEMO_STATE_DIR=/data,DEMO_PROXY_HOPS=1 \
+  --set-env-vars "CITELUME_DEMO=1,DEMO_STATE_DIR=/data,DEMO_PROXY_HOPS=1,CITELUME_PUBLIC_HOSTS=${HOSTS}" \
   --set-secrets DEMO_OPENROUTER_API_KEY=demo-openrouter-key:latest,DEMO_S2_API_KEY=demo-s2-key:latest,DEMO_OPENALEX_API_KEY=demo-openalex-key:latest \
   --add-volume name=usage,type=cloud-storage,bucket="$BUCKET" --add-volume-mount volume=usage,mount-path=/data
 

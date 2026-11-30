@@ -82,6 +82,8 @@ from services.search_counts import preview_searches
 from services.study_limits import ceiling, estimate_minutes, resolve_study_limit, selection_method
 from services import demo_mode
 from services import gap_map
+from contextlib import asynccontextmanager
+from mcp_server import mcp as mcp_server, transport_security as mcp_transport_security
 from services.clinicaltrials_client import search_clinicaltrials
 from services.openalex_client import search_openalex
 from services.broadening import broaden_suggestions
@@ -167,11 +169,26 @@ if not isinstance(sys.stdout, _RedactingStream):
 logging.getLogger("uvicorn.access").addFilter(_AccessLogFilter())
 
 
+# The MCP endpoint for chat apps (mcp_server.py): JSON responses, no server-side sessions, so it runs behind Cloud
+# Run's single instance like the rest of the API
+_mcp_http = mcp_server.streamable_http_app(streamable_http_path="/mcp", json_response=True, stateless_http=True,
+                                           transport_security=mcp_transport_security())
+
+
+@asynccontextmanager
+async def _lifespan(_app):
+    async with mcp_server.session_manager.run():
+        yield
+
+
 app = FastAPI(
     title="CiteLume API",
     description="Universal, Domain-Adaptive, Evidence-Grounded Literature Research Engine",
     version="2.0.0",
+    lifespan=_lifespan,
 )
+# Before the page's static files, which are mounted at "/" last
+app.router.routes.extend(_mcp_http.routes)
 
 app.add_middleware(
     CORSMiddleware,

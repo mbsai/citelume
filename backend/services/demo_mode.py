@@ -58,6 +58,10 @@ def demo_limits() -> Dict[str, int]:
         # An evidence gap map runs a few hundred database queries on the shared literature keys, so it has its
         # own allowance whatever LLM key the visitor brings (it uses no model)
         "gap_map": _env_int("DEMO_GAP_MAP_PER_DAY", 1),
+        # Chat apps (the /mcp endpoint) call from their own servers, so their use is counted for all of them
+        # together, per UTC day (mcp_server.py)
+        "mcp_search": _env_int("DEMO_MCP_SEARCHES_PER_DAY", 100),
+        "mcp_gap_map": _env_int("DEMO_MCP_GAP_MAPS_PER_DAY", 10),
         "own_key": _env_int("DEMO_OWN_KEY_PER_DAY", 30),
     }
 
