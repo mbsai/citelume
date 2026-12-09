@@ -228,14 +228,28 @@ def _paragraphs(text: str, style) -> list:
     return out
 
 
+def _share(n: int, pct: int, counted: str) -> str:
+    """One direction's share: the study count and its percentage (percentage only in older saved results)."""
+    return f"{n} ({pct}%)" if counted else f"{pct}%"
+
+
+def _agreement_heading(c) -> str:
+    """The direction decided by the counts, with the overall reading under it when that says something else."""
+    if not c.direction:
+        return _clean(c.consensus_verdict or "Synthesised")
+    reading = c.consensus_verdict if c.consensus_verdict and c.consensus_verdict.strip().lower() != c.direction.lower() else ""
+    return _clean(c.direction) + (f"<br/><font size=7>Overall reading: {_clean(reading)}</font>" if reading else "")
+
+
 def _agreement_table(req: ExportRequest, st: dict) -> Table:
     c = req.consensus
     data = [
-        [Paragraph("Verdict", st["cellh"]), Paragraph("Supporting", st["cellh"]), Paragraph("Mixed", st["cellh"]),
-         Paragraph("Contradicting", st["cellh"])],
-        [Paragraph(_clean(c.consensus_verdict or "Synthesised"), st["cell"]),
-         Paragraph(f"{c.supporting_pct}%", st["cell"]), Paragraph(f"{c.mixed_pct}%", st["cell"]),
-         Paragraph(f"{c.contradicting_pct}%", st["cell"])],
+        [Paragraph("Direction of effect" if c.direction else "Verdict", st["cellh"]), Paragraph("Supporting", st["cellh"]),
+         Paragraph("Mixed", st["cellh"]), Paragraph("Contradicting", st["cellh"])],
+        [Paragraph(_agreement_heading(c), st["cell"]),
+         Paragraph(_share(c.supporting_n, c.supporting_pct, c.direction), st["cell"]),
+         Paragraph(_share(c.mixed_n, c.mixed_pct, c.direction), st["cell"]),
+         Paragraph(_share(c.contradicting_n, c.contradicting_pct, c.direction), st["cell"])],
     ]
     t = Table(data, colWidths=[PORTRAIT_W * 0.46] + [PORTRAIT_W * 0.18] * 3)
     t.setStyle(_table_style())

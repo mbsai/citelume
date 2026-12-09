@@ -300,8 +300,6 @@ export default function App() {
   // A guided review's built corpus, waiting for the choice of how many studies to analyse
   const [pendingCorpus, setPendingCorpus] = useState(null);
   const [activeTab, setActiveTab] = useState('synthesis');
-  // Search options (field, review type, sources) fold away once results are on screen
-  const [optionsOpen, setOptionsOpen] = useState(true);
   // Search history panel: open on wide screens until a result is on screen, so the results get the full width
   const [historyOpen, setHistoryOpen] = useState(() => typeof window !== 'undefined' && window.innerWidth >= 1024);
   // The sticky header's height (it grows with the results tab strip), shared with the history panel's sticky offset
@@ -363,7 +361,8 @@ export default function App() {
           parsed.config_version = CONFIG_VERSION;
           localStorage.setItem('citelume_config', JSON.stringify(parsed));
         }
-        setConfig((prev) => ({ ...prev, ...parsed }));
+        // Open-access full text is always read when it exists, whatever an older saved setting says
+        setConfig((prev) => ({ ...prev, ...parsed, enable_fulltext: true }));
       }
       const savedHist = localStorage.getItem('citelume_history');
       if (savedHist) {
@@ -472,7 +471,6 @@ export default function App() {
     setResult(data);
     setHistoryOpen(false); // a new result gets the full width; reopening a saved one leaves the panel as it is
     setActiveTab('synthesis');
-    setOptionsOpen(false);
     scrollToResults();
     const entryId = `hist_${Date.now()}`;
     const newEntry = {
@@ -591,7 +589,6 @@ export default function App() {
     setActiveHistoryId(item.id);
     setError('');
     setActiveTab('synthesis');
-    setOptionsOpen(false);
     scrollToResults();
   };
 
@@ -677,16 +674,28 @@ export default function App() {
     });
   };
 
-  const SOURCES = [
-    ['enable_pubmed', 'PubMed'],
-    ['enable_arxiv', 'arXiv'],
-    ['enable_biorxiv', 'bioRxiv and medRxiv'],
-    ['enable_s2', 'Semantic Scholar'],
-    ['enable_openalex', 'OpenAlex'],
-    ['enable_clinicaltrials', 'ClinicalTrials.gov'],
-    ['enable_hf', 'Hugging Face'],
-    ['enable_fulltext', 'Open-access full text'],
+  // The databases a search can use (open-access full text is always read where available, so it is not an option)
+  const DATABASES = [
+    ['enable_pubmed', 'PubMed', 'Biomedical literature (MEDLINE)'],
+    ['enable_arxiv', 'arXiv', 'Preprints in physics, mathematics, computer science and quantitative biology'],
+    ['enable_biorxiv', 'bioRxiv and medRxiv', 'Biology and health preprints'],
+    ['enable_s2', 'Semantic Scholar', 'Cross-discipline literature with citation counts'],
+    ['enable_openalex', 'OpenAlex', 'Open catalogue of scholarly works'],
+    ['enable_clinicaltrials', 'ClinicalTrials.gov', 'Trial registry records'],
+    ['enable_hf', 'Hugging Face', 'Related models and datasets'],
   ];
+  const setSource = (fieldKey, checked) =>
+    setConfig((prev) => {
+      const next = { ...prev, [fieldKey]: checked };
+      localStorage.setItem('citelume_config', JSON.stringify(next));
+      return next;
+    });
+  const setSources = (checked) =>
+    setConfig((prev) => {
+      const next = { ...prev, ...Object.fromEntries(DATABASES.map(([k]) => [k, checked])) };
+      localStorage.setItem('citelume_config', JSON.stringify(next));
+      return next;
+    });
   const MODES = [
     ['standard', 'zap', 'Quick answer', 'up to 20 studies', 'Quick'],
     ['deep_research', 'compass', 'Guided review', 'up to 60 studies', 'Guided'],
@@ -844,7 +853,7 @@ export default function App() {
               />
               <button
                 type="submit"
-                disabled={loading || deepBlocked}
+                disabled={loading || deepBlocked || (mode !== 'gap_map' && DATABASES.every(([k]) => !config[k]))}
                 title={deepBlocked ? 'The guided review needs a larger model - see the note below, or tick "Run anyway"' : undefined}
                 className="h-11 px-5 rounded-lg bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] disabled:opacity-60 text-white font-medium text-sm transition-[background-color,transform] shrink-0"
               >
@@ -898,38 +907,6 @@ export default function App() {
                 Set the purpose, the parts of the question and the eligibility criteria before searching
               </span>
 
-              {result && (
-                <button
-                  type="button"
-                  onClick={() => setOptionsOpen((o) => !o)}
-                  aria-expanded={optionsOpen}
-                  className="h-8 px-2 rounded-md inline-flex items-center gap-1 text-[13px] text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
-                >
-                  {optionsOpen ? 'Hide search options' : 'Search options'}
-                  <Icon name="chevronDown" size={14} className={`transition-transform ${optionsOpen ? 'rotate-180' : ''}`} />
-                </button>
-              )}
-              {!optionsOpen && (
-                <p className="w-full text-xs text-slate-500">
-                  Field: {(DOMAIN_OPTIONS.find(([v]) => v === domain) || DOMAIN_OPTIONS[0])[1]} · Sources:{' '}
-                  {SOURCES.filter(([k]) => k !== 'enable_fulltext' && config[k]).map(([, l]) => l).join(', ') || 'none'}
-                  {config.enable_fulltext ? ' · open full text on' : ''}
-                </p>
-              )}
-              {optionsOpen && (<>
-              <label className="w-full flex flex-wrap items-center gap-2 text-[13px]">
-                <span className="text-slate-500 w-16 shrink-0">Field</span>
-                <select
-                  value={domain}
-                  onChange={(e) => setDomain(e.target.value)}
-                  className="h-8 max-w-full bg-white border border-slate-300 rounded-md px-2 text-[13px] text-slate-800"
-                >
-                  {DOMAIN_OPTIONS.map(([val, label]) => (
-                    <option key={val || 'auto'} value={val}>{label}</option>
-                  ))}
-                </select>
-              </label>
-
               {mode === 'deep_research' && (
                 <DeepResearchModelNote
                   model={demo.demo && !config.llm_api_key ? demo.default_model : config.llm_model}
@@ -939,43 +916,81 @@ export default function App() {
                   onOverride={setDeepOverride}
                 />
               )}
+            </div>
 
-              {/* Sources to search (a gap map always counts in PubMed and OpenAlex) */}
-              {mode !== 'gap_map' && (
-                <fieldset className="w-full flex flex-wrap items-center gap-2 text-[13px]">
-                  <legend className="sr-only">Sources</legend>
-                  <span className="text-slate-500 w-16 shrink-0" aria-hidden="true">Sources</span>
-                  {SOURCES.map(([fieldKey, label]) => {
-                    const enabled = !!config[fieldKey];
-                    return (
-                      <label
-                        key={fieldKey}
-                        className={`inline-flex items-center gap-2 h-8 px-2.5 rounded-md border cursor-pointer select-none transition-colors ${
-                          enabled
-                            ? 'bg-white border-slate-300 text-slate-800'
-                            : 'bg-slate-50 border-slate-200 text-slate-400 hover:text-slate-600'
-                        }`}
+            {/* Where to search: always on screen, since the databases chosen decide what can be found */}
+            <div className="pt-4 border-t border-slate-200 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h2 className="text-sm font-semibold text-slate-900">Databases to search</h2>
+                  {mode !== 'gap_map' && (
+                    <>
+                      <span className="font-mono text-xs text-slate-500 tabular">
+                        {DATABASES.filter(([k]) => config[k]).length} of {DATABASES.length} selected
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setSources(DATABASES.every(([k]) => config[k]) ? false : true)}
+                        className="text-xs text-indigo-700 hover:text-indigo-900 underline-offset-2 hover:underline"
                       >
-                        <input
-                          type="checkbox"
-                          checked={enabled}
-                          onChange={(e) => {
-                            const checked = e.target.checked;
-                            setConfig((prev) => {
-                              const next = { ...prev, [fieldKey]: checked };
-                              localStorage.setItem('citelume_config', JSON.stringify(next));
-                              return next;
-                            });
-                          }}
-                          className="accent-indigo-600 cursor-pointer"
-                        />
-                        <span>{label}</span>
-                      </label>
-                    );
-                  })}
-                </fieldset>
+                        {DATABASES.every(([k]) => config[k]) ? 'Clear all' : 'Select all'}
+                      </button>
+                    </>
+                  )}
+                </div>
+                <label className="flex items-center gap-2 text-[13px]">
+                  <span className="text-slate-500">Field</span>
+                  <select
+                    value={domain}
+                    onChange={(e) => setDomain(e.target.value)}
+                    className="h-8 max-w-[220px] bg-white border border-slate-300 rounded-md px-2 text-[13px] text-slate-800"
+                  >
+                    {DOMAIN_OPTIONS.map(([val, label]) => (
+                      <option key={val || 'auto'} value={val}>{label}</option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
+              {mode === 'gap_map' ? (
+                <p className="text-[13px] text-slate-600">
+                  An evidence gap map always counts records in PubMed and OpenAlex.
+                </p>
+              ) : (
+                <>
+                  <fieldset className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 text-[13px]">
+                    <legend className="sr-only">Databases to search</legend>
+                    {DATABASES.map(([fieldKey, label, note]) => {
+                      const enabled = !!config[fieldKey];
+                      return (
+                        <label
+                          key={fieldKey}
+                          title={note}
+                          className={`inline-flex items-center gap-2 min-h-9 px-3 py-1.5 rounded-lg border cursor-pointer select-none transition-colors ${
+                            enabled
+                              ? 'bg-indigo-50 border-indigo-200 text-slate-900'
+                              : 'bg-white border-slate-200 text-slate-500 hover:border-slate-300 hover:text-slate-700'
+                          }`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={enabled}
+                            onChange={(e) => setSource(fieldKey, e.target.checked)}
+                            className="accent-indigo-600 cursor-pointer"
+                          />
+                          <span className="leading-tight">{label}</span>
+                        </label>
+                      );
+                    })}
+                  </fieldset>
+                  {DATABASES.every(([k]) => !config[k]) && (
+                    <p className="text-xs text-amber-700">Select at least one database to search.</p>
+                  )}
+                  <p className="text-xs text-slate-500">
+                    Open-access full text is read for every study where it is available; the rest are read from abstracts.
+                  </p>
+                </>
               )}
-              </>)}
             </div>
           </form>
 

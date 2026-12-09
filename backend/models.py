@@ -1357,6 +1357,16 @@ class ConsensusBreakdown(BaseModel):
     mixed_pct: int = 0
     contradicting_pct: int = 0
     total_evaluated: int = 0
+    # Studies counted in each direction of effect (the percentages above are these counts, summing to 100)
+    supporting_n: int = 0
+    mixed_n: int = 0
+    contradicting_n: int = 0
+    # The meter's heading, decided by the counts alone (synthesis_engine.agreement_meter), so it cannot contradict
+    # the bar. Empty in results saved before it existed.
+    direction: str = ""
+    # The overall reading of the evidence (the model's verdict, or the rule-based one without a model). It may
+    # differ from the direction: every study can support its own risk factor while the answer to "what is the
+    # main cause" stays mixed.
     consensus_verdict: str = ""
     consensus_summary: str = ""
 

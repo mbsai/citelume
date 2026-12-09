@@ -1148,6 +1148,7 @@ async def generate_synthesis_and_extractions(
             mixed_pct=0,
             contradicting_pct=0,
             total_evaluated=0,
+            direction=agreement_direction(0, 0, 0),
             consensus_verdict="Insufficient Evidence",
             consensus_summary="No matching papers were returned from the enabled sources.",
         )
@@ -1572,29 +1573,60 @@ async def generate_synthesis_and_extractions(
     )
     set_last_synthesis_package(pkg)
 
-    # Agreement meter: on-topic studies with a direction of effect only
-    rated = [p for p in synth_papers if p.stance in ("supporting", "mixed", "contradicting")]
-    total_eval = len(rated)
-    sup_count = sum(1 for p in rated if p.stance == "supporting")
-    mix_count = sum(1 for p in rated if p.stance == "mixed")
-    con_count = sum(1 for p in rated if p.stance == "contradicting")
-
-    sup_pct = round((sup_count / total_eval) * 100) if total_eval else 0
-    mix_pct = round((mix_count / total_eval) * 100) if total_eval else 0
-    con_pct = max(0, 100 - sup_pct - mix_pct) if total_eval else 0
-
-    consensus = ConsensusBreakdown(
-        supporting_pct=sup_pct,
-        mixed_pct=mix_pct,
-        contradicting_pct=con_pct,
-        total_evaluated=total_eval,
-        consensus_verdict=verdict,
-        consensus_summary=c_summary,
-    )
+    # Agreement meter: on-topic studies with a direction of effect only. Its heading comes from these counts;
+    # the model's (or the rule-based) verdict is kept as the overall reading beside it.
+    meter = agreement_meter([p.stance for p in synth_papers])
+    consensus = ConsensusBreakdown(**meter, consensus_verdict=verdict, consensus_summary=c_summary)
 
     if evidence_task is not None:
         await evidence_task
     return exec_answer, sections_out, consensus, warnings
+
+
+def _percentages(counts: Sequence[int]) -> List[int]:
+    """Whole percentages of the counts that sum to exactly 100 (largest remainder), so a direction with no
+    studies always shows 0% and rounding never moves a point into another direction."""
+    total = sum(counts)
+    if not total:
+        return [0 for _ in counts]
+    raw = [c * 100 / total for c in counts]
+    pcts = [int(r) for r in raw]
+    by_remainder = sorted(range(len(counts)), key=lambda i: (raw[i] - pcts[i], counts[i]), reverse=True)
+    for i in by_remainder[: 100 - sum(pcts)]:
+        pcts[i] += 1
+    return pcts
+
+
+def agreement_direction(supporting: int, mixed: int, contradicting: int) -> str:
+    """The meter's heading, from the counts alone: "Mostly supporting" or "Mostly contradicting" when at least
+    three quarters of the rated studies point one way and at most a tenth the other way, otherwise "Mixed"."""
+    total = supporting + mixed + contradicting
+    if not total:
+        return "No study rated for direction"
+    if supporting >= 0.75 * total and contradicting <= 0.10 * total:
+        return "Mostly supporting"
+    if contradicting >= 0.75 * total and supporting <= 0.10 * total:
+        return "Mostly contradicting"
+    return "Mixed"
+
+
+def agreement_meter(stances: Sequence[Optional[str]]) -> Dict[str, Any]:
+    """Counts, percentages and heading of the agreement meter from each included study's stance. Studies without
+    a direction of effect (off-topic, or no stance) are left out."""
+    sup = sum(1 for s in stances if s == "supporting")
+    mix = sum(1 for s in stances if s == "mixed")
+    con = sum(1 for s in stances if s == "contradicting")
+    sup_pct, mix_pct, con_pct = _percentages([sup, mix, con])
+    return {
+        "supporting_pct": sup_pct,
+        "mixed_pct": mix_pct,
+        "contradicting_pct": con_pct,
+        "total_evaluated": sup + mix + con,
+        "supporting_n": sup,
+        "mixed_n": mix,
+        "contradicting_n": con,
+        "direction": agreement_direction(sup, mix, con),
+    }
 
 
 def _build_deterministic_synthesis(

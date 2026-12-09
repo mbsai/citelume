@@ -359,19 +359,30 @@ export default function SynthesisPanel({ data, onSelectPaper, onRobChange }) {
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-2">
           <h3 className="text-sm font-semibold text-slate-900">
             How the studies agree
-            <span className="ml-2 font-normal text-slate-500">{consensus.consensus_verdict || 'Synthesized'}</span>
+            <span className="ml-2 font-normal text-slate-500">{consensus.direction || consensus.consensus_verdict || 'Synthesized'}</span>
           </h3>
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 tabular">
-          <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-500" />Supporting <span className="font-mono text-slate-900">{consensus.supporting_pct || 0}%</span></span>
-          <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-amber-400" />Mixed <span className="font-mono text-slate-900">{consensus.mixed_pct || 0}%</span></span>
-          <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-rose-500" />Contradicting <span className="font-mono text-slate-900">{consensus.contradicting_pct || 0}%</span></span>
+          <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-500" />Supporting <span className="font-mono text-slate-900">{consensus.supporting_pct || 0}%</span>{consensus.direction ? <span className="font-mono text-slate-400">({consensus.supporting_n || 0})</span> : null}</span>
+          <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-amber-400" />Mixed <span className="font-mono text-slate-900">{consensus.mixed_pct || 0}%</span>{consensus.direction ? <span className="font-mono text-slate-400">({consensus.mixed_n || 0})</span> : null}</span>
+          <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-rose-500" />Contradicting <span className="font-mono text-slate-900">{consensus.contradicting_pct || 0}%</span>{consensus.direction ? <span className="font-mono text-slate-400">({consensus.contradicting_n || 0})</span> : null}</span>
         </div>
         <div className="mt-2 mb-3 w-full h-3 rounded-full overflow-hidden bg-slate-100 flex gap-0.5">
           <div style={{ width: `${consensus.supporting_pct || 0}%` }} className="bg-emerald-500 transition-[width] duration-500" />
           <div style={{ width: `${consensus.mixed_pct || 0}%` }} className="bg-amber-400 transition-[width] duration-500" />
           <div style={{ width: `${consensus.contradicting_pct || 0}%` }} className="bg-rose-500 transition-[width] duration-500" />
         </div>
+        {consensus.direction && consensus.consensus_verdict &&
+          consensus.consensus_verdict.trim().toLowerCase() !== consensus.direction.toLowerCase() && (
+            <p className="mb-2 text-[13px] text-slate-600">
+              <span className="text-slate-500">Overall reading: </span>
+              <span className="font-medium text-slate-800">{consensus.consensus_verdict}</span>
+              <span className="text-slate-400">
+                {' '}· the bar counts each of the {consensus.total_evaluated} rated studies by its own direction of effect;
+                the overall reading judges the answer to the question
+              </span>
+            </p>
+          )}
         {consensus.consensus_summary && (
           <p className="text-sm leading-6 text-slate-600">
             {renderCitedText(consensus.consensus_summary, handleCitationClick)}

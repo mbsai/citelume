@@ -8,6 +8,27 @@ REVIEWS_POLICY = {"default": "excluded in a systematic-style review, included ot
                   "exclude": "excluded"}
 
 
+
+def agreement_lines(c, markdown: bool) -> List[str]:
+    """The agreement meter in an export: its direction with the study counts, then the overall reading of the
+    evidence when it says something different. Results saved before the direction existed keep the old line."""
+    dist = (
+        f"supporting {c.supporting_n} ({c.supporting_pct}%), mixed {c.mixed_n} ({c.mixed_pct}%), "
+        f"contradicting {c.contradicting_n} ({c.contradicting_pct}%) of {c.total_evaluated} studies"
+    )
+    if not c.direction:
+        if markdown:
+            return [f"- **Agreement Verdict:** {c.consensus_verdict or 'Synthesized'} "
+                    f"(Supporting: {c.supporting_pct}% | Mixed: {c.mixed_pct}% | Contradicting: {c.contradicting_pct}%)"]
+        return [f"Agreement Verdict : {c.consensus_verdict}",
+                f"Distribution      : Supporting {c.supporting_pct}% | Mixed {c.mixed_pct}% | Contradicting {c.contradicting_pct}%"]
+    reading = c.consensus_verdict if c.consensus_verdict and c.consensus_verdict.strip().lower() != c.direction.lower() else ""
+    if markdown:
+        return [f"- **Direction of effect:** {c.direction} ({dist})",
+                *([f"- **Overall reading:** {reading}"] if reading else [])]
+    return [f"Direction of effect : {c.direction} ({dist})",
+            *([f"Overall reading     : {reading}"] if reading else [])]
+
 def protocol_lines(protocol: Optional[ReviewProtocol]) -> List[str]:
     """Plain-text lines for the review protocol: what was decided before searching, and by whom."""
     if protocol is None:
@@ -276,8 +297,7 @@ def generate_markdown_report(req: ExportRequest) -> str:
         "---",
         "",
         "## Abstract" if _is_prisma(req) else "## 1. Evidence Agreement & Executive Synthesis",
-        f"- **Agreement Verdict:** {req.consensus.consensus_verdict or 'Synthesized'} "
-        f"(Supporting: {req.consensus.supporting_pct}% | Mixed: {req.consensus.mixed_pct}% | Contradicting: {req.consensus.contradicting_pct}%)",
+        *agreement_lines(req.consensus, markdown=True),
         f"- **Agreement Summary:** {req.consensus.consensus_summary}",
         "",
         req.executive_answer,
@@ -459,8 +479,7 @@ def generate_txt_report(req: ExportRequest) -> str:
         "",
         "EVIDENCE AGREEMENT & EXECUTIVE SYNTHESIS",
         subsep,
-        f"Agreement Verdict : {req.consensus.consensus_verdict}",
-        f"Distribution      : Supporting {req.consensus.supporting_pct}% | Mixed {req.consensus.mixed_pct}% | Contradicting {req.consensus.contradicting_pct}%",
+        *agreement_lines(req.consensus, markdown=False),
         f"Agreement Summary : {req.consensus.consensus_summary}",
         "",
         ("ABSTRACT\n" if _is_prisma(req) else "") + req.executive_answer.replace("**", ""),
