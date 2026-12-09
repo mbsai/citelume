@@ -297,7 +297,7 @@ export default function ApiConfigModal({ isOpen, onClose, config, setConfig }) {
       <div className="bg-white border border-slate-200 rounded-2xl max-w-3xl w-full p-6 shadow-2xl text-slate-800 max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between border-b border-slate-200 pb-4 mb-5">
           <div>
-            <h2 className="text-xl font-bold text-slate-900">API Keys, Local/Custom LLMs & Source Verification</h2>
+            <h2 className="text-xl font-semibold text-slate-900">API Keys, Local/Custom LLMs & Source Verification</h2>
             <p className="text-xs text-slate-500 mt-1">
               Select your preferred LLM provider, customize models, and test connections individually with instant diagnostics.
             </p>
@@ -317,7 +317,7 @@ export default function ApiConfigModal({ isOpen, onClose, config, setConfig }) {
         <div className="mb-6 bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-xs font-bold text-indigo-700 uppercase tracking-wider">
+              <h3 className="text-xs font-semibold text-indigo-700">
                 1. LLM Synthesis Engine (Cloud, OpenRouter, Local Ollama, or Custom Provider)
               </h3>
               <p className="text-[11px] text-slate-500 mt-0.5">
@@ -329,7 +329,7 @@ export default function ApiConfigModal({ isOpen, onClose, config, setConfig }) {
                 type="button"
                 onClick={() => refreshModelsForProvider()}
                 disabled={loadingProviderModels}
-                className="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold transition"
+                className="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold transition-colors"
               >
                 {loadingProviderModels ? '↻ Loading Models...' : '↻ Refresh Models'}
               </button>
@@ -337,7 +337,7 @@ export default function ApiConfigModal({ isOpen, onClose, config, setConfig }) {
                 type="button"
                 onClick={handleTestAndSaveLlm}
                 disabled={testingLlm}
-                className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition"
+                className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition-colors"
               >
                 {testingLlm ? 'Testing...' : `✓ Test Connection (${config.llm_provider.toUpperCase()})`}
               </button>
@@ -477,7 +477,7 @@ export default function ApiConfigModal({ isOpen, onClose, config, setConfig }) {
           {/* Dedicated Custom Model ID Input */}
           <div className="pt-2 bg-white border border-slate-200 rounded-lg p-3 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-1">
-              <label className="block text-xs font-bold text-slate-700">
+              <label className="block text-xs font-semibold text-slate-700">
                 Custom / Unlisted Model ID
               </label>
               <span className="text-[11px] text-slate-500">
@@ -505,7 +505,7 @@ export default function ApiConfigModal({ isOpen, onClose, config, setConfig }) {
                     updateField('llm_model', customModelInput.trim());
                   }
                 }}
-                className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-sm transition whitespace-nowrap"
+                className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-sm transition-colors whitespace-nowrap"
               >
                 Apply Model
               </button>
@@ -515,7 +515,7 @@ export default function ApiConfigModal({ isOpen, onClose, config, setConfig }) {
           {config.llm_provider === 'openrouter' && (
             <div className="bg-white border border-slate-200 rounded-lg p-3 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-1">
-                <label className="block text-xs font-bold text-slate-700">
+                <label className="block text-xs font-semibold text-slate-700">
                   Backup Models (automatic fallback, up to 3)
                 </label>
                 <button
@@ -568,7 +568,7 @@ export default function ApiConfigModal({ isOpen, onClose, config, setConfig }) {
 
         {/* 2. Literature Databases Setup with Individual Test & Save */}
         <div className="mb-6 bg-slate-50 border border-slate-200 rounded-xl p-4">
-          <h3 className="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-3">
+          <h3 className="text-xs font-semibold text-emerald-700 mb-3">
             2. Literature Sources — Individual API Key Test & Save
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -587,7 +587,7 @@ export default function ApiConfigModal({ isOpen, onClose, config, setConfig }) {
                   type="button"
                   onClick={() => handleTestAndSaveSource('pubmed', config.pubmed_api_key)}
                   disabled={sourceTestStatus.pubmed?.loading}
-                  className="px-2.5 py-1 rounded bg-slate-100 hover:bg-emerald-600 text-[11px] font-semibold text-slate-700 hover:text-white border border-slate-300 transition"
+                  className="px-2.5 py-1 rounded bg-slate-100 hover:bg-emerald-600 text-[11px] font-semibold text-slate-700 hover:text-white border border-slate-300 transition-colors"
                 >
                   {sourceTestStatus.pubmed?.loading ? 'Testing...' : '✓ Test & Save'}
                 </button>
@@ -625,7 +625,7 @@ export default function ApiConfigModal({ isOpen, onClose, config, setConfig }) {
                   type="button"
                   onClick={() => handleTestAndSaveSource('s2', config.s2_api_key)}
                   disabled={sourceTestStatus.s2?.loading}
-                  className="px-2.5 py-1 rounded bg-slate-100 hover:bg-emerald-600 text-[11px] font-semibold text-slate-700 hover:text-white border border-slate-300 transition"
+                  className="px-2.5 py-1 rounded bg-slate-100 hover:bg-emerald-600 text-[11px] font-semibold text-slate-700 hover:text-white border border-slate-300 transition-colors"
                 >
                   {sourceTestStatus.s2?.loading ? 'Testing...' : '✓ Test & Save'}
                 </button>
@@ -673,7 +673,7 @@ export default function ApiConfigModal({ isOpen, onClose, config, setConfig }) {
                   type="button"
                   onClick={() => handleTestAndSaveSource('arxiv', '')}
                   disabled={sourceTestStatus.arxiv?.loading}
-                  className="px-2.5 py-1 rounded bg-slate-100 hover:bg-emerald-600 text-[11px] font-semibold text-slate-700 hover:text-white border border-slate-300 transition"
+                  className="px-2.5 py-1 rounded bg-slate-100 hover:bg-emerald-600 text-[11px] font-semibold text-slate-700 hover:text-white border border-slate-300 transition-colors"
                 >
                   {sourceTestStatus.arxiv?.loading ? 'Testing...' : '✓ Test Endpoint'}
                 </button>
@@ -705,7 +705,7 @@ export default function ApiConfigModal({ isOpen, onClose, config, setConfig }) {
                   type="button"
                   onClick={() => handleTestAndSaveSource('biorxiv', '')}
                   disabled={sourceTestStatus.biorxiv?.loading}
-                  className="px-2.5 py-1 rounded bg-slate-100 hover:bg-emerald-600 text-[11px] font-semibold text-slate-700 hover:text-white border border-slate-300 transition"
+                  className="px-2.5 py-1 rounded bg-slate-100 hover:bg-emerald-600 text-[11px] font-semibold text-slate-700 hover:text-white border border-slate-300 transition-colors"
                 >
                   {sourceTestStatus.biorxiv?.loading ? 'Testing...' : '✓ Test Endpoint'}
                 </button>
@@ -727,14 +727,14 @@ export default function ApiConfigModal({ isOpen, onClose, config, setConfig }) {
         {/* 3. Hugging Face Hub Scraper */}
         <div className="mb-2 bg-slate-50 border border-slate-200 rounded-xl p-4">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-xs font-bold text-amber-700 uppercase tracking-wider">
+            <h3 className="text-xs font-semibold text-amber-700">
               3. Hugging Face Hub Integration
             </h3>
             <button
               type="button"
               onClick={() => handleTestAndSaveSource('hf', config.hf_api_key)}
               disabled={sourceTestStatus.hf?.loading}
-              className="px-2.5 py-1 rounded bg-slate-100 hover:bg-emerald-600 text-[11px] font-semibold text-slate-700 hover:text-white border border-slate-300 transition"
+              className="px-2.5 py-1 rounded bg-slate-100 hover:bg-emerald-600 text-[11px] font-semibold text-slate-700 hover:text-white border border-slate-300 transition-colors"
             >
               {sourceTestStatus.hf?.loading ? 'Testing...' : '✓ Test & Save HF Token'}
             </button>

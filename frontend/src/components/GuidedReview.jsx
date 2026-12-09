@@ -82,7 +82,7 @@ function Chips({ items, onRemove, tone = 'indigo' }) {
         >
           {s}
           {onRemove && (
-            <button type="button" aria-label={`Remove ${s}`} onClick={() => onRemove(i)} className="font-bold opacity-60 hover:opacity-100">
+            <button type="button" aria-label={`Remove ${s}`} onClick={() => onRemove(i)} className="font-semibold opacity-60 hover:opacity-100">
               ×
             </button>
           )}
@@ -247,7 +247,7 @@ export default function GuidedReview({ query, domain, config, hasLlm, running, o
     <div className="bg-indigo-50/60 border border-indigo-200 rounded-2xl p-5 space-y-4" aria-label="Guided review set-up">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-base font-bold text-slate-900">Set up the review</h2>
+          <h2 className="text-base font-semibold text-slate-900">Set up the review</h2>
           <p className="text-xs text-slate-600">
             Four decisions before anything is searched. They are saved with the results as the review protocol.
           </p>
@@ -279,7 +279,7 @@ export default function GuidedReview({ query, domain, config, hasLlm, running, o
 
       {step === 1 && (
         <div className={box}>
-          <h3 className="text-sm font-bold text-slate-800">1. What is this review for?</h3>
+          <h3 className="text-sm font-semibold text-slate-800">1. What is this review for?</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
             {PURPOSES.map(([key, title, example]) => (
               <button
@@ -290,7 +290,7 @@ export default function GuidedReview({ query, domain, config, hasLlm, running, o
                   setPurpose(key);
                   propose(key);
                 }}
-                className={`text-left p-3 rounded-lg border transition ${
+                className={`text-left p-3 rounded-lg border transition-colors ${
                   purpose === key ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 hover:border-indigo-300'
                 }`}
               >
@@ -369,7 +369,7 @@ export default function GuidedReview({ query, domain, config, hasLlm, running, o
 
       {step === 2 && protocol && (
         <div className={box}>
-          <h3 className="text-sm font-bold text-slate-800">2. Check each part of the question</h3>
+          <h3 className="text-sm font-semibold text-slate-800">2. Check each part of the question</h3>
           <p className="text-xs text-slate-600">
             Every included study must mention each concept (or one of its synonyms) in its title or abstract. Tick
             the main topic. Comparisons are recorded but not searched for.
@@ -423,7 +423,7 @@ export default function GuidedReview({ query, domain, config, hasLlm, running, o
           </div>
 
           <div className="space-y-1">
-            <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wide">Populations and places</h4>
+            <h4 className="text-xs font-semibold text-slate-700">Populations and places</h4>
             <p className="text-xs text-slate-600">Every included study must name one of these spellings.</p>
             {protocol.populations_and_places.map((c, i) => (
               <div key={i} className="flex flex-wrap items-center gap-2">
@@ -472,7 +472,7 @@ export default function GuidedReview({ query, domain, config, hasLlm, running, o
           </div>
 
           <div className="space-y-1">
-            <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wide">Aspects searched separately</h4>
+            <h4 className="text-xs font-semibold text-slate-700">Aspects searched separately</h4>
             <p className="text-xs text-slate-600">Each gets its own search to widen coverage; studies need not mention them.</p>
             <Chips
               items={protocol.aspects.map((a) => a.label)}
@@ -483,7 +483,7 @@ export default function GuidedReview({ query, domain, config, hasLlm, running, o
 
           {protocol.suggestions.length > 0 && (
             <div className="space-y-1 border-t border-slate-100 pt-2">
-              <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wide">Suggested by the model</h4>
+              <h4 className="text-xs font-semibold text-slate-700">Suggested by the model</h4>
               <p className="text-xs text-slate-600">Nothing here is used unless you add it.</p>
               <div className="flex flex-wrap gap-1.5">
                 {protocol.suggestions.map((s, k) => (
@@ -515,9 +515,9 @@ export default function GuidedReview({ query, domain, config, hasLlm, running, o
 
       {step === 3 && protocol && (
         <div className={box}>
-          <h3 className="text-sm font-bold text-slate-800">3. Which studies are eligible?</h3>
+          <h3 className="text-sm font-semibold text-slate-800">3. Which studies are eligible?</h3>
           <div>
-            <div className="text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">Study designs</div>
+            <div className="text-xs font-semibold text-slate-700 mb-1">Study designs</div>
             <p className="text-xs text-slate-600 mb-1">
               {protocol.eligibility.study_designs.length ? 'Only the ticked designs are eligible.' : 'No design ticked: every design is eligible.'}
             </p>
@@ -541,7 +541,7 @@ export default function GuidedReview({ query, domain, config, hasLlm, running, o
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3 text-sm text-slate-700">
-            <span className="text-xs font-bold text-slate-700 uppercase tracking-wide">Publication years</span>
+            <span className="text-xs font-semibold text-slate-700">Publication years</span>
             <input
               type="number"
               placeholder="from"
@@ -560,7 +560,7 @@ export default function GuidedReview({ query, domain, config, hasLlm, running, o
             />
           </div>
           <div className="flex flex-wrap items-center gap-3 text-sm text-slate-700">
-            <span className="text-xs font-bold text-slate-700 uppercase tracking-wide">Existing reviews</span>
+            <span className="text-xs font-semibold text-slate-700">Existing reviews</span>
             {[
               ['default', protocol.review_type === 'systematic_prisma' ? 'Exclude and cite in the Discussion (usual)' : 'Include (usual)'],
               ['include', 'Include'],
@@ -594,7 +594,7 @@ export default function GuidedReview({ query, domain, config, hasLlm, running, o
 
       {step === 4 && protocol && (
         <div className={box}>
-          <h3 className="text-sm font-bold text-slate-800">4. Search preview</h3>
+          <h3 className="text-sm font-semibold text-slate-800">4. Search preview</h3>
           {protocol.accepted_defaults && (
             <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
               You accepted the proposed settings without changes; this is recorded with the results.
@@ -641,7 +641,7 @@ export default function GuidedReview({ query, domain, config, hasLlm, running, o
                 <div className="space-y-2 max-h-80 overflow-auto">
                   {preview.facets.map((f) => (
                     <div key={f.facet_code} className="text-[11px] font-mono bg-slate-50 border border-slate-200 rounded p-2 space-y-0.5">
-                      <div className="font-sans font-bold text-slate-700 text-xs">{f.facet_name}</div>
+                      <div className="font-sans font-semibold text-slate-700 text-xs">{f.facet_name}</div>
                       <div><span className="text-blue-700">PubMed:</span> {f.queries.pubmed}</div>
                       <div><span className="text-purple-700">Semantic Scholar:</span> {f.queries.semantic_scholar}</div>
                       <div><span className="text-emerald-700">bioRxiv/medRxiv:</span> {(f.queries.biorxiv_medrxiv || []).join(' | ')}</div>
@@ -655,7 +655,7 @@ export default function GuidedReview({ query, domain, config, hasLlm, running, o
           {preview && preview.imports_allowed && (
             <div className="space-y-3 border-t border-slate-100 pt-3">
               <div>
-                <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wide">Databases you can search yourself (optional)</h4>
+                <h4 className="text-xs font-semibold text-slate-700">Databases you can search yourself (optional)</h4>
                 <p className="text-xs text-slate-600">
                   If you have access, run the same search there, export the results and upload the file. The records
                   join the others and go through the same criteria and ranking.
@@ -717,7 +717,7 @@ export default function GuidedReview({ query, domain, config, hasLlm, running, o
               )}
 
               <div className="space-y-1.5">
-                <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wide">Your own full texts (optional)</h4>
+                <h4 className="text-xs font-semibold text-slate-700">Your own full texts (optional)</h4>
                 <p className="text-xs text-slate-600">
                   PDFs with selectable text (scans cannot be read). A PDF of a study the search found adds its full
                   text; any other PDF is added as a study and still has to meet the criteria, unless you include it

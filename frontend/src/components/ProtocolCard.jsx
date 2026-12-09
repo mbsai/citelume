@@ -32,9 +32,9 @@ const DESIGN_LABELS = {
 };
 
 function Who({ setBy }) {
-  if (setBy === 'user') return <span className="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-indigo-50 border border-indigo-200 text-indigo-700">set by you</span>;
+  if (setBy === 'user') return <span className="ml-1 text-[11px] px-1.5 py-0.5 rounded bg-indigo-50 border border-indigo-200 text-indigo-700">set by you</span>;
   if (setBy === 'suggestion')
-    return <span className="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-800">model suggestion you accepted</span>;
+    return <span className="ml-1 text-[11px] px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-800">model suggestion you accepted</span>;
   return null;
 }
 
@@ -47,7 +47,7 @@ export default function ProtocolCard({ protocol }) {
   return (
     <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-3">
       <div>
-        <h2 className="text-base font-bold text-slate-900">Review Protocol</h2>
+        <h2 className="text-base font-semibold text-slate-900">Review Protocol</h2>
         <p className="text-xs text-slate-500">
           Decided before searching. The searches and the choice of studies followed it, and the same protocol on the
           same records always gives the same studies.

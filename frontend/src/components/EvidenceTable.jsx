@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef } from 'react';
+import Icon from './Icon';
 
 const STANCE_BADGE = {
   supporting: 'bg-emerald-50 text-emerald-700 border-emerald-200',
@@ -16,10 +17,10 @@ const COMPARABILITY_BADGE = {
 };
 
 const STATUS_BADGE = {
-  Reported: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  'Not reported': 'bg-slate-100 text-slate-600 border-slate-200',
-  'Not assessed': 'bg-slate-100 text-slate-500 border-slate-200',
-  'Not applicable': 'bg-purple-50 text-purple-700 border-purple-200',
+  Reported: 'bg-transparent text-emerald-700 border-transparent !px-0',
+  'Not reported': 'bg-transparent text-slate-400 border-transparent !px-0',
+  'Not assessed': 'bg-transparent text-slate-400 border-transparent !px-0',
+  'Not applicable': 'bg-transparent text-slate-500 border-transparent !px-0',
   Unavailable: 'bg-rose-50 text-rose-700 border-rose-200',
   Uncertain: 'bg-amber-50 text-amber-800 border-amber-200',
 };
@@ -182,30 +183,30 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-sm font-bold text-slate-900">
+            <h3 className="text-sm font-semibold text-slate-900">
               Evidence table
             </h3>
             {plan && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                Profile: {plan.primary_domain}
-              </span>
+              <span className="text-xs text-slate-500">Profile: {plan.primary_domain}</span>
             )}
             {validation && (
               <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-                  validation.structural_valid && validation.factual_provenance_valid
-                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                    : 'bg-amber-50 text-amber-800 border-amber-200'
-                }`}
+                className="inline-flex items-center gap-1.5 text-xs text-slate-500"
               >
-                ✓ 4-Layer Provenance & Comparability Verified
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    validation.structural_valid && validation.factual_provenance_valid ? 'bg-emerald-500' : 'bg-amber-500'
+                  }`}
+                />
+                {validation.structural_valid && validation.factual_provenance_valid
+                  ? 'Provenance and comparability checks passed'
+                  : 'Some provenance or comparability checks need review'}
               </span>
             )}
           </div>
-          <p className="text-xs text-slate-500 mt-1">
-            <strong>{papers.length}</strong> studies •{' '}
-            <strong>{evidenceMatrix?.evidence_units?.length || papers.length}</strong> study contributions •{' '}
-            <strong>{totalGranularFindings}</strong> reported results
+          <p className="text-xs text-slate-500 mt-1 font-mono tabular">
+            {papers.length} studies · {evidenceMatrix?.evidence_units?.length || papers.length} study contributions ·{' '}
+            {totalGranularFindings} reported results
           </p>
         </div>
 
@@ -214,41 +215,42 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
           <button
             type="button"
             onClick={() => setShowDomainCols((v) => !v)}
-            className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition ${
-              showDomainCols
-                ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
-                : 'bg-slate-50 text-slate-600 border-slate-200'
-            }`}
+            aria-pressed={showDomainCols}
+            className="h-8 px-2.5 rounded-md text-[13px] text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5"
           >
-            {showDomainCols ? '✓ Adaptive Domain Columns On' : 'Show Adaptive Domain Columns'}
+            <input type="checkbox" readOnly checked={showDomainCols} tabIndex={-1} className="accent-indigo-600 pointer-events-none" />
+            Field-specific columns
           </button>
           <button
             type="button"
             onClick={expandAll}
-            className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition"
+            className="h-8 px-2.5 rounded-md text-[13px] text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5"
           >
-            Expand All Details
+            Expand all
           </button>
           <button
             type="button"
             onClick={collapseAll}
-            className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition"
+            className="h-8 px-2.5 rounded-md text-[13px] text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5"
           >
-            Collapse All
+            Collapse all
           </button>
           <button
             type="button"
             onClick={handleDownloadCsv}
-            className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition"
+            className="h-8 px-2.5 rounded-md text-[13px] text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5"
           >
-            ⬇ Export CSV Matrix
+            <Icon name="download" size={14} className="text-slate-500" />
+            CSV
           </button>
           <button
             type="button"
             onClick={handleDownloadJson}
-            className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-900 text-white transition"
+            className="h-8 px-2.5 rounded-md text-[13px] text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5"
+            title="Export the three-level evidence matrix as JSON"
           >
-            ⬇ Export 3-Level JSON
+            <Icon name="download" size={14} className="text-slate-500" />
+            JSON
           </button>
         </div>
       </div>
@@ -260,15 +262,16 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
             type="text"
             value={filterText}
             onChange={(e) => setFilterText(e.target.value)}
-            placeholder="Filter by study, methodology, dataset, quantitative metric, or excerpt..."
-            className="bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-800 w-72 focus:outline-none focus:border-indigo-500"
+            placeholder="Filter studies, methods, datasets or figures"
+            aria-label="Filter the evidence table"
+            className="h-8 bg-white border border-slate-300 rounded-md px-3 text-[13px] text-slate-800 w-full sm:w-72 focus:outline-none focus:border-indigo-500"
           />
           <select
             value={stanceFilter}
             onChange={(e) => setStanceFilter(e.target.value)}
-            className="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 focus:outline-none focus:border-indigo-500"
+            className="h-8 max-w-full bg-white border border-slate-300 rounded-md px-2 text-[13px] text-slate-700 focus:outline-none focus:border-indigo-500"
           >
-            <option value="all">All Stances ({papers.length})</option>
+            <option value="all">All stances ({papers.length})</option>
             <option value="supporting">Supporting</option>
             <option value="mixed">Mixed / Conditional</option>
             <option value="contradicting">Contradicting</option>
@@ -276,9 +279,9 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
           <select
             value={comparabilityFilter}
             onChange={(e) => setComparabilityFilter(e.target.value)}
-            className="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 focus:outline-none focus:border-indigo-500"
+            className="h-8 max-w-full bg-white border border-slate-300 rounded-md px-2 text-[13px] text-slate-700 focus:outline-none focus:border-indigo-500"
           >
-            <option value="all">All Comparability Classes</option>
+            <option value="all">All comparability classes</option>
             <option value="Directly comparable">Directly comparable</option>
             <option value="Comparable with qualifications">Comparable with qualifications</option>
             <option value="Related but not directly comparable">Related but not directly comparable</option>
@@ -286,70 +289,73 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
           </select>
         </div>
 
-        <span className="text-[11px] text-slate-500">
-          Showing <strong>{filtered.length}</strong> of <strong>{papers.length}</strong> studies (click a row to see the study's record, design and results, with their sources)
+        <span className="text-xs text-slate-500">
+          Showing <span className="font-mono">{filtered.length}</span> of <span className="font-mono">{papers.length}</span>. Select a row for its record, design and results, with their sources
         </span>
       </div>
 
       {/* Main Evidence Matrix Table: the box has its own height, so its sideways scrollbar is always on screen */}
-      <div className="flex items-center justify-end gap-2 text-[11px] text-slate-500">
-        <span className="hidden sm:inline">Scroll sideways with the buttons, Shift + mouse wheel, or the bar at the bottom of the table</span>
+      <div className="flex items-center justify-end gap-2 text-xs text-slate-500">
+        <span className="hidden md:inline">Scroll sideways with these buttons, Shift and the mouse wheel, or the bar under the table</span>
         <button
           type="button"
           onClick={() => scrollSideways(-1)}
-          className="px-2.5 py-1 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold"
+          className="h-8 w-8 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 inline-flex items-center justify-center transition-colors"
           aria-label="Scroll table left"
         >
-          ◀ Left
+          <Icon name="chevronDown" className="rotate-90" />
         </button>
         <button
           type="button"
           onClick={() => scrollSideways(1)}
-          className="px-2.5 py-1 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold"
+          className="h-8 w-8 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 inline-flex items-center justify-center transition-colors"
           aria-label="Scroll table right"
         >
-          Right ▶
+          <Icon name="chevronDown" className="-rotate-90" />
         </button>
       </div>
-      <div ref={scrollBoxRef} className="overflow-auto max-h-[75vh] border border-slate-200 rounded-xl">
-        <table className="w-full text-left border-collapse text-xs">
-          <thead className="sticky top-0 z-10 shadow-sm">
-            <tr className="border-b border-slate-200 text-slate-600 bg-slate-50">
-              <th className="py-2.5 px-3 font-semibold w-14">Ref</th>
-              <th className="py-2.5 px-3 font-semibold min-w-[230px]">
+      <div
+        ref={scrollBoxRef}
+        className="overflow-auto max-h-[calc(100vh-var(--header-h,56px)-96px)] min-h-[320px] border border-slate-200 rounded-lg"
+      >
+        <table className="w-full text-left border-separate border-spacing-0 text-xs">
+          <thead className="sticky top-0 z-20">
+            <tr className="text-slate-500 bg-slate-50 [&>th]:border-b [&>th]:border-slate-200 [&>th]:font-medium">
+              <th className="py-2.5 px-3 w-16 sticky left-0 z-10 bg-slate-50">Ref</th>
+              <th className="py-2.5 px-3 min-w-[220px] md:sticky md:left-16 md:z-10 bg-slate-50 md:shadow-[1px_0_0_#e7e7ea]">
                 Record and access
               </th>
-              <th className="py-2.5 px-3 font-semibold min-w-[160px]">
+              <th className="py-2.5 px-3 min-w-[160px]">
                 Design and methods
               </th>
-              <th className="py-2.5 px-3 font-semibold min-w-[160px]">
+              <th className="py-2.5 px-3 min-w-[160px]">
                 System / Dataset & Scale
               </th>
               {showDomainCols &&
                 domainColumns.slice(0, 2).map((col) => (
                   <th
                     key={col.field_key}
-                    className="py-2.5 px-3 font-semibold min-w-[165px] bg-indigo-50/50 text-indigo-950"
+                    className="py-2.5 px-3 min-w-[165px]"
                     title={col.description}
                   >
                     <div className="flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
                       <span>{col.display_label}</span>
                     </div>
                   </th>
                 ))}
-              <th className="py-2.5 px-3 font-semibold min-w-[250px]">
+              <th className="py-2.5 px-3 min-w-[250px]">
                 Findings and figures, with their sources
               </th>
-              <th className="py-2.5 px-3 font-semibold min-w-[220px]">
+              <th className="py-2.5 px-3 min-w-[220px]">
                 Separated Limitations & Appraisal
               </th>
-              <th className="py-2.5 px-3 font-semibold min-w-[165px]">
+              <th className="py-2.5 px-3 min-w-[165px]">
                 Comparability & Claims
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200">
+          <tbody className="[&>tr>td]:border-b [&>tr>td]:border-slate-200">
             {filtered.map((p) => {
               const rowObj = rowsByCitation[p.citation_index];
               const doc = rowObj?.document;
@@ -365,26 +371,28 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
                 <React.Fragment key={p.id}>
                   <tr
                     onClick={() => toggleRow(p.citation_index)}
-                    className="hover:bg-slate-50/90 transition align-top cursor-pointer"
+                    aria-expanded={isExpanded}
+                    className="group bg-white hover:[&>td]:bg-slate-50 [&>td]:transition-colors align-top cursor-pointer"
                   >
                     {/* Ref & Expand toggle */}
-                    <td className="py-3 px-3 font-mono font-bold text-indigo-600">
-                      <div className="flex flex-col items-start gap-1">
-                        <span>[{p.citation_index}]</span>
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-sans font-medium">
-                          {isExpanded ? '▾ Hide' : '▸ Inspect'}
+                    <td className="py-3 px-3 sticky left-0 bg-white">
+                      <div className="flex flex-col items-start gap-1.5">
+                        <span className="cite-key !m-0">{p.citation_index}</span>
+                        <span className="inline-flex items-center gap-0.5 text-[11px] text-slate-500">
+                          <Icon name="chevronDown" size={14} className={isExpanded ? 'rotate-180' : ''} />
+                          {isExpanded ? 'Hide' : 'Details'}
                         </span>
                       </div>
                     </td>
 
                     {/* Level A: Document & Access Provenance */}
-                    <td className="py-3 px-3">
+                    <td className="py-3 px-3 md:sticky md:left-16 bg-white md:shadow-[1px_0_0_#e7e7ea]">
                       <a
                         href={p.url}
                         target="_blank"
                         rel="noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="font-semibold text-slate-900 hover:text-indigo-600 transition line-clamp-2"
+                        className="font-semibold text-slate-900 hover:text-indigo-600 transition-colors line-clamp-2"
                       >
                         {p.title}
                       </a>
@@ -392,22 +400,20 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
                         {p.authors?.slice(0, 2).join(', ') || 'Unknown'} ({p.year || 'n.d.'})
                       </div>
                       <div className="flex flex-wrap items-center gap-1 mt-1.5">
-                        <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-medium">
-                          {p.source}
-                        </span>
+                        <span className="text-[11px] text-slate-500">{p.source}</span>
                         <span
-                          className={`px-1.5 py-0.5 rounded text-[10px] font-medium border ${
+                          className={`px-1.5 py-0.5 rounded text-[11px] font-medium border ${
                             pubStatus === 'preprint'
                               ? 'bg-amber-50 text-amber-800 border-amber-200'
-                              : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                              : 'bg-slate-50 text-slate-600 border-slate-200'
                           }`}
                         >
                           {pubStatus === 'preprint_with_published_link' ? 'preprint+published' : pubStatus}
                         </span>
                         <span
-                          className={`px-1.5 py-0.5 rounded border text-[10px] ${
+                          className={`px-1.5 py-0.5 rounded border text-[11px] ${
                             accessLevel === 'full_text'
-                              ? 'bg-emerald-50 text-emerald-800 border-emerald-300 font-semibold'
+                              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                               : 'bg-slate-50 text-slate-600 border-slate-200'
                           }`}
                           title={p.full_text_source ? `Read from ${p.full_text_source}` : undefined}
@@ -415,8 +421,8 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
                           Access: {accessLevel === 'full_text' ? 'full text' : accessLevel.replace('_', ' ')}
                         </span>
                         {p.citation_count > 0 && (
-                          <span className="text-[10px] text-amber-700 font-semibold">
-                            ★ {p.citation_count}
+                          <span className="text-[11px] text-slate-500 font-mono" title="Times cited">
+                            cited {p.citation_count}
                           </span>
                         )}
                       </div>
@@ -439,7 +445,7 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
                       </div>
                       <div className="mt-1 flex flex-wrap items-center gap-1">
                         <span
-                          className={`px-1.5 py-0.5 rounded border text-[10px] font-medium ${
+                          className={`px-1.5 py-0.5 rounded border text-[11px] font-medium ${
                             STATUS_BADGE[unit?.sample_reporting_status || p.elicit?.sample_reporting_status || 'Not reported'] ||
                             STATUS_BADGE['Not reported']
                           }`}
@@ -455,10 +461,10 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
                         const val = unit?.domain_specific_fields?.[col.field_key] || 'Not reported';
                         const st = unit?.domain_field_statuses?.[col.field_key] || 'Reported';
                         return (
-                          <td key={col.field_key} className="py-3 px-3 bg-indigo-50/20 text-slate-700">
+                          <td key={col.field_key} className="py-3 px-3 text-slate-700">
                             <div className="text-[11px] text-slate-800 line-clamp-3">{val}</div>
                             <span
-                              className={`inline-block mt-1 px-1.5 py-0.5 rounded border text-[9px] font-semibold ${
+                              className={`inline-block mt-1 px-1.5 py-0.5 rounded border text-[11px] font-semibold ${
                                 STATUS_BADGE[st] || STATUS_BADGE['Reported']
                               }`}
                             >
@@ -475,19 +481,19 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
                       </div>
                       <div className="flex flex-wrap items-center gap-1 mt-1.5">
                         <span
-                          className={`px-1.5 py-0.5 rounded border text-[9px] font-semibold uppercase ${
+                          className={`px-1.5 py-0.5 rounded border text-[11px] font-semibold ${
                             STANCE_BADGE[p.stance] || STANCE_BADGE.supporting
                           }`}
                         >
                           {p.stance}
                         </span>
                         {pf?.quantitative_detail?.analysis_tier && (
-                          <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 text-[9px] font-medium">
+                          <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-medium">
                             {pf.quantitative_detail.analysis_tier.replace(/_/g, ' ')}
                           </span>
                         )}
                         {allResults.length > 1 && (
-                          <span className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[9px] font-bold">
+                          <span className="px-1.5 py-0.5 rounded bg-slate-50 text-slate-700 border border-slate-200 text-[11px] font-semibold">
                             +{allResults.length - 1} more result{allResults.length - 1 > 1 ? 's' : ''}
                           </span>
                         )}
@@ -496,7 +502,7 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
 
                     {/* Separated Limitations & Methodological Appraisal */}
                     <td className="py-3 px-3 text-slate-600">
-                      <div className="text-[10px] font-semibold text-slate-700">
+                      <div className="text-[11px] font-semibold text-slate-700">
                         Author-Reported:
                       </div>
                       <div className="text-[11px] text-slate-600 line-clamp-2 mb-1">
@@ -504,7 +510,7 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
                       </div>
                       {unit?.appraisal?.independent_methodological_concerns?.[0] && (
                         <>
-                          <div className="text-[10px] font-semibold text-amber-800">
+                          <div className="text-[11px] font-semibold text-amber-800">
                             Methodological Appraisal ({
                               { full_text_complete: 'Full text', preliminary_abstract_only: 'Preliminary, abstract only' }[
                                 unit.appraisal.appraisal_completeness
@@ -521,14 +527,14 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
                     {/* Comparability & Section 1 Claim Links */}
                     <td className="py-3 px-3">
                       <span
-                        className={`inline-block px-2 py-0.5 rounded border text-[10px] font-semibold ${
+                        className={`inline-block px-2 py-0.5 rounded border text-[11px] font-semibold ${
                           COMPARABILITY_BADGE[compStatus] || COMPARABILITY_BADGE['Comparable with qualifications']
                         }`}
                       >
                         {compStatus}
                       </span>
                       {unit?.comparability?.comparable_peer_indices?.length > 0 && (
-                        <div className="text-[10px] text-slate-500 mt-1">
+                        <div className="text-[11px] text-slate-500 mt-1">
                           Peers:{' '}
                           {unit.comparability.comparable_peer_indices
                             .slice(0, 4)
@@ -541,7 +547,7 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
                           {unit.linked_claim_ids.map((cid) => (
                             <span
                               key={cid}
-                              className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[9px] font-mono font-semibold"
+                              className="px-1.5 py-0.5 rounded bg-slate-50 text-slate-700 border border-slate-200 text-[11px] font-mono font-semibold"
                             >
                               {cid}
                             </span>
@@ -559,10 +565,10 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
                           {/* Column 1: Level A (Document) + Level B (Study Context & Domain Fields) */}
                           <div className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2.5">
                             <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
-                              <span className="font-bold text-slate-900">
+                              <span className="font-semibold text-slate-900">
                                 Record and study
                               </span>
-                              <span className="text-[10px] font-mono text-slate-500">
+                              <span className="text-[11px] font-mono text-slate-500">
                                 {doc.document_id} / {unit.contribution_id}
                               </span>
                             </div>
@@ -592,7 +598,7 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
 
                             {domainColumns.length > 0 && (
                               <div className="pt-2 border-t border-slate-100 space-y-1.5">
-                                <div className="text-[10px] font-bold uppercase tracking-wider text-indigo-700">
+                                <div className="text-[11px] font-semibold text-indigo-700">
                                   Domain-Adaptive Extracted Fields ({plan?.domain_module_activated})
                                 </div>
                                 {domainColumns.map((col) => {
@@ -605,7 +611,7 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
                                         <span className="text-slate-700">{fVal}</span>
                                       </div>
                                       <span
-                                        className={`shrink-0 px-1.5 py-0.5 rounded border text-[9px] font-semibold ${
+                                        className={`shrink-0 px-1.5 py-0.5 rounded border text-[11px] font-semibold ${
                                           STATUS_BADGE[fSt] || STATUS_BADGE['Reported']
                                         }`}
                                       >
@@ -621,10 +627,10 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
                           {/* Column 2: Level C Granular Findings (Multi-Result + Verbatim Excerpt + Derived Quantities) */}
                           <div className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2.5">
                             <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
-                              <span className="font-bold text-slate-900">
+                              <span className="font-semibold text-slate-900">
                                 Reported results ({allResults.length})
                               </span>
-                              <span className="text-[10px] text-emerald-700 font-semibold">
+                              <span className="text-[11px] text-emerald-700 font-semibold">
                                 Factual vs. Interpretive Separated
                               </span>
                             </div>
@@ -635,11 +641,11 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
                                   className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1 text-[11px]"
                                 >
                                   <div className="flex items-center justify-between gap-2">
-                                    <span className="font-bold text-indigo-700">
+                                    <span className="font-semibold text-indigo-700">
                                       [{res.result_id}] {res.experiment_or_component_label}
                                     </span>
                                     <span
-                                      className={`px-1.5 py-0.5 rounded border text-[9px] font-semibold ${
+                                      className={`px-1.5 py-0.5 rounded border text-[11px] font-semibold ${
                                         STATUS_BADGE[res.extraction_status] || STATUS_BADGE.Reported
                                       }`}
                                     >
@@ -653,7 +659,7 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
                                     <strong>Verbatim Source Excerpt ({res.provenance?.page_or_span}):</strong> &ldquo;
                                     {res.factual_source_text}&rdquo;
                                   </div>
-                                  <div className="grid grid-cols-2 gap-1 text-[10px] text-slate-600 pt-1">
+                                  <div className="grid grid-cols-2 gap-1 text-[11px] text-slate-600 pt-1">
                                     <div>
                                       <strong>Metric:</strong> {res.quantitative_detail?.metric_type}
                                     </div>
@@ -668,7 +674,7 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
                                     </div>
                                   </div>
                                   {res.quantitative_detail?.derived_quantities?.length > 0 && (
-                                    <div className="pt-1 text-[10px] text-indigo-800 bg-indigo-50/60 p-1.5 rounded">
+                                    <div className="pt-1 text-[11px] text-indigo-800 bg-indigo-50/60 p-1.5 rounded">
                                       <strong>Derived Quantity:</strong>{' '}
                                       {res.quantitative_detail.derived_quantities.map((dq, i) => (
                                         <span key={i}>
@@ -677,7 +683,7 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
                                       ))}
                                     </div>
                                   )}
-                                  <div className="text-[10px] text-slate-500">
+                                  <div className="text-[11px] text-slate-500">
                                     <strong>Analytical Interpretation:</strong> {res.llm_interpretation}
                                   </div>
                                 </div>
@@ -688,10 +694,10 @@ export default function EvidenceTable({ papers = [], evidenceMatrix = null, quer
                           {/* Column 3: Separated Methodological Appraisal & Comparability Rationale */}
                           <div className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2.5">
                             <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
-                              <span className="font-bold text-slate-900">
+                              <span className="font-semibold text-slate-900">
                                 Method-Aware Appraisal & Comparability
                               </span>
-                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-semibold">
+                              <span className="text-[11px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-semibold">
                                 {unit.appraisal.appraisal_completeness}
                               </span>
                             </div>

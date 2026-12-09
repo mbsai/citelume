@@ -19,7 +19,7 @@ function RobDot({ judgement, title }) {
   return (
     <span
       title={title ? `${title}: ${judgement}` : judgement}
-      className={`inline-flex w-6 h-6 rounded-full items-center justify-center text-xs font-bold ${ROB_STYLE[judgement] || ROB_STYLE['No information']}`}
+      className={`inline-flex w-6 h-6 rounded-full items-center justify-center text-xs font-semibold ${ROB_STYLE[judgement] || ROB_STYLE['No information']}`}
     >
       {ROB_SYMBOL[judgement] || '?'}
     </span>

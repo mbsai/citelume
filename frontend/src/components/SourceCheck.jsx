@@ -73,7 +73,7 @@ export default function SourceCheck({ claim, paper, onClose, onShowReference }) 
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <div className="text-xs font-bold uppercase tracking-wide text-indigo-700">Check against the source</div>
+          <div className="text-xs font-semibold text-indigo-700">Check against the source</div>
           <div className="font-semibold text-slate-900">
             [{paper.citation_index}] {paper.title}
           </div>
@@ -121,7 +121,7 @@ export default function SourceCheck({ claim, paper, onClose, onShowReference }) 
         {matches.map((m, i) => (
           <blockquote key={i} className="text-xs border-l-4 border-amber-300 pl-2 text-slate-800">
             <Highlighted text={m.text} shared={m.shared} />
-            <div className="text-[10px] text-slate-500 mt-0.5">from the {m.where}</div>
+            <div className="text-[11px] text-slate-500 mt-0.5">from the {m.where}</div>
           </blockquote>
         ))}
       </div>

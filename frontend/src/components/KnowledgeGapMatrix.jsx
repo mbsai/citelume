@@ -49,11 +49,11 @@ const VERIFICATION_LABEL = {
 };
 
 const VERIFICATION_BADGE = {
-  'Corroborated Within Search Scope': 'bg-indigo-50 text-indigo-800 border-indigo-200',
+  'Corroborated Within Search Scope': 'bg-slate-50 text-slate-700 border border-slate-200',
   'Partially Addressed': 'bg-amber-50 text-amber-800 border-amber-200',
   'Contradicted / Resolved by Retrieved Evidence': 'bg-emerald-50 text-emerald-800 border-emerald-200',
   'Candidate — Not Yet Verified': 'bg-slate-100 text-slate-700 border-slate-300',
-  Inconclusive: 'bg-purple-50 text-purple-800 border-purple-200',
+  Inconclusive: 'bg-slate-50 text-slate-700 border border-slate-200',
   'Verification Unavailable': 'bg-rose-50 text-rose-800 border-rose-200',
 };
 
@@ -102,52 +102,53 @@ export default function KnowledgeGapMatrix({ gapMatrix, papers = [] }) {
   return (
     <div className="space-y-6">
       {/* Top Banner: Scope Disclosure, Validation Status & Subquestion Coverage */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3">
+      <div className="bg-white border border-slate-200 rounded-xl p-4 md:p-5 space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-sm font-bold text-slate-900">
+              <h2 className="text-sm font-semibold text-slate-900">
                 {quick
-                  ? 'Open Questions Stated by the Authors, and Where the Studies Disagree'
-                  : 'Open Questions and Thin Areas in These Studies'}
+                  ? 'Open questions the authors state, and where the studies disagree'
+                  : 'Open questions and thin areas in these studies'}
               </h2>
               {gapMatrix.domain_profile && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                  Domain Profile: {gapMatrix.domain_profile}
-                </span>
+                <span className="text-xs text-slate-500">Profile: {gapMatrix.domain_profile}</span>
               )}
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+              <span className="px-2 py-0.5 rounded-md text-[11px] bg-amber-50 text-amber-800 border border-amber-200">
                 {quick
                   ? 'Quick answer: about these studies only'
                   : 'Exploratory: describes the included studies, not the field'}
               </span>
             </div>
-            <p className="text-xs text-slate-600 mt-1">
+            <p className="text-[13px] leading-6 text-slate-600 mt-1 max-w-[80ch]">
               {gapMatrix.corpus_adequacy_explanation ||
                 'Open questions the study authors state, and areas few of the included studies cover. No further search is run to check whether other work already answers them.'}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2 text-[11px]">
-            <span className="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200 font-semibold">
-              {quick ? 'Open questions and disagreements' : 'Active Gaps'}: {structuredGaps.length}
-            </span>
+          <dl className="flex flex-wrap items-baseline gap-x-6 gap-y-2 text-xs text-slate-500">
+            <div>
+              <dt>{quick ? 'Open questions and disagreements' : 'Active gaps'}</dt>
+              <dd className="font-mono text-xl text-slate-900 tabular">{structuredGaps.length}</dd>
+            </div>
             {!quick && (
-              <span className="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-semibold">
-                Research Opportunities: {opportunities.length}
-              </span>
+              <div>
+                <dt>Research opportunities</dt>
+                <dd className="font-mono text-xl text-slate-900 tabular">{opportunities.length}</dd>
+              </div>
             )}
             {resolvedGaps.length > 0 && (
-              <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
-                Resolved in Verification: {resolvedGaps.length}
-              </span>
+              <div>
+                <dt>Resolved in verification</dt>
+                <dd className="font-mono text-xl text-slate-900 tabular">{resolvedGaps.length}</dd>
+              </div>
             )}
-          </div>
+          </dl>
         </div>
 
         {/* Subquestion Evidence Coverage Strip (Phase 4) */}
         {subqCoverage.length > 0 && (
           <div className="space-y-2">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <div className="text-[11px] font-semibold text-slate-500">
               Evidence coverage by sub-question
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -157,15 +158,15 @@ export default function KnowledgeGapMatrix({ gapMatrix, papers = [] }) {
                   className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-slate-900">
+                    <span className="font-semibold text-slate-900">
                       [{sq.subquestion_id}] {sq.subquestion_text}
                     </span>
                     <span
-                      className={`px-2 py-0.5 rounded border text-[10px] font-semibold ${
+                      className={`px-2 py-0.5 rounded border text-[11px] font-semibold ${
                         sq.coverage_status === 'adequately_addressed'
                           ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                           : sq.coverage_status === 'conflicting_evidence'
-                          ? 'bg-purple-50 text-purple-800 border-purple-200'
+                          ? 'bg-slate-50 text-slate-700 border border-slate-200'
                           : sq.coverage_status === 'partially_addressed'
                           ? 'bg-amber-50 text-amber-800 border-amber-200'
                           : 'bg-rose-50 text-rose-700 border-rose-200'
@@ -192,49 +193,47 @@ export default function KnowledgeGapMatrix({ gapMatrix, papers = [] }) {
       </div>
 
       {/* Phase 12 Recommended Universal Knowledge Gap Matrix Table */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <div>
-            <h3 className="text-sm font-bold text-slate-900">
-              {quick ? 'Open Questions, Disagreements and Checks' : 'Open Questions, Research Opportunities and Checks'}
-            </h3>
-            <p className="text-xs text-slate-500">
-              Click a row to see the kind of gap, the studies it rests on, how it was checked against the records found, its priority and why, and the challenge questions it was put to.
+      <div className="bg-white border border-slate-200 rounded-xl p-4 md:p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="text-sm font-semibold text-slate-900">Each question and how it was checked</h3>
+            <p className="text-xs text-slate-500 mt-0.5 max-w-[80ch]">
+              Select a row for the kind of gap, the studies it rests on, how it was checked against the records found, its priority and the challenge questions it was put to.
             </p>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex max-w-full overflow-x-auto items-center gap-1 p-1 rounded-lg bg-slate-100" style={{ scrollbarWidth: 'none' }}>
             <button
               type="button"
               onClick={() => setActiveSubView('gaps')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+              className={`shrink-0 h-7 px-2.5 rounded-md text-xs transition-colors ${
                 activeSubView === 'gaps'
-                  ? 'bg-indigo-600 text-white border-indigo-600'
-                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                  ? 'bg-white text-slate-900 font-medium ring-1 ring-slate-200'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Open Questions ({structuredGaps.length})
+              Open questions <span className="font-mono text-slate-400">{structuredGaps.length}</span>
             </button>
             {!quick && <button
               type="button"
               onClick={() => setActiveSubView('opportunities')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+              className={`shrink-0 h-7 px-2.5 rounded-md text-xs transition-colors ${
                 activeSubView === 'opportunities'
-                  ? 'bg-indigo-600 text-white border-indigo-600'
-                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                  ? 'bg-white text-slate-900 font-medium ring-1 ring-slate-200'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Separated Research Opportunities ({opportunities.length})
+              Research opportunities <span className="font-mono text-slate-400">{opportunities.length}</span>
             </button>}
             <button
               type="button"
               onClick={() => setActiveSubView('resolved')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+              className={`shrink-0 h-7 px-2.5 rounded-md text-xs transition-colors ${
                 activeSubView === 'resolved'
-                  ? 'bg-indigo-600 text-white border-indigo-600'
-                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                  ? 'bg-white text-slate-900 font-medium ring-1 ring-slate-200'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Answered by Retrieved Records ({resolvedGaps.length})
+              Answered by records found <span className="font-mono text-slate-400">{resolvedGaps.length}</span>
             </button>
           </div>
         </div>
@@ -248,16 +247,16 @@ export default function KnowledgeGapMatrix({ gapMatrix, papers = [] }) {
                   'All candidate questions were adequately addressed by existing proofs/evidence or resolved during targeted verification.'}
               </div>
             ) : (
-              <div className="overflow-x-auto border border-slate-200 rounded-xl">
+              <div className="overflow-x-auto border border-slate-200 rounded-lg">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-slate-50 border-b border-slate-200 text-slate-700">
-                      <th className="py-2.5 px-3 font-semibold min-w-[190px]">Open Question & Type</th>
-                      <th className="py-2.5 px-3 font-semibold min-w-[190px]">What Is Known</th>
-                      <th className="py-2.5 px-3 font-semibold min-w-[200px]">What Remains Unresolved</th>
-                      <th className="py-2.5 px-3 font-semibold min-w-[150px]">Evidence Basis (Sec 1 & 2)</th>
-                      <th className="py-2.5 px-3 font-semibold min-w-[170px]">Verification & Priority</th>
-                      <th className="py-2.5 px-3 font-semibold min-w-[210px]">Research Direction</th>
+                    <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 [&>th]:font-medium">
+                      <th className="py-2.5 px-3 font-semibold min-w-[190px]">Open question and type</th>
+                      <th className="py-2.5 px-3 font-semibold min-w-[190px]">What is known</th>
+                      <th className="py-2.5 px-3 font-semibold min-w-[200px]">What remains unresolved</th>
+                      <th className="py-2.5 px-3 font-semibold min-w-[150px]">Evidence basis</th>
+                      <th className="py-2.5 px-3 font-semibold min-w-[170px]">Verification and priority</th>
+                      <th className="py-2.5 px-3 font-semibold min-w-[210px]">Research direction</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200">
@@ -267,32 +266,32 @@ export default function KnowledgeGapMatrix({ gapMatrix, papers = [] }) {
                         <React.Fragment key={g.gap_id}>
                           <tr
                             onClick={() => toggleGapExpand(g.gap_id)}
-                            className="hover:bg-slate-50/90 transition align-top cursor-pointer"
+                            className="hover:bg-slate-50/90 transition-colors align-top cursor-pointer"
                           >
                             <td className="py-3 px-3">
                               <div className="flex items-center gap-1.5">
-                                <span className="font-mono font-bold text-indigo-600">[{g.gap_id}]</span>
-                                <span className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200 text-[10px] font-bold">
+                                <span className="font-mono font-semibold text-indigo-600">[{g.gap_id}]</span>
+                                <span className="px-1.5 py-0.5 rounded bg-slate-50 text-slate-700 border border-slate-200 text-[11px] font-semibold">
                                   {g.taxonomy_code}: {g.primary_gap_type}
                                 </span>
                               </div>
                               <div className="font-semibold text-slate-900 mt-1">{g.gap_title}</div>
                               {ROBINSON_LABEL[g.robinson_reason] && (
                                 <div
-                                  className="inline-block mt-1 px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 text-[10px]"
+                                  className="inline-block mt-1 px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 text-[11px]"
                                   title="Why the evidence cannot answer this (Robinson et al. 2011)"
                                 >
                                   Reason: {ROBINSON_LABEL[g.robinson_reason]}
                                 </div>
                               )}
-                              <div className="text-[10px] text-slate-500 mt-1">
+                              <div className="text-[11px] text-slate-500 mt-1">
                                 {isExp ? '▾ Hide verification & adversarial audit' : '▸ Inspect verification & priority details'}
                               </div>
                             </td>
                             <td className="py-3 px-3 text-slate-700 text-[11px]">{g.current_knowledge}</td>
                             <td className="py-3 px-3 text-slate-800 text-[11px]">
                               <div className="font-medium">{g.unresolved_issue}</div>
-                              <div className="text-[10px] text-slate-500 mt-1">
+                              <div className="text-[11px] text-slate-500 mt-1">
                                 <strong>Why it matters:</strong> {g.why_it_matters}
                               </div>
                             </td>
@@ -303,25 +302,25 @@ export default function KnowledgeGapMatrix({ gapMatrix, papers = [] }) {
                                   ? g.supporting_study_indices.map((i) => `[${i}]`).join(', ')
                                   : '0 in primary set'}
                               </div>
-                              <div className="text-[10px] text-slate-500 mt-0.5">
+                              <div className="text-[11px] text-slate-500 mt-0.5">
                                 <strong>Units:</strong> {g.supporting_evidence_unit_ids?.slice(0, 3).join(', ') || 'None'}
                               </div>
                               {g.related_claim_ids?.length > 0 && (
-                                <div className="text-[10px] text-indigo-700 font-mono mt-0.5">
+                                <div className="text-[11px] text-indigo-700 font-mono mt-0.5">
                                   Claims: {g.related_claim_ids.join(', ')}
                                 </div>
                               )}
                             </td>
                             <td className="py-3 px-3 space-y-1.5">
                               <span
-                                className={`inline-block px-2 py-0.5 rounded border text-[10px] font-semibold ${
+                                className={`inline-block px-2 py-0.5 rounded border text-[11px] font-semibold ${
                                   VERIFICATION_BADGE[g.verification_status] || VERIFICATION_BADGE['Candidate — Not Yet Verified']
                                 }`}
                               >
                                 {VERIFICATION_LABEL[g.verification_status] || g.verification_status}
                               </span>
                               <span
-                                className={`block px-2 py-0.5 rounded border text-[10px] font-medium ${
+                                className={`block px-2 py-0.5 rounded border text-[11px] font-medium ${
                                   PRIORITY_BADGE[g.priority_assessment] || PRIORITY_BADGE['Moderate relevance']
                                 }`}
                               >
@@ -330,7 +329,7 @@ export default function KnowledgeGapMatrix({ gapMatrix, papers = [] }) {
                             </td>
                             <td className="py-3 px-3 text-[11px] text-slate-800">
                               <div>{g.recommended_study_or_approach}</div>
-                              <div className="text-[10px] text-indigo-700 font-mono mt-1">
+                              <div className="text-[11px] text-indigo-700 font-mono mt-1">
                                 Verify: {g.verification_queries?.[0]}
                               </div>
                             </td>
@@ -340,7 +339,7 @@ export default function KnowledgeGapMatrix({ gapMatrix, papers = [] }) {
                               <td colSpan={6} className="p-4">
                                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 text-[11px]">
                                   <div className="bg-white border border-slate-200 rounded-xl p-3 space-y-1.5">
-                                    <div className="font-bold text-slate-900 border-b border-slate-100 pb-1">
+                                    <div className="font-semibold text-slate-900 border-b border-slate-100 pb-1">
                                       Checked against the records found
                                     </div>
                                     <div>
@@ -360,7 +359,7 @@ export default function KnowledgeGapMatrix({ gapMatrix, papers = [] }) {
                                     </div>
                                   </div>
                                   <div className="bg-white border border-slate-200 rounded-xl p-3 space-y-1.5">
-                                    <div className="font-bold text-slate-900 border-b border-slate-100 pb-1">
+                                    <div className="font-semibold text-slate-900 border-b border-slate-100 pb-1">
                                       Priority, and why
                                     </div>
                                     <div>
@@ -379,7 +378,7 @@ export default function KnowledgeGapMatrix({ gapMatrix, papers = [] }) {
                                     </div>
                                   </div>
                                   <div className="bg-white border border-slate-200 rounded-xl p-3 space-y-1.5">
-                                    <div className="font-bold text-slate-900 border-b border-slate-100 pb-1">
+                                    <div className="font-semibold text-slate-900 border-b border-slate-100 pb-1">
                                       Challenge questions
                                     </div>
                                     <div>
@@ -414,10 +413,10 @@ export default function KnowledgeGapMatrix({ gapMatrix, papers = [] }) {
             {opportunities.map((opp) => (
               <div key={opp.opportunity_id} className="p-4 rounded-xl bg-amber-50/40 border border-amber-200 space-y-2 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-amber-900">
+                  <span className="font-semibold text-amber-900">
                     [{opp.opportunity_id}] {opp.title}
                   </span>
-                  <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-semibold">
+                  <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-semibold">
                     Constructive Research Opportunity
                   </span>
                 </div>
@@ -433,7 +432,7 @@ export default function KnowledgeGapMatrix({ gapMatrix, papers = [] }) {
                         href={`https://huggingface.co/${m}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="px-2 py-0.5 rounded bg-white border border-amber-300 text-amber-900 font-mono text-[10px] hover:bg-amber-100"
+                        className="px-2 py-0.5 rounded bg-white border border-amber-300 text-amber-900 font-mono text-[11px] hover:bg-amber-100"
                       >
                         {m} ↗
                       </a>
@@ -455,10 +454,10 @@ export default function KnowledgeGapMatrix({ gapMatrix, papers = [] }) {
               resolvedGaps.map((rg) => (
                 <div key={rg.gap_id} className="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200 space-y-1.5 text-xs">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-emerald-950">
+                    <span className="font-semibold text-emerald-950">
                       [{rg.gap_id}] {rg.gap_title}
                     </span>
-                    <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-semibold">
                       {rg.verification_status}
                     </span>
                   </div>
@@ -486,7 +485,7 @@ export default function KnowledgeGapMatrix({ gapMatrix, papers = [] }) {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div className="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
             <div className="mb-4">
-              <h3 className="text-sm font-bold text-slate-900">
+              <h3 className="text-sm font-semibold text-slate-900">
                 Question-Adaptive Evidence-Coverage Grid ({gapMatrix.row_dimension_title} × {gapMatrix.col_dimension_title})
               </h3>
               <p className="text-xs text-slate-600 mt-1">
@@ -539,15 +538,15 @@ export default function KnowledgeGapMatrix({ gapMatrix, papers = [] }) {
                           <td
                             key={cIdx}
                             onClick={() => setSelectedCell(cell)}
-                            className={`p-3 border cursor-pointer transition align-top ${cfg.bg} ${
+                            className={`p-3 border cursor-pointer transition-colors align-top ${cfg.bg} ${
                               isSelected ? 'ring-2 ring-indigo-600' : ''
                             }`}
                           >
                             <div className="flex items-center justify-between gap-1 mb-1">
-                              <span className={`px-1.5 py-0.5 rounded border text-[9px] font-bold ${cfg.badge}`}>
+                              <span className={`px-1.5 py-0.5 rounded border text-[11px] font-semibold ${cfg.badge}`}>
                                 {cfg.shortLabel}
                               </span>
-                              <span className="text-[10px] font-semibold">
+                              <span className="text-[11px] font-semibold">
                                 {unitCnt} unit{unitCnt === 1 ? '' : 's'}
                               </span>
                             </div>
@@ -556,7 +555,7 @@ export default function KnowledgeGapMatrix({ gapMatrix, papers = [] }) {
                                 Refs: {cell.paper_indices.map((i) => `[${i}]`).join(', ')}
                               </div>
                             ) : (
-                              <div className="text-[10px] italic opacity-85">
+                              <div className="text-[11px] italic opacity-85">
                                 {cell.verification_status || 'Scope-bounded'}
                               </div>
                             )}
@@ -575,10 +574,10 @@ export default function KnowledgeGapMatrix({ gapMatrix, papers = [] }) {
             {selectedCell ? (
               <div className="space-y-4">
                 <div>
-                  <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-indigo-50 text-indigo-800 border border-indigo-200">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-50 text-slate-700 border border-slate-200">
                     {selectedCell.coverage_classification || selectedCell.status}
                   </span>
-                  <h3 className="text-sm font-bold text-slate-900 mt-2">
+                  <h3 className="text-sm font-semibold text-slate-900 mt-2">
                     {selectedCell.method_row} × {selectedCell.domain_col}
                   </h3>
                   <div className="text-[11px] text-slate-500 mt-1">
@@ -626,7 +625,7 @@ export default function KnowledgeGapMatrix({ gapMatrix, papers = [] }) {
                           const p = papers.find((item) => item.citation_index === idx);
                           return (
                             <li key={idx} className="text-slate-700">
-                              <span className="text-indigo-700 font-mono font-bold mr-1">[{idx}]</span>
+                              <span className="text-indigo-700 font-mono font-semibold mr-1">[{idx}]</span>
                               {p ? p.title : `Paper #${idx}`}
                             </li>
                           );

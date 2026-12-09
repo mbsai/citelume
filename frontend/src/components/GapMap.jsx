@@ -25,7 +25,7 @@ function TermList({ title, hint, items, setItems, max }) {
   const update = (i, patch) => setItems(items.map((t, j) => (j === i ? { ...t, ...patch } : t)));
   return (
     <div className="space-y-1.5">
-      <div className="text-xs font-bold text-slate-700 uppercase tracking-wide">{title}</div>
+      <div className="text-xs font-semibold text-slate-700">{title}</div>
       <p className="text-[11px] text-slate-500">{hint}</p>
       {items.map((t, i) => (
         <div key={i} className="flex flex-wrap gap-1.5 items-center">
@@ -105,7 +105,7 @@ export function GapMapSetup({ topic, config, demo, running, onRun, onCancel }) {
     <div className="bg-white border border-teal-200 rounded-2xl p-5 shadow-sm space-y-4" aria-label="Set up the evidence gap map">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold text-slate-900">Set up the evidence gap map</h2>
+          <h2 className="text-base font-semibold text-slate-900">Set up the evidence gap map</h2>
           <p className="text-xs text-slate-600 mt-1">
             Each cell counts the records for one row and one column (within the population, if you give one) in PubMed,
             by study design, and in OpenAlex. No model is used for the counts, and every query is shown with its date.
@@ -121,7 +121,7 @@ export function GapMapSetup({ topic, config, demo, running, onRun, onCancel }) {
       {!busy && (
         <>
           <div className="space-y-1.5">
-            <div className="text-xs font-bold text-slate-700 uppercase tracking-wide">Population (optional)</div>
+            <div className="text-xs font-semibold text-slate-700">Population (optional)</div>
             <div className="flex flex-wrap gap-1.5">
               <input
                 value={population.name}
@@ -272,7 +272,7 @@ export function GapMapView({ map }) {
       <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-slate-900">Evidence gap map{map.topic ? `: ${map.topic}` : ''}</h2>
+            <h2 className="text-base font-semibold text-slate-900">Evidence gap map{map.topic ? `: ${map.topic}` : ''}</h2>
             <p className="text-xs text-slate-600 mt-0.5">
               {map.population ? `Population: ${map.population.name}. ` : ''}
               {map.year_from || map.year_to ? `Published ${map.year_from || '…'}–${map.year_to || 'now'}. ` : ''}
@@ -313,7 +313,7 @@ export function GapMapView({ map }) {
                 {map.cols.map((c, j) => (
                   <th key={j} className="p-2 text-left font-semibold text-slate-800 align-bottom min-w-[7rem]">
                     {c.name}
-                    <div className="text-[10px] font-normal text-slate-500">{fmt(map.col_totals[j])} in PubMed</div>
+                    <div className="text-[11px] font-normal text-slate-500">{fmt(map.col_totals[j])} in PubMed</div>
                   </th>
                 ))}
               </tr>
@@ -323,7 +323,7 @@ export function GapMapView({ map }) {
                 <tr key={i}>
                   <th className="p-2 text-left font-semibold text-slate-800 min-w-[9rem]">
                     {r.name}
-                    <div className="text-[10px] font-normal text-slate-500">{fmt(map.row_totals[i])} in PubMed</div>
+                    <div className="text-[11px] font-normal text-slate-500">{fmt(map.row_totals[i])} in PubMed</div>
                   </th>
                   {map.cols.map((_, j) => {
                     const c = cellAt[`${i}:${j}`];
@@ -336,10 +336,10 @@ export function GapMapView({ map }) {
                           aria-label={`${r.name} and ${map.cols[j].name}: ${fmt(v)}`}
                           className={`w-full text-left rounded-lg p-2 border ${sel === `${i}:${j}` ? 'ring-2 ring-teal-600' : 'border-transparent'} ${shade(v, maxVal)}`}
                         >
-                          <div className="text-sm font-bold">{fmt(v)}</div>
+                          <div className="text-sm font-semibold">{fmt(v)}</div>
                           <div className="flex flex-wrap gap-0.5 mt-0.5">
                             {(c?.flags || []).map((f) => (
-                              <span key={f} className={`px-1 rounded border text-[9px] font-semibold ${FLAG_STYLE[f]}`}>{flagText(f)}</span>
+                              <span key={f} className={`px-1 rounded border text-[11px] font-semibold ${FLAG_STYLE[f]}`}>{flagText(f)}</span>
                             ))}
                           </div>
                         </button>
@@ -355,7 +355,7 @@ export function GapMapView({ map }) {
 
       {selected && (
         <div className="bg-white border border-teal-200 rounded-2xl p-5 shadow-sm space-y-2 text-xs">
-          <h3 className="text-sm font-bold text-slate-900">
+          <h3 className="text-sm font-semibold text-slate-900">
             {map.rows[selected.row].name} × {map.cols[selected.col].name}
           </h3>
           <table className="text-xs">
@@ -387,7 +387,7 @@ export function GapMapView({ map }) {
       )}
 
       <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-2">
-        <h3 className="text-sm font-bold text-slate-900">Where research looks thin ({map.gaps.length})</h3>
+        <h3 className="text-sm font-semibold text-slate-900">Where research looks thin ({map.gaps.length})</h3>
         {map.gaps.length === 0 ? (
           <p className="text-xs text-slate-600">No cell met a gap rule.</p>
         ) : (
@@ -395,7 +395,7 @@ export function GapMapView({ map }) {
             {map.gaps.map((g, k) => (
               <li key={k}>
                 <button type="button" onClick={() => setSel(`${g.row}:${g.col}`)} className="text-left hover:underline">
-                  <span className={`px-1.5 py-0.5 mr-1.5 rounded border text-[10px] font-semibold ${FLAG_STYLE[g.flag]}`}>{g.text}</span>
+                  <span className={`px-1.5 py-0.5 mr-1.5 rounded border text-[11px] font-semibold ${FLAG_STYLE[g.flag]}`}>{g.text}</span>
                   {map.rows[g.row].name} × {map.cols[g.col].name}
                 </button>
               </li>

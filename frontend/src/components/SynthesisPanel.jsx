@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { downloadReportFromServer } from '../utils/api';
 import ProtocolCard from './ProtocolCard';
 import SourceCheck from './SourceCheck';
+import Icon from './Icon';
 import RiskOfBiasTable from './RiskOfBiasTable';
 
 // Each citation button passes the sentence it sits in, so the claim can be checked against the cited study
@@ -21,12 +22,12 @@ function renderSentenceCitations(sentence, onCitationClick, keyPrefix) {
     if (match) {
       const nums = match[1].split(',').map((s) => parseInt(s.trim(), 10));
       return (
-        <span key={idx} className="inline-flex items-center gap-0.5 mx-0.5">
+        <span key={idx} className="whitespace-nowrap">
           {nums.map((num) => (
             <button
               key={num}
               onClick={() => onCitationClick && onCitationClick(num, sentence.trim())}
-              className="px-1.5 py-0.5 text-[11px] font-mono font-semibold rounded bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition"
+              className="cite-key align-[1px]"
               title={`Check this against study [${num}]`}
             >
               [{num}]
@@ -70,7 +71,7 @@ function PrismaFlowFull({ flow }) {
     ));
   const stage = (label, main, aside) => (
     <div className="grid grid-cols-[5.5rem_1fr] sm:grid-cols-[6.5rem_1fr_1fr] gap-2 items-stretch">
-      <div className="rounded-md bg-indigo-600 text-white text-[10px] font-bold uppercase tracking-wider flex items-center justify-center text-center px-1">
+      <div className="rounded-md bg-indigo-600 text-white text-[11px] font-semibold flex items-center justify-center text-center px-1">
         {label}
       </div>
       <div className={box}>{main}</div>
@@ -194,7 +195,7 @@ function ReviewProtocolPanel({ protocol }) {
   return (
     <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4">
       <div>
-        <h2 className="text-base font-bold text-slate-900">Review Method & Frameworks Applied</h2>
+        <h2 className="text-base font-semibold text-slate-900">Review Method & Frameworks Applied</h2>
         <p className="text-xs text-slate-500 mt-0.5">
           {protocol.framework_label} · Findings organisation: {protocol.organization_label}
         </p>
@@ -210,7 +211,7 @@ function ReviewProtocolPanel({ protocol }) {
 
       {(protocol.eligibility_criteria || []).length > 0 && (
         <div>
-          <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Eligibility & Screening</h3>
+          <h3 className="text-xs font-semibold text-slate-700 mb-1">Eligibility & Screening</h3>
           <ul className="list-disc pl-5 text-xs text-slate-700 space-y-0.5">
             {protocol.eligibility_criteria.map((c) => (
               <li key={c}>{c}</li>
@@ -260,7 +261,7 @@ function ReviewProtocolPanel({ protocol }) {
                 <span className="font-semibold text-slate-500">{STAGE_LABELS[r.stage] || r.stage}:</span> {r.text}{' '}
                 <span className="text-slate-500">— {r.sources.join('; ')}</span>
                 {r.enforcement !== 'prompt' && (
-                  <span className="ml-1 px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-semibold">
+                  <span className="ml-1 px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold">
                     checked by code
                   </span>
                 )}
@@ -341,79 +342,58 @@ export default function SynthesisPanel({ data, onSelectPaper, onRobChange }) {
   };
 
   return (
-    <div className="space-y-5">
-      {/* Export & Report Configuration Bar */}
-      <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 mr-2">
-              {data.mode === 'deep_research'
-                ? 'Deep Research Literature Review (Up to 60 Papers)'
-                : 'Standard Evidence Synthesis (Up to 20 Papers)'}
-            </span>
-            <span className="text-xs text-slate-600">
-              Grounded across {bibliography.length} deduplicated papers with inline citations & full bibliography
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-slate-600 mr-1">Download Report:</span>
-            {['txt', 'md', 'pdf'].map((fmt) => (
-              <button
-                key={fmt}
-                onClick={() => handleExport(fmt)}
-                disabled={exportingFormat === fmt}
-                className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition uppercase"
-              >
-                {exportingFormat === fmt ? `Exporting .${fmt}...` : `Download .${fmt}`}
-              </button>
-            ))}
-          </div>
+    // The references sit beside the text when this panel has room for both (a container query, so it follows the
+    // space left by the history panel as well as the window), and after the text otherwise
+    <div className="@container">
+    <div className="space-y-5 @[960px]:space-y-0 @[960px]:grid @[960px]:grid-cols-[minmax(0,880px)_minmax(300px,1fr)] @[960px]:gap-6 @[960px]:items-start">
+      <div className="space-y-5 min-w-0">
+      {/* The question, and how the included studies agree on it */}
+      <div className="relative overflow-hidden bg-white border border-slate-200 rounded-xl p-4 md:p-6">
+        <span className="absolute inset-y-0 left-0 w-1 bg-indigo-600" aria-hidden="true" />
+        <p className="text-xs font-medium text-indigo-700">
+          {data.mode === 'deep_research' ? 'Guided review' : 'Quick answer'}
+        </p>
+        <h2 className="mt-1 mb-4 text-xl md:text-2xl font-semibold tracking-tight text-slate-900 break-words">
+          {data.query}
+        </h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-2">
+          <h3 className="text-sm font-semibold text-slate-900">
+            How the studies agree
+            <span className="ml-2 font-normal text-slate-500">{consensus.consensus_verdict || 'Synthesized'}</span>
+          </h3>
         </div>
-
-        {/* Checkboxes for Optional Sections in Report Export */}
-        <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100 text-xs text-slate-700">
-          <span className="font-semibold text-slate-500">Include in Downloaded Report:</span>
-          <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">
-            ✓ Cited Synthesis & Bibliography (Always Included)
-          </span>
-          {[
-            ['include_evidence_table', 'Structured Evidence Table'],
-            ['include_gap_matrix', 'Knowledge Gap Matrix'],
-            ['include_network_summary', 'Literature Network Summary'],
-            ['include_hf_models', 'Hugging Face Models'],
-          ].map(([key, label]) => (
-            <label
-              key={key}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 cursor-pointer select-none"
-            >
-              <input
-                type="checkbox"
-                checked={!!exportOpts[key]}
-                onChange={() => toggleExportOpt(key)}
-                className="accent-indigo-600 rounded"
-              />
-              <span>{label}</span>
-            </label>
-          ))}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 tabular">
+          <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-500" />Supporting <span className="font-mono text-slate-900">{consensus.supporting_pct || 0}%</span></span>
+          <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-amber-400" />Mixed <span className="font-mono text-slate-900">{consensus.mixed_pct || 0}%</span></span>
+          <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-rose-500" />Contradicting <span className="font-mono text-slate-900">{consensus.contradicting_pct || 0}%</span></span>
         </div>
+        <div className="mt-2 mb-3 w-full h-3 rounded-full overflow-hidden bg-slate-100 flex gap-0.5">
+          <div style={{ width: `${consensus.supporting_pct || 0}%` }} className="bg-emerald-500 transition-[width] duration-500" />
+          <div style={{ width: `${consensus.mixed_pct || 0}%` }} className="bg-amber-400 transition-[width] duration-500" />
+          <div style={{ width: `${consensus.contradicting_pct || 0}%` }} className="bg-rose-500 transition-[width] duration-500" />
+        </div>
+        {consensus.consensus_summary && (
+          <p className="text-sm leading-6 text-slate-600">
+            {renderCitedText(consensus.consensus_summary, handleCitationClick)}
+          </p>
+        )}
       </div>
 
       {/* Multi-API Query Decomposition Plan */}
       {decomposition_plan ? (
-        <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+        <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold text-indigo-700 uppercase tracking-wider">
+              <span className="text-[13px] font-medium text-slate-900">
                 How the question was searched
               </span>
-              <span className="px-2 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 text-[11px] font-semibold">
-                Domain: {decomposition_plan.detected_domain}
+              <span className="text-xs text-slate-500">
+                Field: {decomposition_plan.detected_domain}
               </span>
               {(decomposition_plan.extracted_technical_entities || []).map((ent, i) => (
                 <span
                   key={i}
-                  className="px-2 py-0.5 rounded bg-white border border-slate-200 text-emerald-700 font-mono text-[11px]"
+                  className="px-1.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px] leading-5"
                 >
                   {ent}
                 </span>
@@ -422,11 +402,13 @@ export default function SynthesisPanel({ data, onSelectPaper, onRobChange }) {
             <button
               type="button"
               onClick={() => setShowDecomposition((v) => !v)}
-              className="text-xs font-semibold text-indigo-700 hover:text-indigo-900 px-2.5 py-1 rounded bg-white border border-slate-200 shadow-sm"
+              aria-expanded={showDecomposition}
+              className="h-8 px-2 rounded-md inline-flex items-center gap-1 text-[13px] text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
             >
               {showDecomposition
-                ? 'Hide the searches ▲'
-                : `Show the ${decomposition_plan.search_facets?.length || 0} searches run on each database ▼`}
+                ? 'Hide the searches'
+                : `Show the ${decomposition_plan.search_facets?.length || 0} searches run on each database`}
+              <Icon name="chevronDown" size={14} className={showDecomposition ? 'rotate-180' : ''} />
             </button>
           </div>
 
@@ -435,33 +417,33 @@ export default function SynthesisPanel({ data, onSelectPaper, onRobChange }) {
               {(decomposition_plan.search_facets || []).map((facet, fIdx) => (
                 <div
                   key={fIdx}
-                  className="bg-white border border-slate-200 rounded-lg p-3 text-xs space-y-1.5 shadow-sm"
+                  className="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs space-y-1.5 min-w-0 break-words"
                 >
-                  <div className="font-bold text-slate-800 text-xs">{facet.facet_name}</div>
+                  <div className="font-semibold text-slate-800 text-xs">{facet.facet_name}</div>
                   {facet.facet_intent && (
                     <div className="text-[11px] text-slate-500">{facet.facet_intent}</div>
                   )}
                   <div className="space-y-1 pt-1 font-mono text-[11px]">
                     <div>
-                      <span className="text-blue-700 font-semibold">PubMed: </span>
+                      <span className="text-slate-500">PubMed: </span>
                       <span className="text-slate-700">{facet.queries?.pubmed}</span>
                     </div>
                     <div>
-                      <span className="text-purple-700 font-semibold">Semantic Scholar: </span>
+                      <span className="text-slate-500">Semantic Scholar: </span>
                       <span className="text-slate-700">{facet.queries?.semantic_scholar}</span>
                     </div>
                     <div>
-                      <span className="text-rose-700 font-semibold">arXiv: </span>
+                      <span className="text-slate-500">arXiv: </span>
                       <span className="text-slate-700">{facet.queries?.arxiv}</span>
                     </div>
                     <div>
-                      <span className="text-emerald-700 font-semibold">bioRxiv/medRxiv: </span>
+                      <span className="text-slate-500">bioRxiv/medRxiv: </span>
                       <span className="text-slate-700">
                         {(facet.queries?.biorxiv_medrxiv || []).join(' | ')}
                       </span>
                     </div>
                     <div>
-                      <span className="text-amber-700 font-semibold">Hugging Face: </span>
+                      <span className="text-slate-500">Hugging Face: </span>
                       <span className="text-slate-700">{facet.queries?.hugging_face}</span>
                     </div>
                   </div>
@@ -472,54 +454,21 @@ export default function SynthesisPanel({ data, onSelectPaper, onRobChange }) {
         </div>
       ) : null}
 
-      {/* Evidence Agreement Meter */}
-      <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div>
-            <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider">
-              Evidence Agreement Meter — {consensus.consensus_verdict || 'Synthesized'}
-            </h3>
-            <p className="text-xs text-slate-600 mt-1">
-              {renderCitedText(consensus.consensus_summary, handleCitationClick)}
-            </p>
-          </div>
-          <div className="flex items-center gap-4 text-xs font-semibold">
-            <span className="text-emerald-700">Supporting: {consensus.supporting_pct || 0}%</span>
-            <span className="text-amber-700">Mixed: {consensus.mixed_pct || 0}%</span>
-            <span className="text-rose-700">Contradicting: {consensus.contradicting_pct || 0}%</span>
-          </div>
-        </div>
-        <div className="w-full h-3 rounded-full overflow-hidden bg-slate-100 flex border border-slate-200">
-          <div
-            style={{ width: `${consensus.supporting_pct || 0}%` }}
-            className="bg-emerald-500 transition-all duration-500"
-          />
-          <div
-            style={{ width: `${consensus.mixed_pct || 0}%` }}
-            className="bg-amber-400 transition-all duration-500"
-          />
-          <div
-            style={{ width: `${consensus.contradicting_pct || 0}%` }}
-            className="bg-rose-500 transition-all duration-500"
-          />
-        </div>
-      </div>
-
       {/* Executive Answer & Synthesis Sections */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-6 shadow-sm">
+      <article className="bg-white border border-slate-200 rounded-xl px-4 py-5 sm:px-6 md:px-8 md:py-7 space-y-6">
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-3">
-            {isPrisma ? 'Abstract' : 'Executive Literature Synthesis'}
+          <h2 className="text-xl font-semibold text-slate-900 tracking-tight mb-3">
+            {isPrisma ? 'Abstract' : (sections[0]?.heading || '').startsWith('B.') ? 'A. Summary answer' : 'Summary answer'}
           </h2>
-          <div className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+          <div className="text-[16px] text-slate-800 leading-7 whitespace-pre-line">
             {renderCitedText(executive_answer, handleCitationClick)}
           </div>
         </div>
 
         {sections.map((sec, idx) => (
-          <div key={idx} className="border-t border-slate-200 pt-5">
-            <h3 className="text-base font-bold text-indigo-800 mb-2">{sec.heading}</h3>
-            <div className="text-sm text-slate-700 leading-relaxed whitespace-pre-line text-justify">
+          <section key={idx} className="border-t border-slate-200 pt-6">
+            <h3 className="text-base font-semibold text-slate-900 mb-2 flex items-center gap-2"><span className="w-1 h-4 rounded-full bg-indigo-500" aria-hidden="true" />{sec.heading}</h3>
+            <div className="text-[16px] text-slate-700 leading-7 whitespace-pre-line">
               {renderCitedText(sec.content, handleCitationClick)}
             </div>
             {sec.figure === 'prisma_flow' && data.review_protocol?.flow && (
@@ -533,8 +482,58 @@ export default function SynthesisPanel({ data, onSelectPaper, onRobChange }) {
                 onRobChange={onRobChange}
               />
             )}
-          </div>
+          </section>
         ))}
+      </article>
+
+      {/* Download the report */}
+      <div className="bg-white border border-slate-200 rounded-xl p-4 md:p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="text-sm font-semibold text-slate-900">Download the report</h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              {data.mode === 'deep_research' ? 'Guided review, up to 60 studies' : 'Quick answer, up to 20 studies'} ·{' '}
+              <span className="font-mono">{bibliography.length}</span> deduplicated studies, inline citations and the full bibliography
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            {['pdf', 'md', 'txt'].map((fmt) => (
+              <button
+                key={fmt}
+                onClick={() => handleExport(fmt)}
+                disabled={exportingFormat === fmt}
+                className={`h-8 px-3 rounded-md inline-flex items-center gap-1.5 text-[13px] font-medium transition-colors disabled:opacity-60 ${
+                  fmt === 'pdf'
+                    ? 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                    : 'bg-white border border-slate-300 hover:bg-slate-50 text-slate-800'
+                }`}
+              >
+                <Icon name="download" size={14} />
+                {exportingFormat === fmt ? 'Exporting' : `.${fmt}`}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3 border-t border-slate-200 text-[13px] text-slate-700">
+          <span className="text-slate-500">Also include</span>
+          {[
+            ['include_evidence_table', 'Evidence table'],
+            ['include_gap_matrix', 'Open questions'],
+            ['include_network_summary', 'Literature map summary'],
+            ['include_hf_models', 'Hugging Face models'],
+          ].map(([key, label]) => (
+            <label key={key} className="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={!!exportOpts[key]}
+                onChange={() => toggleExportOpt(key)}
+                className="accent-indigo-600"
+              />
+              <span>{label}</span>
+            </label>
+          ))}
+          <span className="text-xs text-slate-400">The synthesis and bibliography are always included</span>
+        </div>
       </div>
 
       <ProtocolCard protocol={data.protocol} />
@@ -554,43 +553,44 @@ export default function SynthesisPanel({ data, onSelectPaper, onRobChange }) {
         />
       )}
 
-      {/* Mandatory Bibliography at the End of the Answer */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-4">
+      </div>
+
+      {/* Bibliography: beside the text on wide screens, after it otherwise */}
+      <div className="bg-white border border-slate-200 rounded-xl px-4 py-5 sm:px-6 @[960px]:sticky @[960px]:top-[calc(var(--header-h,56px)+24px)] @[960px]:max-h-[calc(100vh-var(--header-h,56px)-48px)] @[960px]:overflow-y-auto">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-1 border-b border-slate-200 @[960px]:sticky @[960px]:-top-5 @[960px]:-mt-5 @[960px]:pt-5 @[960px]:bg-white @[960px]:z-10">
           <div>
-            <h2 className="text-base font-bold text-slate-900">
-              References & Complete Bibliography ({bibliography.length})
+            <h2 className="text-base font-semibold text-slate-900">
+              References <span className="font-mono text-sm font-normal text-slate-400">{bibliography.length}</span>
             </h2>
-            <p className="text-xs text-slate-500">
-              All inline citations [1]..[{bibliography.length}] above resolve to the verified bibliography below.
+            <p className="text-xs text-slate-500 mt-0.5">
+              Every citation key from [1] to [{bibliography.length}] above points to an entry here.
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100">
             {['apa', 'ieee', 'bibtex'].map((st) => (
               <button
                 key={st}
                 onClick={() => setBibStyle(st)}
-                className={`px-2.5 py-1 rounded text-xs font-semibold uppercase ${
+                aria-pressed={bibStyle === st}
+                className={`h-7 px-2.5 rounded-md text-xs transition-colors ${
                   bibStyle === st
-                    ? 'bg-indigo-600 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    ? 'bg-white text-slate-900 font-medium ring-1 ring-slate-200'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                {st}
+                {st === 'bibtex' ? 'BibTeX' : st.toUpperCase()}
               </button>
             ))}
           </div>
         </div>
 
-        <div className="space-y-2.5">
+        <ol className="divide-y divide-slate-200">
           {bibliography.map((bib) => (
-            <div
+            <li
               key={bib.index}
               id={`bib-entry-${bib.index}`}
-              className={`p-3 rounded-lg border text-xs transition ${
-                highlightedRef === bib.index
-                  ? 'bg-indigo-50 border-indigo-400 text-slate-900'
-                  : 'bg-slate-50/70 border-slate-200 text-slate-700'
+              className={`py-3 px-2 -mx-2 rounded-md text-[13px] transition-colors scroll-mt-32 ${
+                highlightedRef === bib.index ? 'bg-indigo-50 text-slate-900' : 'text-slate-700'
               }`}
             >
               {bibStyle === 'bibtex' ? (
@@ -598,9 +598,9 @@ export default function SynthesisPanel({ data, onSelectPaper, onRobChange }) {
                   {bib.bibtex}
                 </pre>
               ) : (
-                <div className="flex items-start justify-between gap-4">
-                  <div className="leading-relaxed">
-                    <span className="font-mono font-bold text-indigo-700 mr-1.5">[{bib.index}]</span>
+                <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-2 gap-y-1">
+                  <span className="font-mono text-[11px] leading-6 text-indigo-700">[{bib.index}]</span>
+                  <div className="leading-6 break-words">
                     <span>
                       {bibStyle === 'apa'
                         ? bib.apa_formatted.replace(/^\[\d+\]\s*/, '')
@@ -612,17 +612,19 @@ export default function SynthesisPanel({ data, onSelectPaper, onRobChange }) {
                       href={bib.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="shrink-0 px-2.5 py-1 rounded bg-white hover:bg-indigo-50 text-indigo-700 border border-slate-200 font-medium"
+                      className="col-start-2 -ml-2 h-7 px-2 rounded-md inline-flex items-center gap-1 self-start text-xs text-slate-600 hover:text-indigo-700 hover:bg-slate-100 transition-colors"
                     >
-                      Open Source ↗
+                      Open source
+                      <Icon name="external" size={14} />
                     </a>
                   )}
                 </div>
               )}
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
+    </div>
     </div>
   );
 }

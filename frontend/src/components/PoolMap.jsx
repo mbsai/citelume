@@ -24,7 +24,7 @@ export default function PoolMap({ pool }) {
   return (
     <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
       <div>
-        <h3 className="text-sm font-bold text-slate-900">Where the included studies sit in the pool</h3>
+        <h3 className="text-sm font-semibold text-slate-900">Where the included studies sit in the pool</h3>
         <p className="text-xs text-slate-500 mt-0.5">
           All {pool.records} records the searches found, grouped by the words in their titles and abstracts;{' '}
           {pool.included} were included. {pool.included_with_references} of the included studies had a reference list,
@@ -59,7 +59,7 @@ export default function PoolMap({ pool }) {
                   {c.included} of {c.size} included
                 </span>
                 {c.flagged && (
-                  <span className="shrink-0 text-[10px] font-semibold text-amber-800 bg-amber-100 rounded px-1.5">
+                  <span className="shrink-0 text-[11px] font-semibold text-amber-800 bg-amber-100 rounded px-1.5">
                     check
                   </span>
                 )}

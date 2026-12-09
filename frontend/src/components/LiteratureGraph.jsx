@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { expandPaperNode } from '../utils/api';
+import Icon from './Icon';
 
 const CLUSTER_COLORS = ['#4f46e5', '#059669', '#0284c7', '#d97706', '#db2777', '#7c3aed'];
 
@@ -133,6 +134,26 @@ export default function LiteratureGraph({ graph, papers = [], config, onGraphExp
     }
     return CLUSTER_COLORS[Math.abs(node.cluster_id || 0) % CLUSTER_COLORS.length];
   };
+
+  // Legend for the dot colours, matching getNodeColor for the colour mode in use
+  const nodeLegend = (() => {
+    const papers = visibleNodes.filter((n) => n.node_type === 'paper');
+    if (colorMode === 'stance')
+      return [['Supporting', '#059669'], ['Mixed', '#d97706'], ['Contradicting', '#e11d48']];
+    if (colorMode === 'source')
+      return [['PubMed', '#2563eb'], ['arXiv', '#dc2626'], ['bioRxiv', '#059669'], ['Other sources', '#7c3aed']];
+    if (colorMode === 'cluster') {
+      const seen = new Map();
+      papers.forEach((n) => {
+        const id = Math.abs(n.cluster_id || 0);
+        if (!seen.has(id)) seen.set(id, n.cluster_label || `Cluster ${id + 1}`);
+      });
+      return [...seen.entries()]
+        .sort((a, b) => a[0] - b[0])
+        .map(([id, label]) => [label, CLUSTER_COLORS[id % CLUSTER_COLORS.length]]);
+    }
+    return [];
+  })();
 
   const getEdgeColor = (edge, isHighlighted) => {
     if (isHighlighted) return '#312e81';
@@ -333,14 +354,23 @@ export default function LiteratureGraph({ graph, papers = [], config, onGraphExp
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-semibold text-slate-900">
                 Literature map
               </h2>
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                {visibleNodes.length} Visible Nodes • {visibleEdges.length} Active Links
+              <span className="font-mono text-xs text-slate-500 tabular">
+                {visibleNodes.length} nodes · {visibleEdges.length} links
               </span>
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">
+            {visibleEdges.length === 0 && (
+              <p className="mt-2 flex gap-2 text-[13px] text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 max-w-[80ch]">
+                <Icon name="info" className="mt-0.5 text-slate-400" />
+                <span>
+                  None of these studies cite each other, so the dots are placed by year and impact only.
+                  {onViewChange && graph.view !== 'all' ? ' Choose All links to add wording similarity, claims and lineage.' : ''}
+                </span>
+              </p>
+            )}
+            <p className="text-xs text-slate-500 mt-2">
               {graph.view === 'all'
                 ? 'Links among the included studies: citations, wording similarity, claims and open questions, and research lineage.'
                 : 'Citation links among the included studies: one cites another, they share references, or they are cited together.'}{' '}
@@ -379,26 +409,26 @@ export default function LiteratureGraph({ graph, papers = [], config, onGraphExp
             <span className="text-[11px] font-semibold text-slate-500 mr-1">Export Graph:</span>
             <button
               onClick={handleExportGraphML}
-              className="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition"
+              className="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors"
               title="Export standard GraphML for Gephi / Cytoscape / NetworkX"
             >
               GraphML
             </button>
             <button
               onClick={handleExportNodesCSV}
-              className="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition"
+              className="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors"
             >
               Nodes CSV
             </button>
             <button
               onClick={handleExportEdgesCSV}
-              className="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition"
+              className="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors"
             >
               Edges CSV
             </button>
             <button
               onClick={handleExportJSON}
-              className="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition"
+              className="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors"
             >
               Graph JSON
             </button>
@@ -434,7 +464,7 @@ export default function LiteratureGraph({ graph, papers = [], config, onGraphExp
               <button
                 key={tab.id}
                 onClick={() => setLayerFilter(tab.id)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${
                   layerFilter === tab.id
                     ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
                     : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
@@ -721,9 +751,15 @@ export default function LiteratureGraph({ graph, papers = [], config, onGraphExp
             </svg>
           </div>
 
-          {/* Visual Legend */}
-          <div className="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
-            <div className="flex flex-wrap items-center gap-3">
+          {/* Visual legend: what the dot colours mean in the current colour mode, then the link and node shapes */}
+          <div className="mt-3 pt-2.5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              {nodeLegend.map(([label, color]) => (
+                <span key={label} className="inline-flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full inline-block" style={{ backgroundColor: color }} /> {label}
+                </span>
+              ))}
+              {nodeLegend.length > 0 && <span className="h-3 w-px bg-slate-200" aria-hidden="true" />}
               <span className="inline-flex items-center gap-1">
                 <span className="w-3 h-0.5 bg-sky-600 inline-block" /> Citation
               </span>
@@ -740,9 +776,7 @@ export default function LiteratureGraph({ graph, papers = [], config, onGraphExp
                 <span className="w-2.5 h-2.5 rotate-45 bg-amber-700 inline-block" /> Open question
               </span>
             </div>
-            <span className="text-slate-400">
-              Tip: Click any node or edge line to inspect its provenance & explanation
-            </span>
+            <span className="text-slate-400">Select a dot or a line to see where it comes from</span>
           </div>
         </div>
 
@@ -751,7 +785,7 @@ export default function LiteratureGraph({ graph, papers = [], config, onGraphExp
           {selectedEdge ? (
             <div className="space-y-3 text-xs">
               <div className="flex items-center justify-between">
-                <span className="inline-block px-2 py-0.5 rounded text-[10px] font-semibold uppercase bg-indigo-50 text-indigo-700 border border-indigo-200">
+                <span className="inline-block px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-50 text-slate-700 border border-slate-200">
                   Edge Inspector • {selectedEdge.network_layer || 'bibliographic'}
                 </span>
                 <button
@@ -763,7 +797,7 @@ export default function LiteratureGraph({ graph, papers = [], config, onGraphExp
               </div>
 
               <div>
-                <h3 className="text-sm font-bold text-slate-900">
+                <h3 className="text-sm font-semibold text-slate-900">
                   {(nodeMap[selectedEdge.source]?.label || selectedEdge.source)}{' '}
                   {selectedEdge.directed ? '→' : '↔'}{' '}
                   {(nodeMap[selectedEdge.target]?.label || selectedEdge.target)}
@@ -787,7 +821,7 @@ export default function LiteratureGraph({ graph, papers = [], config, onGraphExp
                       {selectedEdge.shared_concepts.map((c, idx) => (
                         <span
                           key={idx}
-                          className="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[10px] text-slate-700"
+                          className="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[11px] text-slate-700"
                         >
                           {c}
                         </span>
@@ -826,7 +860,7 @@ export default function LiteratureGraph({ graph, papers = [], config, onGraphExp
             <div className="space-y-3.5 text-xs">
               <div>
                 <div className="flex items-center justify-between gap-1 mb-1.5">
-                  <span className="inline-block px-2 py-0.5 rounded text-[10px] font-semibold uppercase bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  <span className="inline-block px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-50 text-slate-700 border border-slate-200">
                     {selectedNode.node_type === 'paper'
                       ? selectedNode.is_citation_context_only
                         ? 'Citation-Context Paper'
@@ -845,7 +879,7 @@ export default function LiteratureGraph({ graph, papers = [], config, onGraphExp
                   </button>
                 </div>
 
-                <h3 className="text-sm font-bold text-slate-900 leading-snug">{selectedNode.full_title}</h3>
+                <h3 className="text-sm font-semibold text-slate-900 leading-snug">{selectedNode.full_title}</h3>
                 <p className="text-xs text-slate-500 mt-1">
                   {selectedNode.year ? `Year: ${selectedNode.year} • ` : ''}
                   {selectedNode.node_type === 'paper'
@@ -864,7 +898,7 @@ export default function LiteratureGraph({ graph, papers = [], config, onGraphExp
                     {selectedNode.importance_roles.map((r) => (
                       <span
                         key={r}
-                        className="px-2 py-0.5 rounded-full text-[10px] font-semibold text-white"
+                        className="px-2 py-0.5 rounded-full text-[11px] font-semibold text-white"
                         style={{ backgroundColor: ROLE_COLORS[r] || '#475569' }}
                       >
                         {ROLE_LABELS[r] || r}
@@ -923,7 +957,7 @@ export default function LiteratureGraph({ graph, papers = [], config, onGraphExp
                   <button
                     onClick={handleExpandNode}
                     disabled={expanding}
-                    className="w-full py-2 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition"
+                    className="w-full py-2 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition-colors"
                   >
                     {expanding ? 'Fetching Citation Network...' : '+ Expand Node Citations'}
                   </button>
@@ -942,7 +976,7 @@ export default function LiteratureGraph({ graph, papers = [], config, onGraphExp
             </div>
           ) : (
             <div className="text-xs text-slate-500 space-y-3">
-              <h3 className="text-sm font-bold text-slate-900">Details</h3>
+              <h3 className="text-sm font-semibold text-slate-900">Details</h3>
               <p>
                 Click any <strong>Study</strong>, <strong>Synthesized Claim</strong>, <strong>Knowledge Gap</strong>, or <strong>Hugging Face Artifact</strong> node to inspect its structural role, rationale, and metadata completeness.
               </p>
@@ -968,7 +1002,7 @@ export default function LiteratureGraph({ graph, papers = [], config, onGraphExp
         <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
-              <h3 className="text-sm font-bold text-slate-900">
+              <h3 className="text-sm font-semibold text-slate-900">
                 What the map shows
               </h3>
               <p className="text-xs text-slate-500">
@@ -985,13 +1019,13 @@ export default function LiteratureGraph({ graph, papers = [], config, onGraphExp
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             {interp.research_themes_summary && (
               <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                <div className="font-bold text-slate-800 mb-1">1. Major Research Streams & Themes</div>
+                <div className="font-semibold text-slate-800 mb-1">1. Major Research Streams & Themes</div>
                 <p className="text-slate-600 leading-relaxed">{interp.research_themes_summary}</p>
               </div>
             )}
             {interp.intellectual_foundations_summary && (
               <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                <div className="font-bold text-slate-800 mb-1">2. Foundational, Hub & Bridge Contributions</div>
+                <div className="font-semibold text-slate-800 mb-1">2. Foundational, Hub & Bridge Contributions</div>
                 <p className="text-slate-600 leading-relaxed">
                   {interp.intellectual_foundations_summary}{' '}
                   {interp.cross_theme_connections_summary || ''}
@@ -1000,7 +1034,7 @@ export default function LiteratureGraph({ graph, papers = [], config, onGraphExp
             )}
             {interp.scientific_evidence_relationships_summary && (
               <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                <div className="font-bold text-slate-800 mb-1">
+                <div className="font-semibold text-slate-800 mb-1">
                   3. Evidence Convergence, Contradictions & Lineage
                 </div>
                 <p className="text-slate-600 leading-relaxed">
@@ -1012,7 +1046,7 @@ export default function LiteratureGraph({ graph, papers = [], config, onGraphExp
             {interp.network_limitations_and_disclosures &&
               interp.network_limitations_and_disclosures.length > 0 && (
                 <div className="p-3 rounded-lg bg-amber-50/60 border border-amber-200">
-                  <div className="font-bold text-amber-900 mb-1">
+                  <div className="font-semibold text-amber-900 mb-1">
                     4. Citation Coverage & Structural Sparsity Disclosures
                   </div>
                   <p className="text-amber-800 leading-relaxed">

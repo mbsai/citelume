@@ -6,7 +6,8 @@ import LiteratureGraph from './components/LiteratureGraph';
 import PoolMap from './components/PoolMap';
 import KnowledgeGapMatrix from './components/KnowledgeGapMatrix';
 import HuggingFacePanel from './components/HuggingFacePanel';
-import { ResultsCards, ResultsTabStrip } from './components/ResultsNav';
+import { ResultsTabStrip, ResultsSummary } from './components/ResultsNav';
+import Icon from './components/Icon';
 import SelectionPanel from './components/SelectionPanel';
 import {
   analyseCorpus,
@@ -103,9 +104,12 @@ function LlmStatusBanner({ auditTrail }) {
   const llmTasks = auditTrail.filter((t) => t.model_used !== 'deterministic_offline_engine');
   if (auditTrail.length > 0 && llmTasks.length === 0) {
     return (
-      <div className="bg-slate-50 border border-slate-300 text-slate-700 rounded-xl p-3 text-xs">
-        No LLM is configured, so this report was built with offline (rule-based) extraction only. Add an API key
-        in ⚙ API Keys & Sources Setup for AI-written synthesis.
+      <div className="flex gap-2 bg-white border border-slate-200 text-slate-600 rounded-xl px-4 py-3 text-[13px]">
+        <Icon name="info" className="mt-0.5 text-slate-400" />
+        <span>
+          No LLM is configured, so this report was built with offline (rule-based) extraction only. Add an API key
+          in API keys and sources for AI-written synthesis.
+        </span>
       </div>
     );
   }
@@ -126,14 +130,14 @@ function LlmStatusBanner({ auditTrail }) {
   const reasons = [...new Set(degraded.map(failureReason))];
   return (
     <div
-      className={`rounded-xl p-3 text-xs border ${
-        degraded.length > 0 ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-sky-50 border-sky-300 text-sky-900'
+      className={`rounded-xl px-4 py-3 text-[13px] border ${
+        degraded.length > 0 ? 'bg-amber-50 border-amber-200 text-amber-900' : 'bg-white border-slate-200 text-slate-600'
       }`}
     >
       {degraded.length > 0 && (
         <>
           <p className="font-semibold">
-            ⚠ {degraded.length} of {llmTasks.length} AI steps fell back to offline (rule-based) extraction, so parts of
+            {degraded.length} of {llmTasks.length} AI steps fell back to offline (rule-based) extraction, so parts of
             this report are less detailed.
           </p>
           <ul className="mt-1 list-disc pl-5 space-y-0.5">
@@ -142,13 +146,13 @@ function LlmStatusBanner({ auditTrail }) {
             ))}
           </ul>
           <p className="mt-1 text-amber-800">
-            Try again shortly, pick another model, or add backup models in ⚙ API Keys & Sources Setup.
+            Try again shortly, pick another model, or add backup models in API keys and sources.
           </p>
         </>
       )}
       {fallbackNotes.map((n) => (
         <p key={n} className={degraded.length > 0 ? 'mt-1' : ''}>
-          ↪ {n}
+          {n}
         </p>
       ))}
     </div>
@@ -159,8 +163,8 @@ function LlmStatusBanner({ auditTrail }) {
 function DeepResearchModelNote({ model, hasLlm, scale, override, onOverride }) {
   return (
     <div
-      className={`w-full rounded-lg border px-3 py-2 text-xs ${
-        scale.tier === 'small' && hasLlm ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-purple-50 border-purple-200 text-purple-900'
+      className={`w-full rounded-lg border px-3 py-2 text-[13px] ${
+        scale.tier === 'small' && hasLlm ? 'bg-amber-50 border-amber-200 text-amber-900' : 'bg-slate-50 border-slate-200 text-slate-700'
       }`}
     >
       <p>
@@ -194,7 +198,7 @@ function IncompleteReviewBanner({ report }) {
   const total = report.included + left;
   const kind = report.selection_method === 'scoping' ? 'scoping review' : 'systematic review';
   return (
-    <div className="bg-amber-50 border border-amber-300 text-amber-900 rounded-xl p-3 text-xs" role="note">
+    <div className="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-4 py-3 text-[13px]" role="note">
       <strong>
         Not complete: {report.included} of {total} eligible studies were synthesised.
       </strong>{' '}
@@ -211,15 +215,33 @@ function ScreeningNotes({ warnings, papers }) {
   );
   const fullText = papers.filter((p) => p.full_text_source).length;
   if (!relevance.length && !papers.length) return null;
+  const problems = relevance.filter((w) => w.startsWith('Source unavailable'));
+  const notes = relevance.filter((w) => !w.startsWith('Source unavailable'));
   return (
-    <div className="bg-sky-50 border border-sky-200 text-sky-900 rounded-xl p-3 text-xs space-y-1">
-      <p>
-        Open-access full text was used for {fullText} of {papers.length} studies; the rest were read from abstracts
-        (paywalled articles are not retrieved).
-      </p>
-      {relevance.map((w) => (
-        <p key={w}>{w}</p>
-      ))}
+    <div className="space-y-2">
+      {problems.length > 0 && (
+        <div className="flex gap-2 bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-4 py-3 text-[13px]">
+          <Icon name="alert" className="mt-0.5 text-amber-600" />
+          <div className="space-y-1">
+            {problems.map((w) => (
+              <p key={w}>{w}</p>
+            ))}
+          </div>
+        </div>
+      )}
+      <div className="flex gap-2 bg-white border border-slate-200 text-slate-600 rounded-xl px-4 py-3 text-[13px]">
+        <Icon name="info" className="mt-0.5 text-slate-400" />
+        <div className="space-y-1">
+          <p>
+            Open-access full text was used for <span className="font-mono">{fullText}</span> of{' '}
+            <span className="font-mono">{papers.length}</span> studies; the rest were read from abstracts (paywalled
+            articles are not retrieved).
+          </p>
+          {notes.map((w) => (
+            <p key={w}>{w}</p>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
@@ -229,8 +251,8 @@ function DemoBanner({ demo, hasOwnKey, onOpenConfig }) {
   const r = demo.remaining || {};
   const l = demo.limits || {};
   return (
-    <div className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-xs text-indigo-900 space-y-1">
-      <div className="font-semibold">Free public demo</div>
+    <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-[13px] text-slate-700 space-y-1">
+      <div className="font-medium text-slate-900">Free public demo</div>
       {hasOwnKey ? (
         <div>
           You are using your own LLM key, so the daily search limits do not apply (evidence gap maps, which use the
@@ -243,7 +265,7 @@ function DemoBanner({ demo, hasOwnKey, onOpenConfig }) {
           <strong>{r.standard ?? 0} of {l.standard ?? 3} Standard</strong> and{' '}
           <strong>{r.deep_research ?? 0} of {l.deep_research ?? 1} guided review{(l.deep_research ?? 1) === 1 ? '' : 's'}</strong>{' '}
           and <strong>{r.gap_map ?? 0} of {l.gap_map ?? 1} evidence gap map{(l.gap_map ?? 1) === 1 ? '' : 's'}</strong> (resets {demo.resets || '00:00 UTC'}).{' '}
-          <button type="button" onClick={onOpenConfig} className="underline font-medium">Add your own LLM key</button> for unlimited use.
+          <button type="button" onClick={onOpenConfig} className="underline underline-offset-2 text-indigo-700 hover:text-indigo-900">Add your own LLM key</button> for unlimited use.
         </div>
       )}
       {!demo.server_key_configured && !hasOwnKey && (
@@ -280,6 +302,19 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('synthesis');
   // Search options (field, review type, sources) fold away once results are on screen
   const [optionsOpen, setOptionsOpen] = useState(true);
+  // Search history panel: open on wide screens until a result is on screen, so the results get the full width
+  const [historyOpen, setHistoryOpen] = useState(() => typeof window !== 'undefined' && window.innerWidth >= 1024);
+  // The sticky header's height (it grows with the results tab strip), shared with the history panel's sticky offset
+  const headerRef = useRef(null);
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() =>
+      document.documentElement.style.setProperty('--header-h', `${el.offsetHeight}px`)
+    );
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const resultsRef = useRef(null);
   // Scroll the results to just below the sticky header (its height varies with screen width and the tab strip)
   const scrollToResults = () =>
@@ -435,6 +470,7 @@ export default function App() {
 
   const showResult = (data) => {
     setResult(data);
+    setHistoryOpen(false); // a new result gets the full width; reopening a saved one leaves the panel as it is
     setActiveTab('synthesis');
     setOptionsOpen(false);
     scrollToResults();
@@ -641,115 +677,145 @@ export default function App() {
     });
   };
 
+  const SOURCES = [
+    ['enable_pubmed', 'PubMed'],
+    ['enable_arxiv', 'arXiv'],
+    ['enable_biorxiv', 'bioRxiv and medRxiv'],
+    ['enable_s2', 'Semantic Scholar'],
+    ['enable_openalex', 'OpenAlex'],
+    ['enable_clinicaltrials', 'ClinicalTrials.gov'],
+    ['enable_hf', 'Hugging Face'],
+    ['enable_fulltext', 'Open-access full text'],
+  ];
+  const MODES = [
+    ['standard', 'zap', 'Quick answer', 'up to 20 studies', 'Quick'],
+    ['deep_research', 'compass', 'Guided review', 'up to 60 studies', 'Guided'],
+    ['gap_map', 'grid', 'Evidence gap map', 'counts by design', 'Gap map'],
+  ];
+  const showResults = result && !loading && mode !== 'gap_map';
+  const shownTab = activeTab === 'huggingface' && !(result?.hf_resources?.length) ? 'synthesis' : activeTab;
+
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800">
-      {/* Top Navbar */}
-      <header className="border-b border-slate-200 bg-white/95 backdrop-blur sticky top-0 z-30 shadow-sm">
-        <div className="max-w-[1440px] mx-auto px-4 py-2.5 md:py-3.5 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center font-black text-white shadow-sm">
-              CL
-            </div>
-            <div>
-              <h1 className="text-base font-bold text-slate-900 tracking-tight">
-                CiteLume<span className="hidden md:inline"> — Synthesis, Evidence Matrix, Gap Discovery & Network Mapping</span>
-              </h1>
-              <p className="hidden md:block text-[11px] text-slate-500">
-                Multi-Repository Literature Synthesis • Structured Evidence Table • Knowledge Gap Matrix • Interactive Network Map • Hugging Face Hub
-              </p>
-            </div>
+    <div className="min-h-screen bg-[#f5f4f0] text-slate-800">
+      <header ref={headerRef} className="border-b border-slate-200 bg-white/95 backdrop-blur sticky top-0 z-30">
+        <div className="max-w-[1600px] mx-auto px-4 md:px-6 h-14 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setHistoryOpen((o) => !o)}
+              aria-expanded={historyOpen}
+              aria-controls="query-history"
+              title={historyOpen ? 'Hide history' : 'Show history'}
+              className="h-8 px-2 -ml-2 rounded-lg inline-flex items-center gap-2 text-[13px] text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+            >
+              <Icon name="history" />
+              <span className="hidden sm:inline">History</span>
+              {history.length > 0 && <span className="font-mono text-[11px] text-slate-400">{history.length}</span>}
+            </button>
+            <span className="h-5 w-px bg-slate-200" aria-hidden="true" />
+            <h1 className="flex items-baseline gap-2 min-w-0">
+              <span className="text-[17px] font-semibold text-slate-900 tracking-tight">
+                Cite<span className="text-indigo-600">Lume</span>
+              </span>
+              <span className="hidden lg:inline truncate text-[13px] text-slate-500">
+                Cited synthesis, evidence tables, open questions and literature maps
+              </span>
+            </h1>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <button
-              onClick={() => setConfigOpen(true)}
-              className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 flex items-center gap-2 transition"
-            >
-              <span className="sm:hidden">⚙ Setup</span>
-              <span className="hidden sm:inline">⚙ API Keys & Sources Setup</span>
-              <span className="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 border border-indigo-200 text-[10px] font-bold">
-                {config.llm_provider.toUpperCase()}
-              </span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setConfigOpen(true)}
+            className="h-9 px-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[13px] font-medium text-slate-800 inline-flex items-center gap-2 transition-colors shrink-0"
+          >
+            <Icon name="settings" className="text-slate-500" />
+            <span className="sm:hidden">API keys</span><span className="hidden sm:inline">API keys and sources</span>
+            <span className="hidden md:inline font-mono text-[11px] text-slate-500">{config.llm_provider}</span>
+          </button>
         </div>
-        {result && !loading && mode !== 'gap_map' && <ResultsTabStrip result={result} activeTab={activeTab} onSelect={selectTab} />}
+        {showResults && <ResultsTabStrip result={result} activeTab={shownTab} onSelect={selectTab} />}
       </header>
 
-      {/* Main Layout: Left Query History Side Box + Right Workspace */}
-      <div className="max-w-[1440px] mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Sidebar: Query History with Saved Results */}
-        <aside className="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm lg:sticky lg:top-20 max-h-[85vh] flex flex-col">
-          <div className="flex items-center justify-between border-b border-slate-200 pb-3 mb-3">
+      <div
+        className={`max-w-[1600px] mx-auto px-4 md:px-6 py-4 md:py-6 grid grid-cols-1 gap-4 md:gap-6 items-start ${
+          historyOpen ? 'lg:grid-cols-[280px_minmax(0,1fr)]' : ''
+        }`}
+      >
+        {historyOpen && (
+        <aside
+          id="query-history"
+          className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col lg:sticky lg:top-[calc(var(--header-h,56px)+24px)] max-h-[60vh] lg:max-h-[calc(100vh-var(--header-h,56px)-48px)]"
+        >
+          <div className="flex items-start justify-between gap-2 pb-3 mb-3 border-b border-slate-200">
             <div>
-              <h2 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
-                Query History & Saved Results
-              </h2>
-              <p className="text-[11px] text-slate-500 mt-0.5">
-                Click any past query to reload its synthesis & tables
-              </p>
+              <h2 className="text-sm font-semibold text-slate-900">History</h2>
+              <p className="text-xs text-slate-500 mt-0.5">Kept in this browser</p>
             </div>
-            {history.length > 0 && (
+            <div className="flex items-center gap-1">
+              {history.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleClearHistory}
+                  className="h-7 px-2 rounded-md whitespace-nowrap text-xs text-slate-500 hover:text-rose-700 hover:bg-rose-50 transition-colors"
+                >
+                  Clear all
+                </button>
+              )}
               <button
                 type="button"
-                onClick={handleClearHistory}
-                className="text-[11px] text-rose-600 hover:text-rose-700 font-semibold px-2 py-0.5 rounded hover:bg-rose-50 transition"
+                onClick={() => setHistoryOpen(false)}
+                className="h-7 w-7 rounded-md inline-flex items-center justify-center text-slate-400 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+                title="Hide history"
+                aria-label="Hide history"
               >
-                Clear All
+                <Icon name="close" />
               </button>
-            )}
+            </div>
           </div>
 
           {history.length === 0 ? (
-            <div className="text-xs text-slate-500 bg-slate-50 border border-dashed border-slate-200 rounded-xl p-4 text-center my-2">
-              No queries run yet. Your search queries and full synthesized results will appear here automatically.
-            </div>
+            <p className="text-xs text-slate-500 py-2">
+              No searches yet. Each search and its full results are kept here.
+            </p>
           ) : (
-            <div className="space-y-2.5 overflow-y-auto pr-1 flex-1">
+            <div className="space-y-1 overflow-y-auto -mx-2 flex-1">
               {history.map((item) => {
                 const isActive = activeHistoryId === item.id;
                 return (
                   <div
                     key={item.id}
+                    role="button"
+                    tabIndex={0}
                     onClick={() => handleSelectHistoryItem(item)}
-                    className={`p-3 rounded-xl border cursor-pointer transition group ${
-                      isActive
-                        ? 'bg-indigo-50/90 border-indigo-300 shadow-sm'
-                        : 'bg-slate-50/70 hover:bg-slate-100/80 border-slate-200'
+                    onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleSelectHistoryItem(item)}
+                    aria-current={isActive ? 'true' : undefined}
+                    className={`px-2 py-2 rounded-lg cursor-pointer transition-colors group ${
+                      isActive ? 'bg-slate-100 shadow-[inset_2px_0_0_#4f46e5]' : 'hover:bg-slate-50'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-xs font-semibold text-slate-800 line-clamp-2 leading-snug">
-                        {item.query}
-                      </p>
+                      <p className="text-[13px] leading-5 text-slate-800 line-clamp-2">{item.query}</p>
                       <button
                         type="button"
                         onClick={(e) => handleDeleteHistoryItem(item.id, e)}
-                        className="text-slate-400 hover:text-rose-600 text-xs px-1 opacity-70 group-hover:opacity-100"
+                        className="h-5 w-5 rounded inline-flex items-center justify-center text-slate-400 hover:text-rose-700 opacity-60 group-hover:opacity-100 transition-opacity"
                         title="Remove from history"
+                        aria-label="Remove from history"
                       >
-                        ✕
+                        <Icon name="close" size={14} />
                       </button>
                     </div>
-                    <div className="flex flex-wrap items-center gap-1.5 mt-2 text-[10px]">
-                      <span
-                        className={`px-1.5 py-0.5 rounded font-semibold ${
-                          item.mode === 'deep_research'
-                            ? 'bg-purple-100 text-purple-800 border border-purple-200'
-                            : 'bg-indigo-100 text-indigo-800 border border-indigo-200'
-                        }`}
-                      >
-                        {item.mode === 'deep_research' ? 'Guided' : 'Quick (≤20)'}
-                      </span>
-                      <span className="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">
-                        {item.paperCount} papers
-                      </span>
+                    <div className="flex flex-wrap items-center gap-x-2 mt-1 text-[11px] text-slate-500">
+                      <span>{item.mode === 'deep_research' ? 'Guided review' : 'Quick answer'}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-mono">{item.paperCount} studies</span>
                       {item.hfCount > 0 && (
-                        <span className="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-medium">
-                          {item.hfCount} HF
-                        </span>
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="font-mono">{item.hfCount} HF</span>
+                        </>
                       )}
-                      <span className="text-slate-400 ml-auto">{item.timestamp}</span>
+                      <span className="ml-auto font-mono text-slate-400">{item.timestamp}</span>
                     </div>
                   </div>
                 );
@@ -757,16 +823,12 @@ export default function App() {
             </div>
           )}
         </aside>
+        )}
 
-        {/* Main Workspace Column */}
-        <main className="lg:col-span-9 space-y-6">
-          {/* Query Box & Mode Selector */}
-          <form
-            onSubmit={handleSubmit}
-            className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4"
-          >
+        <main className="min-w-0 space-y-4 md:space-y-6">
+          <form onSubmit={handleSubmit} className="bg-white border border-slate-200 rounded-xl p-4 md:p-5 space-y-4">
             <DemoBanner demo={demo} hasOwnKey={!!config.llm_api_key} onOpenConfig={() => setConfigOpen(true)} />
-            <div className="flex flex-col md:flex-row gap-3">
+            <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
               <input
                 type="text"
                 value={query}
@@ -776,119 +838,97 @@ export default function App() {
                   setGapSetupOpen(false);
                   setPendingCorpus(null);
                 }}
-                placeholder="Ask a research question, list keywords, or paste a DOI / PubMed / arXiv link..."
-                className="flex-1 bg-slate-50 border border-slate-300 focus:border-indigo-500 focus:bg-white rounded-xl px-4 py-3 text-sm text-slate-900 outline-none transition"
+                aria-label="Research question"
+                placeholder="Ask a research question, or paste a DOI, PubMed or arXiv link"
+                className="w-full sm:flex-1 min-w-0 h-11 shrink-0 bg-white border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 rounded-lg px-3.5 text-[15px] text-slate-900 placeholder:text-slate-400 outline-none transition-colors"
               />
               <button
                 type="submit"
                 disabled={loading || deepBlocked}
                 title={deepBlocked ? 'The guided review needs a larger model - see the note below, or tick "Run anyway"' : undefined}
-                className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white font-semibold text-sm shadow-sm transition shrink-0"
+                className="h-11 px-5 rounded-lg bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] disabled:opacity-60 text-white font-medium text-sm transition-[background-color,transform] shrink-0"
               >
                 {loading
                   ? mode === 'deep_research'
-                    ? 'Running the guided review...'
+                    ? 'Running the guided review'
                     : mode === 'gap_map'
-                    ? 'Counting records...'
-                    : 'Synthesizing (≤20 Papers)...'
+                    ? 'Counting records'
+                    : 'Synthesizing up to 20 studies'
                   : mode === 'deep_research'
                   ? 'Set up the guided review'
                   : mode === 'gap_map'
                   ? 'Set up the gap map'
-                  : 'Synthesize & Map Literature (Up to 20 Papers)'}
+                  : 'Synthesize up to 20 studies'}
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              {/* Mode Toggle: Standard (max 20) vs Deep Research (max 60) */}
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs text-slate-500 font-medium">Review:</span>
-                <button
-                  type="button"
-                  onClick={() => setMode('standard')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition border ${
-                    mode === 'standard'
-                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-                      : 'bg-slate-50 text-slate-600 border-slate-300 hover:bg-slate-100'
-                  }`}
-                >
-                  ⚡ Quick answer (up to 20 studies)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMode('deep_research')}
-                  aria-describedby="guided-review-hint"
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition border ${
-                    mode === 'deep_research'
-                      ? 'bg-purple-600 text-white border-purple-600 shadow-sm'
-                      : 'bg-slate-50 text-slate-600 border-slate-300 hover:bg-slate-100'
-                  }`}
-                >
-                  🧭 Guided review
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMode('gap_map')}
-                  aria-describedby="gap-map-hint"
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition border ${
-                    mode === 'gap_map'
-                      ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
-                      : 'bg-slate-50 text-slate-600 border-slate-300 hover:bg-slate-100'
-                  }`}
-                >
-                  🗺 Evidence gap map
-                </button>
-                <span id="gap-map-hint" className="sr-only">
-                  Count how much research exists for each intervention and outcome, by study design
-                </span>
-                <span id="guided-review-hint" className="sr-only">
-                  Set the purpose, the parts of the question and the eligibility criteria before searching
-                </span>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div
+                role="radiogroup"
+                aria-label="Review type"
+                className="flex w-full sm:w-auto overflow-x-auto p-1 gap-1 rounded-lg bg-slate-100"
+                style={{ scrollbarWidth: 'none' }}
+              >
+                {MODES.map(([value, icon, label, hint, short]) => {
+                  const on = mode === value;
+                  return (
+                    <button
+                      key={value}
+                      type="button"
+                      role="radio"
+                      aria-checked={on}
+                      onClick={() => setMode(value)}
+                      aria-describedby={value === 'gap_map' ? 'gap-map-hint' : value === 'deep_research' ? 'guided-review-hint' : undefined}
+                      className={`flex-1 sm:flex-none shrink-0 h-8 px-2 sm:px-3 rounded-md inline-flex items-center justify-center gap-2 text-[13px] transition-colors ${
+                        on ? 'bg-white text-slate-900 font-medium shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-slate-200' : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      <Icon name={icon} className={`hidden sm:block ${on ? 'text-indigo-600' : 'text-slate-400'}`} />
+                      <span className="sm:hidden">{short}</span>
+                      <span className="hidden sm:inline">{label}</span>
+                      <span className="hidden md:inline text-xs text-slate-400">{hint}</span>
+                    </button>
+                  );
+                })}
               </div>
+              <span id="gap-map-hint" className="sr-only">
+                Count how much research exists for each intervention and outcome, by study design
+              </span>
+              <span id="guided-review-hint" className="sr-only">
+                Set the purpose, the parts of the question and the eligibility criteria before searching
+              </span>
 
               {result && (
                 <button
                   type="button"
                   onClick={() => setOptionsOpen((o) => !o)}
                   aria-expanded={optionsOpen}
-                  className="text-xs font-semibold text-indigo-700 hover:text-indigo-900 px-2 py-1 rounded-lg hover:bg-indigo-50"
+                  className="h-8 px-2 rounded-md inline-flex items-center gap-1 text-[13px] text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
                 >
-                  {optionsOpen ? 'Hide search options ▴' : 'Search options ▾'}
+                  {optionsOpen ? 'Hide search options' : 'Search options'}
+                  <Icon name="chevronDown" size={14} className={`transition-transform ${optionsOpen ? 'rotate-180' : ''}`} />
                 </button>
               )}
               {!optionsOpen && (
-                <p className="w-full text-[11px] text-slate-500">
+                <p className="w-full text-xs text-slate-500">
                   Field: {(DOMAIN_OPTIONS.find(([v]) => v === domain) || DOMAIN_OPTIONS[0])[1]} · Sources:{' '}
-                  {[
-                    ['enable_pubmed', 'PubMed'],
-                    ['enable_arxiv', 'arXiv'],
-                    ['enable_biorxiv', 'bioRxiv/medRxiv'],
-                    ['enable_s2', 'Semantic Scholar'],
-                    ['enable_openalex', 'OpenAlex'],
-                    ['enable_clinicaltrials', 'ClinicalTrials.gov'],
-                    ['enable_hf', 'Hugging Face'],
-                  ]
-                    .filter(([k]) => config[k])
-                    .map(([, l]) => l)
-                    .join(', ') || 'none'}
+                  {SOURCES.filter(([k]) => k !== 'enable_fulltext' && config[k]).map(([, l]) => l).join(', ') || 'none'}
                   {config.enable_fulltext ? ' · open full text on' : ''}
                 </p>
               )}
               {optionsOpen && (<>
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <label className="inline-flex items-center gap-1.5">
-                  <span className="text-slate-500 font-medium">Field:</span>
-                  <select
-                    value={domain}
-                    onChange={(e) => setDomain(e.target.value)}
-                    className="bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-800"
-                  >
-                    {DOMAIN_OPTIONS.map(([val, label]) => (
-                      <option key={val || 'auto'} value={val}>{label}</option>
-                    ))}
-                  </select>
-                </label>
-              </div>
+              <label className="w-full flex flex-wrap items-center gap-2 text-[13px]">
+                <span className="text-slate-500 w-16 shrink-0">Field</span>
+                <select
+                  value={domain}
+                  onChange={(e) => setDomain(e.target.value)}
+                  className="h-8 max-w-full bg-white border border-slate-300 rounded-md px-2 text-[13px] text-slate-800"
+                >
+                  {DOMAIN_OPTIONS.map(([val, label]) => (
+                    <option key={val || 'auto'} value={val}>{label}</option>
+                  ))}
+                </select>
+              </label>
 
               {mode === 'deep_research' && (
                 <DeepResearchModelNote
@@ -900,48 +940,41 @@ export default function App() {
                 />
               )}
 
-              {/* Interactive Checkboxes to Tick / Untick Repositories Before Search (a gap map always counts in
-                  PubMed and OpenAlex) */}
-              {mode !== 'gap_map' && <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="text-slate-500 font-medium mr-1">Include Repositories:</span>
-                {[
-                  ['enable_pubmed', 'PubMed'],
-                  ['enable_arxiv', 'arXiv (Public)'],
-                  ['enable_biorxiv', 'bioRxiv / medRxiv (Public)'],
-                  ['enable_s2', 'Semantic Scholar'],
-                  ['enable_openalex', 'OpenAlex'],
-                  ['enable_clinicaltrials', 'ClinicalTrials.gov (trial registry)'],
-                  ['enable_hf', 'Hugging Face Hub'],
-                  ['enable_fulltext', 'Open-access full text'],
-                ].map(([fieldKey, label]) => {
-                  const enabled = !!config[fieldKey];
-                  return (
-                    <label
-                      key={fieldKey}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border cursor-pointer select-none transition ${
-                        enabled
-                          ? 'bg-emerald-50 border-emerald-300 text-emerald-800 font-semibold'
-                          : 'bg-slate-50 border-slate-200 text-slate-400 hover:text-slate-600'
-                      }`}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={enabled}
-                        onChange={(e) => {
-                          const checked = e.target.checked;
-                          setConfig((prev) => {
-                            const next = { ...prev, [fieldKey]: checked };
-                            localStorage.setItem('citelume_config', JSON.stringify(next));
-                            return next;
-                          });
-                        }}
-                        className="accent-emerald-600 rounded cursor-pointer"
-                      />
-                      <span>{label}</span>
-                    </label>
-                  );
-                })}
-              </div>}
+              {/* Sources to search (a gap map always counts in PubMed and OpenAlex) */}
+              {mode !== 'gap_map' && (
+                <fieldset className="w-full flex flex-wrap items-center gap-2 text-[13px]">
+                  <legend className="sr-only">Sources</legend>
+                  <span className="text-slate-500 w-16 shrink-0" aria-hidden="true">Sources</span>
+                  {SOURCES.map(([fieldKey, label]) => {
+                    const enabled = !!config[fieldKey];
+                    return (
+                      <label
+                        key={fieldKey}
+                        className={`inline-flex items-center gap-2 h-8 px-2.5 rounded-md border cursor-pointer select-none transition-colors ${
+                          enabled
+                            ? 'bg-white border-slate-300 text-slate-800'
+                            : 'bg-slate-50 border-slate-200 text-slate-400 hover:text-slate-600'
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={enabled}
+                          onChange={(e) => {
+                            const checked = e.target.checked;
+                            setConfig((prev) => {
+                              const next = { ...prev, [fieldKey]: checked };
+                              localStorage.setItem('citelume_config', JSON.stringify(next));
+                              return next;
+                            });
+                          }}
+                          className="accent-indigo-600 cursor-pointer"
+                        />
+                        <span>{label}</span>
+                      </label>
+                    );
+                  })}
+                </fieldset>
+              )}
               </>)}
             </div>
           </form>
@@ -984,41 +1017,36 @@ export default function App() {
             />
           )}
 
-          {/* Live Progress Indicator driven by the backend's reported pipeline stage */}
+          {/* Live progress, driven by the backend's reported pipeline stage */}
           {loading && (
-            <div className="bg-indigo-50/90 border border-indigo-200 rounded-2xl p-5 shadow-sm space-y-3">
-              <div className="flex items-center gap-3.5">
-                <div className="w-7 h-7 rounded-full border-3 border-indigo-200 border-t-indigo-600 animate-spin shrink-0" />
-                <div className="flex-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-indigo-700">
+            <div className="bg-white border border-slate-200 rounded-xl p-4 md:p-5 space-y-3" role="status" aria-live="polite">
+              <div className="flex items-start gap-3">
+                <div className="mt-0.5 w-5 h-5 rounded-full border-2 border-slate-200 border-t-indigo-600 animate-spin shrink-0" />
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                    <span className="text-[13px] font-medium text-slate-900">
                       {mode === 'deep_research'
-                        ? 'Guided Review Running...'
+                        ? 'Guided review running'
                         : mode === 'gap_map'
-                        ? 'Evidence Gap Map: Counting Records...'
-                        : 'Standard Literature Synthesis Running (Up to 20 Papers)...'}
+                        ? 'Evidence gap map: counting records'
+                        : 'Quick answer running (up to 20 studies)'}
                     </span>
-                    <span className="text-[11px] font-mono text-indigo-600 font-semibold">
+                    <span className="font-mono text-[11px] text-slate-500 tabular">
                       {progress.stage > 0
                         ? mode === 'gap_map'
                           ? `${progress.stage} of ${progress.total} queries`
                           : `Stage ${progress.stage} of ${progress.total}`
                         : 'Starting'}{' '}
-                      •{' '}
-                      {formatElapsed(elapsedSecs)} elapsed
+                      · {formatElapsed(elapsedSecs)}
                     </span>
                   </div>
-                  <p className="text-sm font-medium text-slate-800 mt-1 transition-all duration-300">
-                    {progress.label}
-                  </p>
-                  {progress.detail && (
-                    <p className="text-[11px] text-slate-500 mt-0.5">{progress.detail}</p>
-                  )}
+                  <p className="text-sm text-slate-700 mt-1">{progress.label}</p>
+                  {progress.detail && <p className="text-xs text-slate-500 mt-0.5">{progress.detail}</p>}
                 </div>
               </div>
-              <div className="w-full h-2 bg-indigo-100 rounded-full overflow-hidden">
+              <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-indigo-600 rounded-full transition-all duration-500 animate-pulse"
+                  className="h-full bg-indigo-600 rounded-full transition-[width] duration-500"
                   style={{ width: `${Math.min(95, (Math.max(progress.stage, 0.3) / progress.total) * 100)}%` }}
                 />
               </div>
@@ -1026,31 +1054,33 @@ export default function App() {
           )}
 
           {error && (
-            <div className="bg-rose-50 border border-rose-300 text-rose-800 rounded-xl p-4 text-xs font-medium">
+            <div className="bg-rose-50 border border-rose-200 text-rose-800 rounded-xl p-4 text-[13px]" role="alert">
               {error}
             </div>
           )}
 
           {mode === 'gap_map' && gapMap && !loading && !gapSetupOpen && <GapMapView map={gapMap} />}
 
-          {result && !loading && mode !== 'gap_map' && (
-            <div ref={resultsRef} className="space-y-3">
-              <ResultsCards result={result} activeTab={activeTab} onSelect={selectTab} />
+          {showResults && (
+            <div ref={resultsRef} className="space-y-3 scroll-mt-32">
+              <ResultsSummary result={result}>
+                <SelectionPanel
+                  embedded
+                  report={result.selection_report}
+                  papers={result.papers || []}
+                  understanding={result.decomposition_plan?.question_understanding}
+                />
+              </ResultsSummary>
               <IncompleteReviewBanner report={result.selection_report} />
               <LlmStatusBanner auditTrail={result.evidence_base?.task_audit_trail || []} />
               <ScreeningNotes warnings={result.warnings || []} papers={result.papers || []} />
-              <SelectionPanel
-                report={result.selection_report}
-                papers={result.papers || []}
-                understanding={result.decomposition_plan?.question_understanding}
-              />
             </div>
           )}
 
           {result && (
             <>
               {/* Active Tab View */}
-              {activeTab === 'synthesis' && (
+              {shownTab === 'synthesis' && (
                 <SynthesisPanel
                   data={result}
                   onRobChange={(recordId, rob) =>
@@ -1063,17 +1093,17 @@ export default function App() {
                   }
                 />
               )}
-              {activeTab === 'evidence' && (
+              {shownTab === 'evidence' && (
                 <EvidenceTable
                   papers={result.papers}
                   evidenceMatrix={result.evidence_matrix}
                   query={result.query}
                 />
               )}
-              {activeTab === 'gap_matrix' && (
+              {shownTab === 'gap_matrix' && (
                 <KnowledgeGapMatrix gapMatrix={result.gap_matrix} papers={result.papers} />
               )}
-              {activeTab === 'network' && (
+              {shownTab === 'network' && (
                 <div className="space-y-5">
                   <LiteratureGraph
                     graph={result.graph}
@@ -1087,7 +1117,7 @@ export default function App() {
                   <PoolMap pool={result.graph?.pool} />
                 </div>
               )}
-              {activeTab === 'huggingface' && <HuggingFacePanel resources={result.hf_resources} />}
+              {shownTab === 'huggingface' && <HuggingFacePanel resources={result.hf_resources} />}
             </>
           )}
         </main>

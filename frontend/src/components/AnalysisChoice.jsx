@@ -18,7 +18,7 @@ function ScreeningReview({ report, onApply, busy }) {
   const ready = pending.length > 0 && pending.every(([, c]) => c.reason.trim());
   return (
     <div className="border-t border-emerald-200 pt-3 space-y-2">
-      <h3 className="text-sm font-bold text-slate-800">Review the model&apos;s screening</h3>
+      <h3 className="text-sm font-semibold text-slate-800">Review the model&apos;s screening</h3>
       <p className="text-xs text-slate-600">
         The model ({report.screening_model}) answered each criterion for {decisions.length} records:{' '}
         {(report.screening_criteria || []).join('; ')}. A record is excluded if any criterion is clearly not met;
@@ -130,7 +130,7 @@ export default function AnalysisChoice({ summary, running, onAnalyse, onBack, on
   const notAnalysed = Math.max(0, summary.eligible - value);
   return (
     <div className="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-5 space-y-3" aria-label="Choose how many studies to analyse">
-      <h2 className="text-base font-bold text-slate-900">The search is done. How many studies should be analysed?</h2>
+      <h2 className="text-base font-semibold text-slate-900">The search is done. How many studies should be analysed?</h2>
       <ul className="text-sm text-slate-700 space-y-0.5">
         <li>
           {summary.records_found.toLocaleString()} records found; {summary.unique_records.toLocaleString()} after merging duplicates.

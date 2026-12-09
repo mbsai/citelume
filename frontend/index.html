@@ -3,17 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CiteLume — Synthesis, Evidence Table, Gap Matrix & Network Map</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>CiteLume: cited literature synthesis, evidence tables and gap maps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=container-queries"></script>
+  <script>
+    // One neutral grey ramp for every surface, border and text role (the class names stay "slate"), indigo as the
+    // only accent, Inter for the interface and JetBrains Mono for citation keys, counts and figures
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slate: {
+              50: '#fafafa', 100: '#f4f4f5', 200: '#e7e7ea', 300: '#d6d6db', 400: '#a1a1a8',
+              500: '#6f6f78', 600: '#52525a', 700: '#3f3f46', 800: '#27272b', 900: '#18181b', 950: '#0f0f11',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
   <style>
     body {
-      background-color: #f8fafc;
-      color: #1e293b;
+      background-color: #f5f4f0;
+      color: #27272b;
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
+    table, .tabular { font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #f1f5f9; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-track { background: #f4f4f5; }
+    ::-webkit-scrollbar-thumb { background: #d6d6db; border-radius: 4px; }
+    /* Citation keys: the one detail every claim carries */
+    .cite-key {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px; line-height: 16px; font-weight: 500;
+      color: #4338ca; background: #f4f4f5; border: 1px solid #e7e7ea;
+      border-radius: 4px; padding: 0 4px; margin: 0 1px;
+      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cite-key:hover { background: #eef2ff; border-color: #c7d2fe; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
   </style>
 </head>
 <body>
