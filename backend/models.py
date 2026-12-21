@@ -3,6 +3,15 @@ import re
 
 from pydantic import BaseModel, Field, field_validator
 
+# bioRxiv and medRxiv preprint DOIs. Cold Spring Harbor registered them under 10.1101 until late 2025 (dated form
+# 10.1101/2020.04.01.20050112, older 10.1101/123456); newer preprints use 10.64898. Other 10.1101 DOIs belong to
+# CSHL Press journals (Genome Research 10.1101/gr..., Genes & Development 10.1101/gad...), which are not preprints.
+_RXIV_DOI = re.compile(r"^10\.(?:1101|64898)/(?:\d{4}\.\d{2}\.\d{2}\.\d+|\d{6,})(?:v\d+)?$", re.I)
+
+
+def is_rxiv_preprint_doi(doi: Optional[str]) -> bool:
+    return bool(_RXIV_DOI.match((doi or "").strip()))
+
 
 class ApiKeysConfig(BaseModel):
     llm_provider: Literal[

@@ -16,7 +16,7 @@ import httpx
 
 from models import PaperRecord
 from services.source_budget import openalex_call_allowed
-from services.source_health import openalex_api_key, report_source_failure
+from services.source_health import openalex_api_key, report_source_failure, retrying_transport
 
 OPENALEX_WORKS_URL = "https://api.openalex.org/works"
 SELECT = ("id,doi,ids,title,publication_year,cited_by_count,abstract_inverted_index,authorships,primary_location,"
@@ -80,7 +80,8 @@ async def search_openalex(
     if key:
         params["api_key"] = key
     try:
-        async with httpx.AsyncClient(timeout=20.0, follow_redirects=True) as client:
+        # Retries a rate limit (429) or server error with short backoff, as the other search clients do
+        async with httpx.AsyncClient(transport=retrying_transport(), timeout=20.0, follow_redirects=True) as client:
             resp = await client.get(OPENALEX_WORKS_URL, params=params)
             resp.raise_for_status()
             return [record(i) for i in resp.json().get("results") or []]

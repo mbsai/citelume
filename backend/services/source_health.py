@@ -20,9 +20,13 @@ MAX_RETRY_AFTER_S = 8.0
 # source name -> (last error, fallback used or ""), for the current search (None outside a search)
 _SOURCE_FAILURES: ContextVar[Optional[Dict[str, tuple]]] = ContextVar("source_failures", default=None)
 # Extra advice shown with a failure, e.g. how to lift a rate limit
+_OPENALEX_KEY_HINT = (" OpenAlex now requires a free API key for regular use: add one under "
+                      "⚙ API Keys & Sources Setup (openalex.org/settings/api).")
+# Keyed by the exact source names passed to report_source_failure: OpenAlex as a full source (protocol 2.7) and
+# OpenAlex as the Semantic Scholar fallback
 _SOURCE_HINTS: Dict[str, str] = {
-    "Semantic Scholar / OpenAlex": " OpenAlex now requires a free API key for regular use: add one under "
-                                   "⚙ API Keys & Sources Setup (openalex.org/settings/api).",
+    "OpenAlex": _OPENALEX_KEY_HINT,
+    "Semantic Scholar / OpenAlex": _OPENALEX_KEY_HINT,
 }
 
 

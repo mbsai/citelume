@@ -137,3 +137,14 @@ Baselines on the same pools: BM25 ranking of the pool by the question, citation 
   word "predict" in every search. The nouns "prediction" and "predictor" are unchanged. None of the 33 benchmark
   questions contains these verbs; their concepts and compiled queries are identical under 2.7 and 2.8 (checked
   offline). The files changed and their previous hashes are in eval/FREEZE.json (`post_freeze`).
+
+- **21 December 2026, post-freeze: selection protocol `citelume-selection/2.9` (not used for any reported
+  result).** Fixes from an independent review of the source clients. bioRxiv and medRxiv preprints with the newer
+  DOI prefix 10.64898 (most preprints since late 2025) are recognised as preprints for full text, PDF links and
+  merging with the published version, and 10.1101 DOIs of CSHL Press journals (Genome Research, Genes &
+  Development) are no longer taken for preprints. The arXiv year limit is part of the query (submittedDate) rather
+  than a filter on the returned records. Merging uses the same identity keys as before, so pool membership is
+  unchanged; only the DOI kept for a merged preprint and its preprint label can differ. Outside the frozen files,
+  OpenAlex now retries rate limits and server errors, and full-text retrieval retries once, caches a miss only when
+  every source answered definitely (30-day expiry) and uses the export.arxiv.org mirror. The files changed and their
+  previous hashes are in eval/FREEZE.json (`post_freeze`).

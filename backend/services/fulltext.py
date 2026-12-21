@@ -3,7 +3,7 @@ Open-access full-text retrieval for the studies included in a review.
 
 Sources, tried in order for each study:
   1. Europe PMC full-text XML (JATS) for open-access articles in PubMed Central;
-  2. bioRxiv / medRxiv JATS XML via the bioRxiv API for preprints (DOI 10.1101/...);
+  2. bioRxiv / medRxiv JATS XML via the bioRxiv API for preprints (DOI 10.1101/... or, since late 2025, 10.64898/...);
   3. arXiv HTML (recent papers), then the arXiv PDF;
   4. any open-access PDF link already found by the search (e.g. Semantic Scholar's openAccessPdf).
 
@@ -17,18 +17,22 @@ import hashlib
 import io
 import json
 import re
+import time
 import xml.etree.ElementTree as ET
+from contextvars import ContextVar
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
 import httpx
 
-from models import PaperRecord, normalize_decimal_points
+from models import PaperRecord, is_rxiv_preprint_doi, normalize_decimal_points
+from services.source_health import RETRY_STATUSES, retrying_transport
 
 CACHE_DIR = Path(__file__).resolve().parent.parent / ".cache" / "fulltext"
 EPMC_SEARCH = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
 EPMC_FULLTEXT = "https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML"
+ARXIV_EXPORT = "https://export.arxiv.org"
 BIORXIV_DETAILS = "https://api.biorxiv.org/details/{server}/{doi}"
 HEADERS = {"User-Agent": "CiteLume/1.0 (open-access literature synthesis)"}
 
@@ -39,6 +43,12 @@ BATCH_TIMEOUT_S = 25.0
 # Characters kept per canonical section (enough for extraction; keeps cache files and memory small)
 MAX_SECTION_CHARS = 20000
 MAX_PDF_PAGES = 30
+# A miss is cached only when every source answered definitely (no text, 404, closed access). It expires, because
+# articles become open access later (embargoes end, preprints get posted). A miss caused by a timeout, a dropped
+# connection, a rate limit (429) or a server error (5xx) is not cached, so the next search tries again.
+MISS_TTL_S = 30 * 24 * 3600
+# Set per study while its fetchers run; the client's response hook marks it when a transient status was seen
+_TRANSIENT: ContextVar[Optional[list]] = ContextVar("fulltext_transient", default=None)
 
 SECTION_PATTERNS: List[Tuple[str, re.Pattern]] = [
     ("limitations", re.compile(r"\blimitation|strengths? and weaknesses|strengths? and limitations", re.I)),
@@ -257,7 +267,7 @@ async def _europe_pmc(client: httpx.AsyncClient, p: PaperRecord) -> Optional[Tup
 
 
 async def _biorxiv(client: httpx.AsyncClient, p: PaperRecord) -> Optional[Tuple[str, Dict[str, str]]]:
-    if not (p.doi or "").startswith("10.1101/"):
+    if not is_rxiv_preprint_doi(p.doi):
         return None
     for server in ("biorxiv", "medrxiv"):
         r = await client.get(BIORXIV_DETAILS.format(server=server, doi=p.doi))
@@ -278,12 +288,13 @@ async def _biorxiv(client: httpx.AsyncClient, p: PaperRecord) -> Optional[Tuple[
 async def _arxiv(client: httpx.AsyncClient, p: PaperRecord) -> Optional[Tuple[str, Dict[str, str]]]:
     if not p.arxiv_id:
         return None
-    r = await client.get(f"https://arxiv.org/html/{p.arxiv_id}")
+    # arXiv asks automated clients to use the export.arxiv.org mirror rather than arxiv.org
+    r = await client.get(f"{ARXIV_EXPORT}/html/{p.arxiv_id}")
     if r.status_code == 200 and "ltx_" in r.text:
         sections = parse_arxiv_html(r.text)
         if sections:
             return "arXiv HTML", sections
-    for url in (f"https://arxiv.org/pdf/{p.arxiv_id}", f"https://arxiv.org/pdf/{p.arxiv_id}v1"):
+    for url in (f"{ARXIV_EXPORT}/pdf/{p.arxiv_id}", f"{ARXIV_EXPORT}/pdf/{p.arxiv_id}v1"):
         r = await client.get(url)
         if r.status_code == 200 and r.headers.get("content-type", "").startswith("application/pdf"):
             sections = parse_pdf_text(_pdf_to_text(r.content))
@@ -348,6 +359,17 @@ def _cache_write(key: str, payload: dict) -> None:
         pass
 
 
+def _usable_miss(cached: dict) -> bool:
+    """A cached miss counts only while fresh; entries from before expiry was recorded are treated as expired."""
+    return time.time() - float(cached.get("cached_at") or 0) < MISS_TTL_S
+
+
+async def _note_transient(response: httpx.Response) -> None:
+    flags = _TRANSIENT.get()
+    if flags is not None and response.status_code in RETRY_STATUSES:
+        flags.append(response.status_code)
+
+
 async def _fetch_one(client: httpx.AsyncClient, sem: asyncio.Semaphore, p: PaperRecord) -> None:
     if p.full_text_source and p.full_text_sections:
         return  # full text the user supplied (a PDF) is kept
@@ -355,32 +377,42 @@ async def _fetch_one(client: httpx.AsyncClient, sem: asyncio.Semaphore, p: Paper
     if not key:
         return
     cached = _cache_read(key)
-    if cached is not None:
-        # A cached miss ({"source": ""}) is remembered too, so closed-access papers are not re-requested
+    if cached is not None and (cached.get("source") or _usable_miss(cached)):
+        # A fresh cached miss ({"source": ""}) is remembered too, so closed-access papers are not re-requested
         if cached.get("source"):
             p.full_text_source, p.full_text_sections = cached["source"], cached["sections"]
         if cached.get("abstract") and not (p.abstract or "").strip():
             p.abstract = cached["abstract"]
         return
     had_abstract = bool((p.abstract or "").strip())
+    transient: list = []
+    _TRANSIENT.set(transient)
     async with sem:
         for fetch in FETCHERS:
             try:
                 found = await fetch(client, p)
-            except (httpx.HTTPError, ValueError, KeyError):
+            except httpx.HTTPError as exc:
+                transient.append(type(exc).__name__)
+                found = None
+            except (ValueError, KeyError):
                 found = None
             if found and any(v for k, v in found[1].items() if k != "introduction"):
                 p.full_text_source, p.full_text_sections = found
                 _cache_write(key, {"source": found[0], "sections": found[1],
                                    "abstract": "" if had_abstract else (p.abstract or "")})
                 return
-    _cache_write(key, {"source": "", "sections": {}, "abstract": "" if had_abstract else (p.abstract or "")})
+    if transient:
+        return  # a source failed for a passing reason: not a definite miss, so nothing is cached
+    _cache_write(key, {"source": "", "sections": {}, "cached_at": time.time(),
+                       "abstract": "" if had_abstract else (p.abstract or "")})
 
 
 async def attach_open_access_full_texts(papers: Sequence[PaperRecord]) -> int:
     """Fetches open-access full text for the given studies in place; returns how many now have full text."""
     sem = asyncio.Semaphore(MAX_CONCURRENT_FETCHES)
-    async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT_S, headers=HEADERS, follow_redirects=True) as client:
+    # One retry with short backoff (a rate limit or server error often clears in seconds); the batch budget still applies
+    async with httpx.AsyncClient(transport=retrying_transport(max_retries=1), timeout=REQUEST_TIMEOUT_S, headers=HEADERS,
+                                 follow_redirects=True, event_hooks={"response": [_note_transient]}) as client:
         tasks = [asyncio.create_task(_fetch_one(client, sem, p)) for p in papers]
         done, pending = await asyncio.wait(tasks, timeout=BATCH_TIMEOUT_S)
         for t in pending:

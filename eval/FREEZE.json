@@ -2,24 +2,24 @@
  "frozen": "2026-11-23",
  "commit": "47e40ef",
  "tag": "eval-freeze-2.5",
- "protocol_version": "citelume-selection/2.8",
+ "protocol_version": "citelume-selection/2.9",
  "note": "Search and selection code measured in Session 6.",
  "hashes": {
-  "services/paper_selection.py": "96da4962a5aa43748187c464a768cbf615875882cdfc5afad9382390ede38e29",
+  "services/paper_selection.py": "7bfad5588d6b40c4a38d6a6c7f221fe151af7b3ccc88355acc23fcaec257d2c0",
   "services/query_planning.py": "a9bb2b8f768325e3c9ab0913d2b15dd42f5e026eb6878cce22adb785b1cd1efc",
   "services/question_parsing.py": "19f4311743788005d3f880cf8b370d3f57352df72be3f0fbdcc8d96463f82cbd",
   "services/query_utils.py": "0ffe5b6d55db9da58cdfb1bf3f7baa070ca263b230aa11c07f6dd813606184f1",
   "services/mesh_terms.py": "f9d922a1be1d3f082da365c6207b68ddcce7afea8fe20b2733efba9705ecdc7b",
   "services/citation_chasing.py": "ca4c3116ed4a80de11f5857d258518d6b38ead97fe0ed849e58fceb7bce36787",
   "services/ai_screening.py": "aaa5824d1f5e793bd6e8864887bf79a954f7c0f5db4b887e39eba3e0dbc050df",
-  "services/corpus.py": "a58223913ba1e464ea09af13763b6b5ce728c8094c391891e10743684694f3b0",
+  "services/corpus.py": "212999648af0231ca0d7af00548981345508d561f1cad7553a71e643a502ba2f",
   "services/review_protocol.py": "9e1e9e5cb66a1cc7b9c05e42dd307fc50b36e5a30deb531bea800aed14d5efbb",
   "services/study_limits.py": "70d723054fcb24635e4b3d6968bad752a451a1eaf8ed90405e0079622e759302",
   "services/pubmed_client.py": "071168013669d889c3e9b90324e420f05952a50a5ed864a9c7246b7ea2894171",
   "services/s2_client.py": "9b3c02050fefd0d75a634991ca57f73d3d9c3f972917e1d4fed7df73c05bff16",
   "services/europepmc_client.py": "8e2b5f88ba9c23454588d1c0a1c73597ab2b2d8642527b0415e46fafa1db5a06",
-  "services/arxiv_client.py": "4e05b9849b21cc82de8f3f9cf0a8e1cfbeb064eb3ca00b7176bac153f7233626",
-  "services/biorxiv_client.py": "9656ec709697d565633c6640496c43e83bb6c4fb2a876ae1a9898eaa40e9aa84",
+  "services/arxiv_client.py": "df801a469960223c85c08a24a7326e86c806b17905acca3273d98606bd8c15c9",
+  "services/biorxiv_client.py": "e089a638b29f693fbb36adf850e43b624aadad3e0bd7c62e142f0a09428ce4d0",
   "services/citation_enrichment.py": "1102da8a089ccacdcf06e41424a907bf85dae0d8fcaad82ec8f1044c1e212702",
   "main._build_corpus": "508b7781f31f751026fb61d0d3626c18261473af4b503bbed7a57bbc1531b1bb",
   "main._harvest_facet_queries": "fa8b64ea5f66cebddaee7d0b00d9e2c19a10c8f4a7e17a967d124d3f468b1051",
@@ -80,6 +80,24 @@
    },
    "change": "The verbs predict, predicts, predicting and predicted join an exposure to an outcome ('does X predict Y') and are now framing words, as other linking verbs already were. Before, 'Does sleep quality after myocardial infarction predict recurrent cardiovascular events' gave the concept 'myocardial infarction predict recurrent', which required the word 'predict' in every search. The nouns 'prediction' and 'predictor' are unchanged.",
    "effect_on_results": "None on the benchmark: none of the 33 review questions contains these verbs, and their concepts and compiled queries are identical under 2.7 and 2.8 (checked offline, no network). The reported recall results are those of protocol 2.5 (eval-freeze-2.5)."
+  },
+  {
+   "date": "2026-12-21",
+   "protocol_version": "citelume-selection/2.9",
+   "files": [
+    "services/arxiv_client.py",
+    "services/biorxiv_client.py",
+    "services/corpus.py",
+    "services/paper_selection.py"
+   ],
+   "previous_hashes": {
+    "services/arxiv_client.py": "4e05b9849b21cc82de8f3f9cf0a8e1cfbeb064eb3ca00b7176bac153f7233626",
+    "services/biorxiv_client.py": "9656ec709697d565633c6640496c43e83bb6c4fb2a876ae1a9898eaa40e9aa84",
+    "services/corpus.py": "a58223913ba1e464ea09af13763b6b5ce728c8094c391891e10743684694f3b0",
+    "services/paper_selection.py": "96da4962a5aa43748187c464a768cbf615875882cdfc5afad9382390ede38e29"
+   },
+   "change": "Fixes from an independent review of the source clients. (1) bioRxiv and medRxiv preprints registered under the newer DOI prefix 10.64898 (most preprints since late 2025) are recognised as preprints, for full text, PDF links and merging with the published version; 10.1101 DOIs of CSHL Press journals (Genome Research, Genes & Development, ...) are no longer taken for preprints (models.is_rxiv_preprint_doi). (2) The arXiv year limit is part of the query (submittedDate), including the broadened retry, instead of only filtering the returned records. Outside the frozen files: OpenAlex retries rate limits and server errors like the other clients, and its API-key hint now shows; full-text retrieval retries once, caches a miss only when every source answered definitely, lets cached misses expire after 30 days, and uses the export.arxiv.org mirror. PROTOCOL_VERSION in services/paper_selection.py records 2.9.",
+   "effect_on_results": "None on the reported results (protocol 2.5). Merging still uses the same identity keys, so which records enter a pool is unchanged; only the DOI kept for a merged preprint and its preprint label can differ. The arXiv change affects searches with a year limit only; the benchmark counts included studies by PubMed ID, which arXiv records rarely carry."
   }
  ],
  "measured_protocol_version": "citelume-selection/2.5"

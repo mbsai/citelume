@@ -2,7 +2,7 @@ import asyncio
 import re
 from typing import List, Optional, Union
 import httpx
-from models import PaperRecord
+from models import PaperRecord, is_rxiv_preprint_doi
 from services.query_utils import build_concise_search_phrase
 from services.source_health import report_source_failure, retrying_transport
 
@@ -112,7 +112,7 @@ async def search_biorxiv(
                 cited_by_count = int(item.get("citedByCount") or 0)
                 # A preprint without a DOI links to its Europe PMC record
                 url = f"https://doi.org/{doi}" if doi else f"https://europepmc.org/article/PPR/{item.get('id', '')}"
-                pdf_url = f"https://www.biorxiv.org/content/{doi}.full.pdf" if doi and "10.1101" in doi else None
+                pdf_url = f"https://www.biorxiv.org/content/{doi}.full.pdf" if is_rxiv_preprint_doi(doi) else None
 
                 paper_id = f"doi:{doi}" if doi else f"biorxiv:{item.get('id', len(papers))}"
                 papers.append(

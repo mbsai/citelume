@@ -13,7 +13,8 @@ import uuid
 from datetime import datetime, timezone
 from typing import Dict, List, Optional, Tuple
 
-from models import Corpus, CorpusCandidate, PaperRecord, ReviewProtocol, SelectionReport, UniversalQuestionUnderstanding
+from models import (Corpus, CorpusCandidate, PaperRecord, ReviewProtocol, SelectionReport, UniversalQuestionUnderstanding,
+                    is_rxiv_preprint_doi)
 
 
 def _normalize_title(title: str) -> str:
@@ -25,7 +26,7 @@ def _is_preprint_record(p: PaperRecord) -> bool:
     s_low = (p.source or "").lower()
     if s_low in ("arxiv", "biorxiv") or "biorxiv" in v_low or "medrxiv" in v_low or "arxiv" in v_low:
         return True
-    if p.doi and p.doi.startswith("10.1101/"):
+    if is_rxiv_preprint_doi(p.doi):
         return True
     return False
 
@@ -76,7 +77,7 @@ def merge_duplicates(raw_papers: List[PaperRecord]) -> List[PaperRecord]:
                 curr.all_sources.append(p.source)
             if not curr.doi and clean_doi:
                 curr.doi = clean_doi
-            elif clean_doi and not clean_doi.startswith("10.1101/") and (curr.doi or "").startswith("10.1101/"):
+            elif clean_doi and not is_rxiv_preprint_doi(clean_doi) and is_rxiv_preprint_doi(curr.doi):
                 # Prefer peer-reviewed journal DOI over bioRxiv preprint DOI
                 curr.doi = clean_doi
                 curr.venue = p.venue or curr.venue
