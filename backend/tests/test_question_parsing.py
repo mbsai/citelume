@@ -25,6 +25,15 @@ class TestQuestionParsing(unittest.TestCase):
         self.assertEqual(concept_phrases(q, CONVERSATIONAL_STOP_WORDS), ["coronary artery disease"])
         self.assertNotIn("state", understand_research_question(q).concepts.main_entities)
 
+    def test_prediction_verbs_split_concepts(self):
+        # "predict" joins exposure and outcome; it must not glue them into one concept
+        q = "Does sleep quality after myocardial infarction predict recurrent cardiovascular events in India?"
+        self.assertEqual(concept_phrases(q, CONVERSATIONAL_STOP_WORDS),
+                         ["sleep quality", "myocardial infarction", "recurrent cardiovascular events"])
+        # the nouns can be the topic itself
+        self.assertIn("prediction",
+                      concept_phrases("Machine learning prediction models for sepsis", CONVERSATIONAL_STOP_WORDS)[0])
+
     def test_place_and_population_constraints(self):
         found = {(c.kind, c.name) for c in detect_constraints("Asthma in Chinese children exposed to air pollution")}
         self.assertEqual(found, {("place", "China"), ("population", "children")})

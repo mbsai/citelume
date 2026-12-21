@@ -129,3 +129,11 @@ Baselines on the same pools: BM25 ranking of the pool by the question, citation 
   so they merge with the same paper found there), or its registry record when it posted results but links no
   publication. The benchmark counts included studies by PubMed ID, so registry-only records cannot count as found.
   The comparison with 2.6 on the development reviews is in `eval/results/2.7_dev_check.md`.
+
+- **1 December 2026, post-freeze: selection protocol `citelume-selection/2.8` (not used for any reported
+  result).** The verbs predict, predicts, predicting and predicted are treated as framing words, like the other
+  verbs that join an exposure to an outcome. Before, "Does sleep quality after myocardial infarction predict
+  recurrent cardiovascular events" gave the concept "myocardial infarction predict recurrent", which required the
+  word "predict" in every search. The nouns "prediction" and "predictor" are unchanged. None of the 33 benchmark
+  questions contains these verbs; their concepts and compiled queries are identical under 2.7 and 2.8 (checked
+  offline). The files changed and their previous hashes are in eval/FREEZE.json (`post_freeze`).

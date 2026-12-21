@@ -33,6 +33,8 @@ QUESTION_FRAMING_WORDS = {
     "play", "plays", "playing", "contribute", "contributes", "contributing", "mediate", "mediates", "mediated",
     "regulate", "regulates", "regulated", "underlie", "underlies", "underlying", "result", "results", "induce",
     "induces", "induced", "promote", "promotes", "influence", "influences", "relate", "related", "relates",
+    # prediction verbs ("does X predict Y"); the nouns "prediction" and "predictor" stay, as they can be the topic
+    "predict", "predicts", "predicting", "predicted",
     # reporting and reasoning vocabulary in questions about someone's study ("Your study identified changes in X
     # associated with Y. How would you distinguish whether these are causes or consequences?")
     "your", "my", "our", "their", "study", "studies", "identified", "identify", "identifies", "identifying",

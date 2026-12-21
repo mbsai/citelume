@@ -2,12 +2,12 @@
  "frozen": "2026-11-23",
  "commit": "47e40ef",
  "tag": "eval-freeze-2.5",
- "protocol_version": "citelume-selection/2.7",
+ "protocol_version": "citelume-selection/2.8",
  "note": "Search and selection code measured in Session 6.",
  "hashes": {
-  "services/paper_selection.py": "2f86edff96f9f1a0aa2abb30cdf14c078632a264783dc8aef5231b8c04430698",
+  "services/paper_selection.py": "96da4962a5aa43748187c464a768cbf615875882cdfc5afad9382390ede38e29",
   "services/query_planning.py": "a9bb2b8f768325e3c9ab0913d2b15dd42f5e026eb6878cce22adb785b1cd1efc",
-  "services/question_parsing.py": "cd0b762aeb4ae3d4a9d1dc6357e520b62b571dfbcf18df781f07f4e1794baab6",
+  "services/question_parsing.py": "19f4311743788005d3f880cf8b370d3f57352df72be3f0fbdcc8d96463f82cbd",
   "services/query_utils.py": "0ffe5b6d55db9da58cdfb1bf3f7baa070ca263b230aa11c07f6dd813606184f1",
   "services/mesh_terms.py": "f9d922a1be1d3f082da365c6207b68ddcce7afea8fe20b2733efba9705ecdc7b",
   "services/citation_chasing.py": "ca4c3116ed4a80de11f5857d258518d6b38ead97fe0ed849e58fceb7bce36787",
@@ -66,6 +66,20 @@
    },
    "change": "Two sources added: OpenAlex as a full source for the core and reviews searches (a title-and-abstract Boolean search from the same concepts; before, only a fallback for Semantic Scholar), and the ClinicalTrials.gov registry for the core search of health questions (a trial contributes its linked results publications, fetched from PubMed, or its registry record when it posted results but links no publication). New modules services/openalex_client.py and services/clinicaltrials_client.py.",
    "effect_on_results": "Reported recall stays protocol 2.5. 2.7 is compared with 2.6 on the development reviews only."
+  },
+  {
+   "date": "2026-12-01",
+   "protocol_version": "citelume-selection/2.8",
+   "files": [
+    "services/paper_selection.py",
+    "services/question_parsing.py"
+   ],
+   "previous_hashes": {
+    "services/paper_selection.py": "2f86edff96f9f1a0aa2abb30cdf14c078632a264783dc8aef5231b8c04430698",
+    "services/question_parsing.py": "cd0b762aeb4ae3d4a9d1dc6357e520b62b571dfbcf18df781f07f4e1794baab6"
+   },
+   "change": "The verbs predict, predicts, predicting and predicted join an exposure to an outcome ('does X predict Y') and are now framing words, as other linking verbs already were. Before, 'Does sleep quality after myocardial infarction predict recurrent cardiovascular events' gave the concept 'myocardial infarction predict recurrent', which required the word 'predict' in every search. The nouns 'prediction' and 'predictor' are unchanged.",
+   "effect_on_results": "None on the benchmark: none of the 33 review questions contains these verbs, and their concepts and compiled queries are identical under 2.7 and 2.8 (checked offline, no network). The reported recall results are those of protocol 2.5 (eval-freeze-2.5)."
   }
  ],
  "measured_protocol_version": "citelume-selection/2.5"

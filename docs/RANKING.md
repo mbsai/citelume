@@ -1,6 +1,6 @@
 # How CiteLume chooses its studies
 
-Protocol version: `citelume-selection/2.7`. This file is generated from the code (`backend/services/paper_selection.py` and `backend/services/query_planning.py`); do not edit it by hand.
+Protocol version: `citelume-selection/2.8`. This file is generated from the code (`backend/services/paper_selection.py` and `backend/services/query_planning.py`); do not edit it by hand.
 
 A **quick answer** uses at most **20 studies**. A **guided review** sets its study limit in the review protocol: a narrative review uses up to **60** by default, and systematic-style and scoping reviews include **every study that meets the criteria**, up to a ceiling (150 for systematic-style and 200 for scoping reviews in a local install, 60 on the public demo). The ceiling is a cost limit, not a method choice: the model reads every included study, and eligible studies beyond it are listed. After the search, the user may choose a smaller number from the same records without searching again. A topic can have thousands of papers, so which ones are chosen matters. The choice follows the fixed steps below. Nothing in steps 2 to 5 uses an AI model: the same records always give the same result, and every result shows the counts at each step and the score of each included study.
 
