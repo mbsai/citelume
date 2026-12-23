@@ -1,0 +1,3835 @@
+{
+ "summary": {
+  "rules": {
+   "n": 40,
+   "pass": 22,
+   "concept_recall": 0.775,
+   "forbidden_required": 11,
+   "seconds_per_question": 0.001,
+   "by_source": {
+    "heldout": {
+     "n": 40,
+     "pass": 22
+    }
+   }
+  },
+  "rules+pairs": {
+   "n": 40,
+   "pass": 21,
+   "concept_recall": 0.8,
+   "forbidden_required": 12,
+   "seconds_per_question": 0.001,
+   "by_source": {
+    "heldout": {
+     "n": 40,
+     "pass": 21
+    }
+   }
+  },
+  "gliner+mesh+english": {
+   "n": 40,
+   "pass": 37,
+   "concept_recall": 0.963,
+   "forbidden_required": 0,
+   "seconds_per_question": 0.052,
+   "by_source": {
+    "heldout": {
+     "n": 40,
+     "pass": 37
+    }
+   }
+  },
+  "gliner+mesh+english+pairs": {
+   "n": 40,
+   "pass": 38,
+   "concept_recall": 0.975,
+   "forbidden_required": 0,
+   "seconds_per_question": 0.054,
+   "by_source": {
+    "heldout": {
+     "n": 40,
+     "pass": 38
+    }
+   }
+  }
+ },
+ "rows": {
+  "rules": [
+   {
+    "id": "H001",
+    "source": "heldout",
+    "query": "How long do honey bees take to learn a floral scent after exposure to imidacloprid",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "long"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "long"
+     ],
+     [
+      "honey bees take"
+     ]
+    ]
+   },
+   {
+    "id": "H002",
+    "source": "heldout",
+    "query": "Effect of omega-3 fatty acids on triglyceride levels in hypertriglyceridaemia",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "omega-3 fatty acids"
+     ],
+     [
+      "triglyceride"
+     ]
+    ]
+   },
+   {
+    "id": "H003",
+    "source": "heldout",
+    "query": "What is the incubation period of Plasmodium falciparum in Anopheles mosquitoes",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "incubation period"
+     ],
+     [
+      "plasmodium falciparum"
+     ]
+    ]
+   },
+   {
+    "id": "H004",
+    "source": "heldout",
+    "query": "Gene expression changes in Arabidopsis roots exposed to salt stress",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "gene expression"
+     ],
+     [
+      "arabidopsis roots exposed"
+     ]
+    ]
+   },
+   {
+    "id": "H005",
+    "source": "heldout",
+    "query": "How many generations does it take for E. coli to evolve antibiotic resistance in the lab",
+    "recall": 0.0,
+    "pass": false,
+    "forbidden": [
+     "generations",
+     "take"
+    ],
+    "matched": [
+     false,
+     false
+    ],
+    "blocks": [
+     [
+      "generations"
+     ],
+     [
+      "take"
+     ]
+    ]
+   },
+   {
+    "id": "H006",
+    "source": "heldout",
+    "query": "Lead exposure and cognitive development in young children",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "young"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "exposure",
+      "cognitive development"
+     ],
+     [
+      "young"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "H007",
+    "source": "heldout",
+    "query": "dose response of caffeine on reaction time in sleep deprived adults",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "dose response"
+     ],
+     [
+      "caffeine"
+     ]
+    ]
+   },
+   {
+    "id": "H008",
+    "source": "heldout",
+    "query": "Saccharomyces cerevisiae fermentation of xylose for bioethanol production",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "saccharomyces cerevisiae fermentation"
+     ],
+     [
+      "xylose"
+     ]
+    ]
+   },
+   {
+    "id": "H009",
+    "source": "heldout",
+    "query": "Does tai chi improve balance and prevent falls in older people?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "tai chi"
+     ],
+     [
+      "balance"
+     ],
+     [
+      "older adults",
+      "elderly",
+      "aged",
+      "geriatric",
+      "older people",
+      "older persons",
+      "older individuals",
+      "older women",
+      "older men",
+      "older patients",
+      "older participants",
+      "older subjects",
+      "older population",
+      "seniors",
+      "postmenopausal",
+      "nursing home",
+      "nursing homes",
+      "care home",
+      "care homes",
+      "long-term care",
+      "octogenarians",
+      "nonagenarians"
+     ]
+    ]
+   },
+   {
+    "id": "H010",
+    "source": "heldout",
+    "query": "Prevalence of hepatitis B among pregnant women in sub-Saharan Africa",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "prevalence"
+    ],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "hepatitis B"
+     ],
+     [
+      "prevalence"
+     ],
+     [
+      "sub-saharan africa",
+      "sub-saharan"
+     ],
+     [
+      "pregnant women",
+      "pregnant",
+      "pregnancy",
+      "maternal",
+      "antenatal"
+     ]
+    ]
+   },
+   {
+    "id": "H011",
+    "source": "heldout",
+    "query": "Iron supplementation and malaria risk in African children",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "iron supplementation",
+      "malaria risk"
+     ],
+     [
+      "africa",
+      "african"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "H012",
+    "source": "heldout",
+    "query": "Neural stem cell transplantation for spinal cord injury in rats",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "neural stem cell transplantation"
+     ],
+     [
+      "spinal cord injury"
+     ]
+    ]
+   },
+   {
+    "id": "H013",
+    "source": "heldout",
+    "query": "cadmium toxicity in earthworms Eisenia fetida",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "cadmium toxicity"
+     ],
+     [
+      "earthworms eisenia fetida"
+     ]
+    ]
+   },
+   {
+    "id": "H014",
+    "source": "heldout",
+    "query": "Role of the gut-brain axis in autism spectrum disorder",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "gut-brain axis"
+     ],
+     [
+      "autism spectrum disorder"
+     ]
+    ]
+   },
+   {
+    "id": "H015",
+    "source": "heldout",
+    "query": "Transcranial magnetic stimulation for treatment of major depressive disorder",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "transcranial magnetic stimulation"
+     ],
+     [
+      "depressive disorder"
+     ]
+    ]
+   },
+   {
+    "id": "H016",
+    "source": "heldout",
+    "query": "What temperature is needed to kill Salmonella in chicken meat",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "temperature"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "temperature"
+     ],
+     [
+      "kill salmonella"
+     ]
+    ]
+   },
+   {
+    "id": "H017",
+    "source": "heldout",
+    "query": "biofilm formation by Staphylococcus aureus on titanium implants",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "biofilm formation"
+     ],
+     [
+      "staphylococcus aureus"
+     ]
+    ]
+   },
+   {
+    "id": "H018",
+    "source": "heldout",
+    "query": "Seasonal variation in vitamin D levels in Scandinavian populations",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "seasonal variation"
+     ],
+     [
+      "vitamin D"
+     ]
+    ]
+   },
+   {
+    "id": "H019",
+    "source": "heldout",
+    "query": "Photosynthetic efficiency of C4 versus C3 crops under elevated CO2",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "photosynthetic"
+     ],
+     [
+      "C4"
+     ]
+    ]
+   },
+   {
+    "id": "H020",
+    "source": "heldout",
+    "query": "mRNA vaccine efficacy against SARS-CoV-2 variants in elderly people",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "mrna vaccine"
+     ],
+     [
+      "sars-cov-2 variants"
+     ],
+     [
+      "older adults",
+      "elderly",
+      "aged",
+      "geriatric",
+      "older people",
+      "older persons",
+      "older individuals",
+      "older women",
+      "older men",
+      "older patients",
+      "older participants",
+      "older subjects",
+      "older population",
+      "seniors",
+      "postmenopausal",
+      "nursing home",
+      "nursing homes",
+      "care home",
+      "care homes",
+      "long-term care",
+      "octogenarians",
+      "nonagenarians"
+     ]
+    ]
+   },
+   {
+    "id": "H021",
+    "source": "heldout",
+    "query": "Deep brain stimulation outcomes in Parkinson's disease after 5 years",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "deep brain stimulation outcomes"
+     ],
+     [
+      "parkinson disease"
+     ]
+    ]
+   },
+   {
+    "id": "H022",
+    "source": "heldout",
+    "query": "Chlorhexidine mouthwash for prevention of ventilator-associated pneumonia",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "chlorhexidine mouthwash"
+     ],
+     [
+      "ventilator pneumonia"
+     ]
+    ]
+   },
+   {
+    "id": "H023",
+    "source": "heldout",
+    "query": "Does birth by caesarean section change the infant gut microbiota?",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "birth"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "birth"
+     ],
+     [
+      "caesarean section"
+     ]
+    ]
+   },
+   {
+    "id": "H024",
+    "source": "heldout",
+    "query": "Thermal tolerance of coral reef fish under ocean warming",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "thermal tolerance"
+     ],
+     [
+      "coral reef fish"
+     ]
+    ]
+   },
+   {
+    "id": "H025",
+    "source": "heldout",
+    "query": "Melatonin and jet lag in airline crew",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "melatonin",
+      "jet lag"
+     ],
+     [
+      "airline crew"
+     ]
+    ]
+   },
+   {
+    "id": "H026",
+    "source": "heldout",
+    "query": "How quickly does insulin resistance develop on a high fructose diet in rats",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "quickly"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "quickly"
+     ],
+     [
+      "insulin resistance develop"
+     ]
+    ]
+   },
+   {
+    "id": "H027",
+    "source": "heldout",
+    "query": "rapamycin and lifespan extension in mice",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "rapamycin",
+      "lifespan extension"
+     ]
+    ]
+   },
+   {
+    "id": "H028",
+    "source": "heldout",
+    "query": "Electronic cigarettes for smoking cessation",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "electronic cigarettes"
+     ],
+     [
+      "smoking cessation"
+     ]
+    ]
+   },
+   {
+    "id": "H029",
+    "source": "heldout",
+    "query": "Arsenic in groundwater and skin lesions in Bangladesh",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "arsenic"
+     ],
+     [
+      "groundwater",
+      "skin lesions"
+     ],
+     [
+      "bangladesh",
+      "bangladeshi"
+     ]
+    ]
+   },
+   {
+    "id": "H030",
+    "source": "heldout",
+    "query": "Methods to measure soil organic carbon stocks",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "stocks"
+    ],
+    "matched": [
+     true
+    ],
+    "blocks": [
+     [
+      "measure soil organic carbon"
+     ],
+     [
+      "stocks"
+     ]
+    ]
+   },
+   {
+    "id": "H031",
+    "source": "heldout",
+    "query": "Telomere length and psychological stress in caregivers",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "caregivers"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "telomere length",
+      "psychological stress"
+     ],
+     [
+      "caregivers"
+     ]
+    ]
+   },
+   {
+    "id": "H032",
+    "source": "heldout",
+    "query": "RNA interference against white spot syndrome virus in shrimp",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "RNA interference"
+     ],
+     [
+      "white spot syndrome virus"
+     ]
+    ]
+   },
+   {
+    "id": "H033",
+    "source": "heldout",
+    "query": "what happens to the liver after long term paracetamol use",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "happens"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "happens"
+     ],
+     [
+      "liver"
+     ]
+    ]
+   },
+   {
+    "id": "H034",
+    "source": "heldout",
+    "query": "how much exercise is needed to lower blood pressure",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "exercise"
+     ],
+     [
+      "blood pressure"
+     ]
+    ]
+   },
+   {
+    "id": "H035",
+    "source": "heldout",
+    "query": "Comparison of PCR and culture for detecting Mycobacterium tuberculosis",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "PCR",
+      "culture"
+     ],
+     [
+      "detecting mycobacterium tuberculosis"
+     ]
+    ]
+   },
+   {
+    "id": "H036",
+    "source": "heldout",
+    "query": "ketogenic diet in children with drug-resistant epilepsy",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "ketogenic diet"
+     ],
+     [
+      "drug-resistant epilepsy"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "H037",
+    "source": "heldout",
+    "query": "Nanoparticle toxicity in Daphnia magna",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "nanoparticle toxicity"
+     ],
+     [
+      "daphnia magna"
+     ]
+    ]
+   },
+   {
+    "id": "H038",
+    "source": "heldout",
+    "query": "Sex differences in pain sensitivity",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "sex"
+     ],
+     [
+      "pain sensitivity"
+     ]
+    ]
+   },
+   {
+    "id": "H039",
+    "source": "heldout",
+    "query": "Wnt signalling in colorectal cancer stem cells",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "wnt signalling"
+     ],
+     [
+      "colorectal cancer stem cells"
+     ]
+    ]
+   },
+   {
+    "id": "H040",
+    "source": "heldout",
+    "query": "time to recovery of smell after COVID-19 infection",
+    "recall": 0.0,
+    "pass": false,
+    "forbidden": [
+     "time",
+     "recovery"
+    ],
+    "matched": [
+     false,
+     false
+    ],
+    "blocks": [
+     [
+      "time"
+     ],
+     [
+      "recovery"
+     ]
+    ]
+   }
+  ],
+  "rules+pairs": [
+   {
+    "id": "H001",
+    "source": "heldout",
+    "query": "How long do honey bees take to learn a floral scent after exposure to imidacloprid",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "long"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "long"
+     ],
+     [
+      "honey bees take"
+     ],
+     [
+      "floral scent"
+     ]
+    ]
+   },
+   {
+    "id": "H002",
+    "source": "heldout",
+    "query": "Effect of omega-3 fatty acids on triglyceride levels in hypertriglyceridaemia",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "omega-3 fatty acids"
+     ],
+     [
+      "triglyceride"
+     ],
+     [
+      "hypertriglyceridaemia"
+     ]
+    ]
+   },
+   {
+    "id": "H003",
+    "source": "heldout",
+    "query": "What is the incubation period of Plasmodium falciparum in Anopheles mosquitoes",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "incubation period"
+     ],
+     [
+      "plasmodium falciparum"
+     ],
+     [
+      "anopheles mosquitoes"
+     ]
+    ]
+   },
+   {
+    "id": "H004",
+    "source": "heldout",
+    "query": "Gene expression changes in Arabidopsis roots exposed to salt stress",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "gene expression"
+     ],
+     [
+      "arabidopsis roots exposed"
+     ],
+     [
+      "salt stress"
+     ]
+    ]
+   },
+   {
+    "id": "H005",
+    "source": "heldout",
+    "query": "How many generations does it take for E. coli to evolve antibiotic resistance in the lab",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "generations",
+     "take"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "generations"
+     ],
+     [
+      "take"
+     ],
+     [
+      "coli"
+     ]
+    ]
+   },
+   {
+    "id": "H006",
+    "source": "heldout",
+    "query": "Lead exposure and cognitive development in young children",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "young"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "exposure",
+      "cognitive development"
+     ],
+     [
+      "young"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "H007",
+    "source": "heldout",
+    "query": "dose response of caffeine on reaction time in sleep deprived adults",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "dose response"
+     ],
+     [
+      "caffeine"
+     ],
+     [
+      "reaction time"
+     ]
+    ]
+   },
+   {
+    "id": "H008",
+    "source": "heldout",
+    "query": "Saccharomyces cerevisiae fermentation of xylose for bioethanol production",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "saccharomyces cerevisiae fermentation"
+     ],
+     [
+      "xylose"
+     ],
+     [
+      "bioethanol production"
+     ]
+    ]
+   },
+   {
+    "id": "H009",
+    "source": "heldout",
+    "query": "Does tai chi improve balance and prevent falls in older people?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "tai chi"
+     ],
+     [
+      "balance"
+     ],
+     [
+      "falls"
+     ],
+     [
+      "older adults",
+      "elderly",
+      "aged",
+      "geriatric",
+      "older people",
+      "older persons",
+      "older individuals",
+      "older women",
+      "older men",
+      "older patients",
+      "older participants",
+      "older subjects",
+      "older population",
+      "seniors",
+      "postmenopausal",
+      "nursing home",
+      "nursing homes",
+      "care home",
+      "care homes",
+      "long-term care",
+      "octogenarians",
+      "nonagenarians"
+     ]
+    ]
+   },
+   {
+    "id": "H010",
+    "source": "heldout",
+    "query": "Prevalence of hepatitis B among pregnant women in sub-Saharan Africa",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "prevalence"
+    ],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "hepatitis B"
+     ],
+     [
+      "prevalence"
+     ],
+     [
+      "sub-saharan africa",
+      "sub-saharan"
+     ],
+     [
+      "pregnant women",
+      "pregnant",
+      "pregnancy",
+      "maternal",
+      "antenatal"
+     ]
+    ]
+   },
+   {
+    "id": "H011",
+    "source": "heldout",
+    "query": "Iron supplementation and malaria risk in African children",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "iron supplementation",
+      "malaria risk"
+     ],
+     [
+      "africa",
+      "african"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "H012",
+    "source": "heldout",
+    "query": "Neural stem cell transplantation for spinal cord injury in rats",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "neural stem cell transplantation"
+     ],
+     [
+      "spinal cord injury"
+     ]
+    ]
+   },
+   {
+    "id": "H013",
+    "source": "heldout",
+    "query": "cadmium toxicity in earthworms Eisenia fetida",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "cadmium toxicity"
+     ],
+     [
+      "earthworms eisenia fetida"
+     ]
+    ]
+   },
+   {
+    "id": "H014",
+    "source": "heldout",
+    "query": "Role of the gut-brain axis in autism spectrum disorder",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "gut-brain axis"
+     ],
+     [
+      "autism spectrum disorder"
+     ]
+    ]
+   },
+   {
+    "id": "H015",
+    "source": "heldout",
+    "query": "Transcranial magnetic stimulation for treatment of major depressive disorder",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "transcranial magnetic stimulation"
+     ],
+     [
+      "depressive disorder"
+     ]
+    ]
+   },
+   {
+    "id": "H016",
+    "source": "heldout",
+    "query": "What temperature is needed to kill Salmonella in chicken meat",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "temperature"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "temperature"
+     ],
+     [
+      "kill salmonella"
+     ],
+     [
+      "chicken meat"
+     ]
+    ]
+   },
+   {
+    "id": "H017",
+    "source": "heldout",
+    "query": "biofilm formation by Staphylococcus aureus on titanium implants",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "biofilm formation"
+     ],
+     [
+      "staphylococcus aureus"
+     ],
+     [
+      "titanium implants"
+     ]
+    ]
+   },
+   {
+    "id": "H018",
+    "source": "heldout",
+    "query": "Seasonal variation in vitamin D levels in Scandinavian populations",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "scandinavian"
+    ],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "seasonal variation"
+     ],
+     [
+      "vitamin D"
+     ],
+     [
+      "scandinavian"
+     ]
+    ]
+   },
+   {
+    "id": "H019",
+    "source": "heldout",
+    "query": "Photosynthetic efficiency of C4 versus C3 crops under elevated CO2",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "photosynthetic"
+     ],
+     [
+      "C4"
+     ],
+     [
+      "C3 crops"
+     ]
+    ]
+   },
+   {
+    "id": "H020",
+    "source": "heldout",
+    "query": "mRNA vaccine efficacy against SARS-CoV-2 variants in elderly people",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "mrna vaccine"
+     ],
+     [
+      "sars-cov-2 variants"
+     ],
+     [
+      "older adults",
+      "elderly",
+      "aged",
+      "geriatric",
+      "older people",
+      "older persons",
+      "older individuals",
+      "older women",
+      "older men",
+      "older patients",
+      "older participants",
+      "older subjects",
+      "older population",
+      "seniors",
+      "postmenopausal",
+      "nursing home",
+      "nursing homes",
+      "care home",
+      "care homes",
+      "long-term care",
+      "octogenarians",
+      "nonagenarians"
+     ]
+    ]
+   },
+   {
+    "id": "H021",
+    "source": "heldout",
+    "query": "Deep brain stimulation outcomes in Parkinson's disease after 5 years",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "deep brain stimulation outcomes"
+     ],
+     [
+      "parkinson disease"
+     ]
+    ]
+   },
+   {
+    "id": "H022",
+    "source": "heldout",
+    "query": "Chlorhexidine mouthwash for prevention of ventilator-associated pneumonia",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "chlorhexidine mouthwash"
+     ],
+     [
+      "ventilator pneumonia"
+     ]
+    ]
+   },
+   {
+    "id": "H023",
+    "source": "heldout",
+    "query": "Does birth by caesarean section change the infant gut microbiota?",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "birth"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "birth"
+     ],
+     [
+      "caesarean section"
+     ],
+     [
+      "infant gut microbiota"
+     ]
+    ]
+   },
+   {
+    "id": "H024",
+    "source": "heldout",
+    "query": "Thermal tolerance of coral reef fish under ocean warming",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "thermal tolerance"
+     ],
+     [
+      "coral reef fish"
+     ],
+     [
+      "ocean warming"
+     ]
+    ]
+   },
+   {
+    "id": "H025",
+    "source": "heldout",
+    "query": "Melatonin and jet lag in airline crew",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "melatonin",
+      "jet lag"
+     ],
+     [
+      "airline crew"
+     ]
+    ]
+   },
+   {
+    "id": "H026",
+    "source": "heldout",
+    "query": "How quickly does insulin resistance develop on a high fructose diet in rats",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "quickly"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "quickly"
+     ],
+     [
+      "insulin resistance develop"
+     ],
+     [
+      "fructose diet"
+     ]
+    ]
+   },
+   {
+    "id": "H027",
+    "source": "heldout",
+    "query": "rapamycin and lifespan extension in mice",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "rapamycin",
+      "lifespan extension"
+     ]
+    ]
+   },
+   {
+    "id": "H028",
+    "source": "heldout",
+    "query": "Electronic cigarettes for smoking cessation",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "electronic cigarettes"
+     ],
+     [
+      "smoking cessation"
+     ]
+    ]
+   },
+   {
+    "id": "H029",
+    "source": "heldout",
+    "query": "Arsenic in groundwater and skin lesions in Bangladesh",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "arsenic"
+     ],
+     [
+      "groundwater",
+      "skin lesions"
+     ],
+     [
+      "bangladesh",
+      "bangladeshi"
+     ]
+    ]
+   },
+   {
+    "id": "H030",
+    "source": "heldout",
+    "query": "Methods to measure soil organic carbon stocks",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "stocks"
+    ],
+    "matched": [
+     true
+    ],
+    "blocks": [
+     [
+      "measure soil organic carbon"
+     ],
+     [
+      "stocks"
+     ]
+    ]
+   },
+   {
+    "id": "H031",
+    "source": "heldout",
+    "query": "Telomere length and psychological stress in caregivers",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "caregivers"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "telomere length",
+      "psychological stress"
+     ],
+     [
+      "caregivers"
+     ]
+    ]
+   },
+   {
+    "id": "H032",
+    "source": "heldout",
+    "query": "RNA interference against white spot syndrome virus in shrimp",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "RNA interference"
+     ],
+     [
+      "white spot syndrome virus"
+     ],
+     [
+      "shrimp"
+     ]
+    ]
+   },
+   {
+    "id": "H033",
+    "source": "heldout",
+    "query": "what happens to the liver after long term paracetamol use",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "happens"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "happens"
+     ],
+     [
+      "liver"
+     ],
+     [
+      "long term paracetamol"
+     ]
+    ]
+   },
+   {
+    "id": "H034",
+    "source": "heldout",
+    "query": "how much exercise is needed to lower blood pressure",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "exercise"
+     ],
+     [
+      "blood pressure"
+     ]
+    ]
+   },
+   {
+    "id": "H035",
+    "source": "heldout",
+    "query": "Comparison of PCR and culture for detecting Mycobacterium tuberculosis",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "PCR",
+      "culture"
+     ],
+     [
+      "detecting mycobacterium tuberculosis"
+     ]
+    ]
+   },
+   {
+    "id": "H036",
+    "source": "heldout",
+    "query": "ketogenic diet in children with drug-resistant epilepsy",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "ketogenic diet"
+     ],
+     [
+      "drug-resistant epilepsy"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "H037",
+    "source": "heldout",
+    "query": "Nanoparticle toxicity in Daphnia magna",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "nanoparticle toxicity"
+     ],
+     [
+      "daphnia magna"
+     ]
+    ]
+   },
+   {
+    "id": "H038",
+    "source": "heldout",
+    "query": "Sex differences in pain sensitivity",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "sex"
+     ],
+     [
+      "pain sensitivity"
+     ]
+    ]
+   },
+   {
+    "id": "H039",
+    "source": "heldout",
+    "query": "Wnt signalling in colorectal cancer stem cells",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "wnt signalling"
+     ],
+     [
+      "colorectal cancer stem cells"
+     ]
+    ]
+   },
+   {
+    "id": "H040",
+    "source": "heldout",
+    "query": "time to recovery of smell after COVID-19 infection",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "time",
+     "recovery"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "time"
+     ],
+     [
+      "recovery"
+     ],
+     [
+      "smell"
+     ]
+    ]
+   }
+  ],
+  "gliner+mesh+english": [
+   {
+    "id": "H001",
+    "source": "heldout",
+    "query": "How long do honey bees take to learn a floral scent after exposure to imidacloprid",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "honey bees"
+     ],
+     [
+      "floral scent"
+     ]
+    ]
+   },
+   {
+    "id": "H002",
+    "source": "heldout",
+    "query": "Effect of omega-3 fatty acids on triglyceride levels in hypertriglyceridaemia",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "omega-3 fatty acids",
+      "Fatty Acids, Omega-3"
+     ],
+     [
+      "triglyceride"
+     ]
+    ]
+   },
+   {
+    "id": "H003",
+    "source": "heldout",
+    "query": "What is the incubation period of Plasmodium falciparum in Anopheles mosquitoes",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Plasmodium falciparum"
+     ],
+     [
+      "Anopheles mosquitoes"
+     ]
+    ]
+   },
+   {
+    "id": "H004",
+    "source": "heldout",
+    "query": "Gene expression changes in Arabidopsis roots exposed to salt stress",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "Gene expression changes"
+     ],
+     [
+      "Arabidopsis roots"
+     ]
+    ]
+   },
+   {
+    "id": "H005",
+    "source": "heldout",
+    "query": "How many generations does it take for E. coli to evolve antibiotic resistance in the lab",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "E. coli",
+      "Escherichia coli"
+     ],
+     [
+      "evolve antibiotic resistance",
+      "Drug Resistance, Microbial"
+     ]
+    ]
+   },
+   {
+    "id": "H006",
+    "source": "heldout",
+    "query": "Lead exposure and cognitive development in young children",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "cognitive development"
+     ],
+     [
+      "Lead"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "H007",
+    "source": "heldout",
+    "query": "dose response of caffeine on reaction time in sleep deprived adults",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "caffeine"
+     ],
+     [
+      "reaction"
+     ]
+    ]
+   },
+   {
+    "id": "H008",
+    "source": "heldout",
+    "query": "Saccharomyces cerevisiae fermentation of xylose for bioethanol production",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Saccharomyces cerevisiae fermentation"
+     ],
+     [
+      "xylose"
+     ]
+    ]
+   },
+   {
+    "id": "H009",
+    "source": "heldout",
+    "query": "Does tai chi improve balance and prevent falls in older people?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "tai chi",
+      "Tai Ji"
+     ],
+     [
+      "balance"
+     ],
+     [
+      "older adults",
+      "elderly",
+      "aged",
+      "geriatric",
+      "older people",
+      "older persons",
+      "older individuals",
+      "older women",
+      "older men",
+      "older patients",
+      "older participants",
+      "older subjects",
+      "older population",
+      "seniors",
+      "postmenopausal",
+      "nursing home",
+      "nursing homes",
+      "care home",
+      "care homes",
+      "long-term care",
+      "octogenarians",
+      "nonagenarians"
+     ]
+    ]
+   },
+   {
+    "id": "H010",
+    "source": "heldout",
+    "query": "Prevalence of hepatitis B among pregnant women in sub-Saharan Africa",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "hepatitis B"
+     ],
+     [
+      "pregnant",
+      "Pregnant People"
+     ],
+     [
+      "sub-saharan africa",
+      "sub-saharan"
+     ],
+     [
+      "pregnant women",
+      "pregnant",
+      "pregnancy",
+      "maternal",
+      "antenatal"
+     ]
+    ]
+   },
+   {
+    "id": "H011",
+    "source": "heldout",
+    "query": "Iron supplementation and malaria risk in African children",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Iron supplementation"
+     ],
+     [
+      "malaria risk"
+     ],
+     [
+      "africa",
+      "african"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "H012",
+    "source": "heldout",
+    "query": "Neural stem cell transplantation for spinal cord injury in rats",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Neural stem cell transplantation"
+     ],
+     [
+      "spinal cord injury",
+      "Spinal Cord Injuries"
+     ]
+    ]
+   },
+   {
+    "id": "H013",
+    "source": "heldout",
+    "query": "cadmium toxicity in earthworms Eisenia fetida",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Cadmium toxicity"
+     ],
+     [
+      "earthworms Eisenia fetida",
+      "Oligochaeta",
+      "Oligochaeta"
+     ]
+    ]
+   },
+   {
+    "id": "H014",
+    "source": "heldout",
+    "query": "Role of the gut-brain axis in autism spectrum disorder",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "gut-brain axis",
+      "Brain-Gut Axis"
+     ],
+     [
+      "autism spectrum disorder"
+     ]
+    ]
+   },
+   {
+    "id": "H015",
+    "source": "heldout",
+    "query": "Transcranial magnetic stimulation for treatment of major depressive disorder",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Transcranial magnetic stimulation"
+     ],
+     [
+      "major depressive disorder"
+     ]
+    ]
+   },
+   {
+    "id": "H016",
+    "source": "heldout",
+    "query": "What temperature is needed to kill Salmonella in chicken meat",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Salmonella"
+     ],
+     [
+      "chicken meat"
+     ]
+    ]
+   },
+   {
+    "id": "H017",
+    "source": "heldout",
+    "query": "biofilm formation by Staphylococcus aureus on titanium implants",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Biofilm formation"
+     ],
+     [
+      "Staphylococcus aureus"
+     ]
+    ]
+   },
+   {
+    "id": "H018",
+    "source": "heldout",
+    "query": "Seasonal variation in vitamin D levels in Scandinavian populations",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Seasonal variation",
+      "Seasons"
+     ],
+     [
+      "vitamin D"
+     ]
+    ]
+   },
+   {
+    "id": "H019",
+    "source": "heldout",
+    "query": "Photosynthetic efficiency of C4 versus C3 crops under elevated CO2",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "Photosynthetic efficiency"
+     ],
+     [
+      "C4"
+     ]
+    ]
+   },
+   {
+    "id": "H020",
+    "source": "heldout",
+    "query": "mRNA vaccine efficacy against SARS-CoV-2 variants in elderly people",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "MRNA vaccine"
+     ],
+     [
+      "SARS-CoV-2"
+     ],
+     [
+      "older adults",
+      "elderly",
+      "aged",
+      "geriatric",
+      "older people",
+      "older persons",
+      "older individuals",
+      "older women",
+      "older men",
+      "older patients",
+      "older participants",
+      "older subjects",
+      "older population",
+      "seniors",
+      "postmenopausal",
+      "nursing home",
+      "nursing homes",
+      "care home",
+      "care homes",
+      "long-term care",
+      "octogenarians",
+      "nonagenarians"
+     ]
+    ]
+   },
+   {
+    "id": "H021",
+    "source": "heldout",
+    "query": "Deep brain stimulation outcomes in Parkinson's disease after 5 years",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Deep brain stimulation"
+     ],
+     [
+      "Parkinson's disease",
+      "Parkinson Disease"
+     ]
+    ]
+   },
+   {
+    "id": "H022",
+    "source": "heldout",
+    "query": "Chlorhexidine mouthwash for prevention of ventilator-associated pneumonia",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Chlorhexidine mouthwash"
+     ],
+     [
+      "ventilator-associated pneumonia"
+     ]
+    ]
+   },
+   {
+    "id": "H023",
+    "source": "heldout",
+    "query": "Does birth by caesarean section change the infant gut microbiota?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "caesarean section",
+      "Cesarean Section"
+     ],
+     [
+      "infant gut microbiota"
+     ]
+    ]
+   },
+   {
+    "id": "H024",
+    "source": "heldout",
+    "query": "Thermal tolerance of coral reef fish under ocean warming",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "coral reef fish"
+     ],
+     [
+      "ocean warming"
+     ]
+    ]
+   },
+   {
+    "id": "H025",
+    "source": "heldout",
+    "query": "Melatonin and jet lag in airline crew",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Melatonin"
+     ],
+     [
+      "jet lag",
+      "Jet Lag Syndrome"
+     ]
+    ]
+   },
+   {
+    "id": "H026",
+    "source": "heldout",
+    "query": "How quickly does insulin resistance develop on a high fructose diet in rats",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "insulin resistance"
+     ],
+     [
+      "high fructose diet"
+     ]
+    ]
+   },
+   {
+    "id": "H027",
+    "source": "heldout",
+    "query": "rapamycin and lifespan extension in mice",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Rapamycin",
+      "Sirolimus"
+     ],
+     [
+      "lifespan extension",
+      "Longevity"
+     ]
+    ]
+   },
+   {
+    "id": "H028",
+    "source": "heldout",
+    "query": "Electronic cigarettes for smoking cessation",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Electronic cigarettes",
+      "Electronic Nicotine Delivery Systems"
+     ],
+     [
+      "smoking cessation"
+     ]
+    ]
+   },
+   {
+    "id": "H029",
+    "source": "heldout",
+    "query": "Arsenic in groundwater and skin lesions in Bangladesh",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Arsenic"
+     ],
+     [
+      "groundwater"
+     ],
+     [
+      "bangladesh",
+      "bangladeshi"
+     ]
+    ]
+   },
+   {
+    "id": "H030",
+    "source": "heldout",
+    "query": "Methods to measure soil organic carbon stocks",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true
+    ],
+    "blocks": [
+     [
+      "soil",
+      "Weights and Measures"
+     ],
+     [
+      "carbon"
+     ]
+    ]
+   },
+   {
+    "id": "H031",
+    "source": "heldout",
+    "query": "Telomere length and psychological stress in caregivers",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Telomere"
+     ],
+     [
+      "psychological stress",
+      "Stress, Psychological"
+     ]
+    ]
+   },
+   {
+    "id": "H032",
+    "source": "heldout",
+    "query": "RNA interference against white spot syndrome virus in shrimp",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "RNA interference"
+     ],
+     [
+      "white spot syndrome virus",
+      "White spot syndrome virus 1"
+     ]
+    ]
+   },
+   {
+    "id": "H033",
+    "source": "heldout",
+    "query": "what happens to the liver after long term paracetamol use",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "liver"
+     ],
+     [
+      "paracetamol use",
+      "Acetaminophen"
+     ]
+    ]
+   },
+   {
+    "id": "H034",
+    "source": "heldout",
+    "query": "how much exercise is needed to lower blood pressure",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "blood pressure"
+     ],
+     [
+      "exercise"
+     ]
+    ]
+   },
+   {
+    "id": "H035",
+    "source": "heldout",
+    "query": "Comparison of PCR and culture for detecting Mycobacterium tuberculosis",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "PCR",
+      "Polymerase Chain Reaction"
+     ],
+     [
+      "Mycobacterium tuberculosis"
+     ]
+    ]
+   },
+   {
+    "id": "H036",
+    "source": "heldout",
+    "query": "ketogenic diet in children with drug-resistant epilepsy",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Ketogenic diet",
+      "Diet, Ketogenic"
+     ],
+     [
+      "drug-resistant epilepsy",
+      "Drug Resistant Epilepsy"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "H037",
+    "source": "heldout",
+    "query": "Nanoparticle toxicity in Daphnia magna",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Nanoparticle toxicity",
+      "Nanoparticles"
+     ],
+     [
+      "Daphnia magna"
+     ]
+    ]
+   },
+   {
+    "id": "H038",
+    "source": "heldout",
+    "query": "Sex differences in pain sensitivity",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "pain sensitivity",
+      "Sensitivity and Specificity"
+     ],
+     [
+      "Sex"
+     ]
+    ]
+   },
+   {
+    "id": "H039",
+    "source": "heldout",
+    "query": "Wnt signalling in colorectal cancer stem cells",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Wnt signalling"
+     ],
+     [
+      "colorectal cancer stem cells",
+      "Colorectal Neoplasms"
+     ]
+    ]
+   },
+   {
+    "id": "H040",
+    "source": "heldout",
+    "query": "time to recovery of smell after COVID-19 infection",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "smell"
+     ],
+     [
+      "COVID-19 infection",
+      "Infections"
+     ]
+    ]
+   }
+  ],
+  "gliner+mesh+english+pairs": [
+   {
+    "id": "H001",
+    "source": "heldout",
+    "query": "How long do honey bees take to learn a floral scent after exposure to imidacloprid",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "honey bees"
+     ],
+     [
+      "floral scent"
+     ],
+     [
+      "imidacloprid"
+     ]
+    ]
+   },
+   {
+    "id": "H002",
+    "source": "heldout",
+    "query": "Effect of omega-3 fatty acids on triglyceride levels in hypertriglyceridaemia",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "omega-3 fatty acids",
+      "Fatty Acids, Omega-3"
+     ],
+     [
+      "triglyceride"
+     ],
+     [
+      "hypertriglyceridaemia"
+     ]
+    ]
+   },
+   {
+    "id": "H003",
+    "source": "heldout",
+    "query": "What is the incubation period of Plasmodium falciparum in Anopheles mosquitoes",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Plasmodium falciparum"
+     ],
+     [
+      "Anopheles mosquitoes"
+     ]
+    ]
+   },
+   {
+    "id": "H004",
+    "source": "heldout",
+    "query": "Gene expression changes in Arabidopsis roots exposed to salt stress",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "Gene expression changes"
+     ],
+     [
+      "Arabidopsis roots"
+     ],
+     [
+      "salt stress"
+     ]
+    ]
+   },
+   {
+    "id": "H005",
+    "source": "heldout",
+    "query": "How many generations does it take for E. coli to evolve antibiotic resistance in the lab",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "E. coli",
+      "Escherichia coli"
+     ],
+     [
+      "evolve antibiotic resistance",
+      "Drug Resistance, Microbial"
+     ]
+    ]
+   },
+   {
+    "id": "H006",
+    "source": "heldout",
+    "query": "Lead exposure and cognitive development in young children",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "cognitive development"
+     ],
+     [
+      "Lead"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "H007",
+    "source": "heldout",
+    "query": "dose response of caffeine on reaction time in sleep deprived adults",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "caffeine"
+     ],
+     [
+      "reaction"
+     ]
+    ]
+   },
+   {
+    "id": "H008",
+    "source": "heldout",
+    "query": "Saccharomyces cerevisiae fermentation of xylose for bioethanol production",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Saccharomyces cerevisiae fermentation"
+     ],
+     [
+      "xylose"
+     ],
+     [
+      "bioethanol production",
+      "Economics"
+     ]
+    ]
+   },
+   {
+    "id": "H009",
+    "source": "heldout",
+    "query": "Does tai chi improve balance and prevent falls in older people?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "tai chi",
+      "Tai Ji"
+     ],
+     [
+      "balance"
+     ],
+     [
+      "older adults",
+      "elderly",
+      "aged",
+      "geriatric",
+      "older people",
+      "older persons",
+      "older individuals",
+      "older women",
+      "older men",
+      "older patients",
+      "older participants",
+      "older subjects",
+      "older population",
+      "seniors",
+      "postmenopausal",
+      "nursing home",
+      "nursing homes",
+      "care home",
+      "care homes",
+      "long-term care",
+      "octogenarians",
+      "nonagenarians"
+     ]
+    ]
+   },
+   {
+    "id": "H010",
+    "source": "heldout",
+    "query": "Prevalence of hepatitis B among pregnant women in sub-Saharan Africa",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "hepatitis B"
+     ],
+     [
+      "pregnant",
+      "Pregnant People"
+     ],
+     [
+      "sub-saharan africa",
+      "sub-saharan"
+     ],
+     [
+      "pregnant women",
+      "pregnant",
+      "pregnancy",
+      "maternal",
+      "antenatal"
+     ]
+    ]
+   },
+   {
+    "id": "H011",
+    "source": "heldout",
+    "query": "Iron supplementation and malaria risk in African children",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Iron supplementation"
+     ],
+     [
+      "malaria risk"
+     ],
+     [
+      "africa",
+      "african"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "H012",
+    "source": "heldout",
+    "query": "Neural stem cell transplantation for spinal cord injury in rats",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Neural stem cell transplantation"
+     ],
+     [
+      "spinal cord injury",
+      "Spinal Cord Injuries"
+     ]
+    ]
+   },
+   {
+    "id": "H013",
+    "source": "heldout",
+    "query": "cadmium toxicity in earthworms Eisenia fetida",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Cadmium toxicity"
+     ],
+     [
+      "earthworms Eisenia fetida",
+      "Oligochaeta",
+      "Oligochaeta"
+     ]
+    ]
+   },
+   {
+    "id": "H014",
+    "source": "heldout",
+    "query": "Role of the gut-brain axis in autism spectrum disorder",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "gut-brain axis",
+      "Brain-Gut Axis"
+     ],
+     [
+      "autism spectrum disorder"
+     ]
+    ]
+   },
+   {
+    "id": "H015",
+    "source": "heldout",
+    "query": "Transcranial magnetic stimulation for treatment of major depressive disorder",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Transcranial magnetic stimulation"
+     ],
+     [
+      "major depressive disorder"
+     ]
+    ]
+   },
+   {
+    "id": "H016",
+    "source": "heldout",
+    "query": "What temperature is needed to kill Salmonella in chicken meat",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Salmonella"
+     ],
+     [
+      "chicken meat"
+     ]
+    ]
+   },
+   {
+    "id": "H017",
+    "source": "heldout",
+    "query": "biofilm formation by Staphylococcus aureus on titanium implants",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Biofilm formation"
+     ],
+     [
+      "Staphylococcus aureus"
+     ],
+     [
+      "titanium implants"
+     ]
+    ]
+   },
+   {
+    "id": "H018",
+    "source": "heldout",
+    "query": "Seasonal variation in vitamin D levels in Scandinavian populations",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Seasonal variation",
+      "Seasons"
+     ],
+     [
+      "vitamin D"
+     ]
+    ]
+   },
+   {
+    "id": "H019",
+    "source": "heldout",
+    "query": "Photosynthetic efficiency of C4 versus C3 crops under elevated CO2",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "Photosynthetic efficiency"
+     ],
+     [
+      "C4"
+     ],
+     [
+      "C3 crops"
+     ]
+    ]
+   },
+   {
+    "id": "H020",
+    "source": "heldout",
+    "query": "mRNA vaccine efficacy against SARS-CoV-2 variants in elderly people",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "MRNA vaccine"
+     ],
+     [
+      "SARS-CoV-2"
+     ],
+     [
+      "older adults",
+      "elderly",
+      "aged",
+      "geriatric",
+      "older people",
+      "older persons",
+      "older individuals",
+      "older women",
+      "older men",
+      "older patients",
+      "older participants",
+      "older subjects",
+      "older population",
+      "seniors",
+      "postmenopausal",
+      "nursing home",
+      "nursing homes",
+      "care home",
+      "care homes",
+      "long-term care",
+      "octogenarians",
+      "nonagenarians"
+     ]
+    ]
+   },
+   {
+    "id": "H021",
+    "source": "heldout",
+    "query": "Deep brain stimulation outcomes in Parkinson's disease after 5 years",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Deep brain stimulation"
+     ],
+     [
+      "Parkinson's disease",
+      "Parkinson Disease"
+     ]
+    ]
+   },
+   {
+    "id": "H022",
+    "source": "heldout",
+    "query": "Chlorhexidine mouthwash for prevention of ventilator-associated pneumonia",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Chlorhexidine mouthwash"
+     ],
+     [
+      "ventilator-associated pneumonia"
+     ]
+    ]
+   },
+   {
+    "id": "H023",
+    "source": "heldout",
+    "query": "Does birth by caesarean section change the infant gut microbiota?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "caesarean section",
+      "Cesarean Section"
+     ],
+     [
+      "infant gut microbiota"
+     ]
+    ]
+   },
+   {
+    "id": "H024",
+    "source": "heldout",
+    "query": "Thermal tolerance of coral reef fish under ocean warming",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "coral reef fish"
+     ],
+     [
+      "ocean warming"
+     ]
+    ]
+   },
+   {
+    "id": "H025",
+    "source": "heldout",
+    "query": "Melatonin and jet lag in airline crew",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Melatonin"
+     ],
+     [
+      "jet lag",
+      "Jet Lag Syndrome"
+     ]
+    ]
+   },
+   {
+    "id": "H026",
+    "source": "heldout",
+    "query": "How quickly does insulin resistance develop on a high fructose diet in rats",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "insulin resistance"
+     ],
+     [
+      "high fructose diet"
+     ]
+    ]
+   },
+   {
+    "id": "H027",
+    "source": "heldout",
+    "query": "rapamycin and lifespan extension in mice",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Rapamycin",
+      "Sirolimus"
+     ],
+     [
+      "lifespan extension",
+      "Longevity"
+     ]
+    ]
+   },
+   {
+    "id": "H028",
+    "source": "heldout",
+    "query": "Electronic cigarettes for smoking cessation",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Electronic cigarettes",
+      "Electronic Nicotine Delivery Systems"
+     ],
+     [
+      "smoking cessation"
+     ]
+    ]
+   },
+   {
+    "id": "H029",
+    "source": "heldout",
+    "query": "Arsenic in groundwater and skin lesions in Bangladesh",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Arsenic"
+     ],
+     [
+      "groundwater"
+     ],
+     [
+      "skin lesions"
+     ],
+     [
+      "bangladesh",
+      "bangladeshi"
+     ]
+    ]
+   },
+   {
+    "id": "H030",
+    "source": "heldout",
+    "query": "Methods to measure soil organic carbon stocks",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true
+    ],
+    "blocks": [
+     [
+      "soil",
+      "Weights and Measures"
+     ],
+     [
+      "carbon"
+     ]
+    ]
+   },
+   {
+    "id": "H031",
+    "source": "heldout",
+    "query": "Telomere length and psychological stress in caregivers",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Telomere"
+     ],
+     [
+      "psychological stress",
+      "Stress, Psychological"
+     ]
+    ]
+   },
+   {
+    "id": "H032",
+    "source": "heldout",
+    "query": "RNA interference against white spot syndrome virus in shrimp",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "RNA interference"
+     ],
+     [
+      "white spot syndrome virus",
+      "White spot syndrome virus 1"
+     ],
+     [
+      "shrimp"
+     ]
+    ]
+   },
+   {
+    "id": "H033",
+    "source": "heldout",
+    "query": "what happens to the liver after long term paracetamol use",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "liver"
+     ],
+     [
+      "paracetamol use",
+      "Acetaminophen"
+     ]
+    ]
+   },
+   {
+    "id": "H034",
+    "source": "heldout",
+    "query": "how much exercise is needed to lower blood pressure",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "blood pressure"
+     ],
+     [
+      "exercise"
+     ]
+    ]
+   },
+   {
+    "id": "H035",
+    "source": "heldout",
+    "query": "Comparison of PCR and culture for detecting Mycobacterium tuberculosis",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "PCR",
+      "Polymerase Chain Reaction"
+     ],
+     [
+      "Mycobacterium tuberculosis"
+     ]
+    ]
+   },
+   {
+    "id": "H036",
+    "source": "heldout",
+    "query": "ketogenic diet in children with drug-resistant epilepsy",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Ketogenic diet",
+      "Diet, Ketogenic"
+     ],
+     [
+      "drug-resistant epilepsy",
+      "Drug Resistant Epilepsy"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "H037",
+    "source": "heldout",
+    "query": "Nanoparticle toxicity in Daphnia magna",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Nanoparticle toxicity",
+      "Nanoparticles"
+     ],
+     [
+      "Daphnia magna"
+     ]
+    ]
+   },
+   {
+    "id": "H038",
+    "source": "heldout",
+    "query": "Sex differences in pain sensitivity",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "pain sensitivity",
+      "Sensitivity and Specificity"
+     ],
+     [
+      "Sex"
+     ]
+    ]
+   },
+   {
+    "id": "H039",
+    "source": "heldout",
+    "query": "Wnt signalling in colorectal cancer stem cells",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Wnt signalling"
+     ],
+     [
+      "colorectal cancer stem cells",
+      "Colorectal Neoplasms"
+     ]
+    ]
+   },
+   {
+    "id": "H040",
+    "source": "heldout",
+    "query": "time to recovery of smell after COVID-19 infection",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "smell"
+     ],
+     [
+      "COVID-19 infection",
+      "Infections"
+     ]
+    ]
+   }
+  ]
+ }
+}

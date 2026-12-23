@@ -148,3 +148,23 @@ Baselines on the same pools: BM25 ranking of the pool by the question, citation 
   OpenAlex now retries rate limits and server errors, and full-text retrieval retries once, caches a miss only when
   every source answered definitely (30-day expiry) and uses the export.arxiv.org mirror. The files changed and their
   previous hashes are in eval/FREEZE.json (`post_freeze`).
+
+- **21 December 2026, post-freeze: selection protocol `citelume-selection/2.10` (not used for any reported
+  result).** Searches planned without a language model keep the rule parser's concepts unless they look wrong:
+  when a concept the searches would require is a general word (research vocabulary or question framing: time, wild,
+  steps, dose, concentrations), when the rules give none, or when the rules give one concept block where typed
+  concepts find two or more. Then typed concepts plan the search (`services/concept_ner.py`): GLiNER-BioMed (base)
+  tags each phrase of the question with a type; MeSH 2027 headings and entry terms add phrases the model missed,
+  correct its type and add the heading as a synonym; a very common single English word (wordfreq) is chosen after
+  specific terms; research vocabulary is never required on its own. For a question about wild-type Drosophila on a
+  high-sucrose diet, the rule parser required "time" AND "wild". Typed concepts are opt-in
+  (`CITELUME_TYPED_CONCEPTS=1`, set in the container); without it, and whenever the model is unavailable or fails,
+  the rule parser plans as in 2.9, and searches planned by a model are unchanged. Alternatives (HunFlair2, scispaCy, a
+  general GLiNER model, the large model, PubMed frequency, question-role labels) were compared on a 95-question test
+  set and checked on 40 held-out questions written before tuning (`eval/query_testset/`,
+  `eval/results/query_parser_options.md`). Typed concepts for every question were tried first and rejected: on the
+  development reviews pool recall fell from 52% to 34% (mean). With the hybrid, 8 of the 11 development reviews plan
+  exactly as 2.9; over three runs of the 3 that switch, pool recall over the 11 is about 3 points lower and
+  selection about 3 points higher (`eval/results/2.10_dev_check.md`). On the query test sets, counting every core
+  search the plan runs, the hybrid required the expected concepts in 77 of 95 and 30 of 40 questions, the rule parser
+  in 54 and 21; the expected concepts were drafted by Claude and have not yet been checked by the author.

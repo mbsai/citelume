@@ -1,0 +1,8631 @@
+{
+ "summary": {
+  "rules": {
+   "n": 95,
+   "pass": 57,
+   "concept_recall": 0.8,
+   "forbidden_required": 24,
+   "seconds_per_question": 0.001,
+   "by_source": {
+    "dev": {
+     "n": 11,
+     "pass": 8
+    },
+    "real": {
+     "n": 4,
+     "pass": 3
+    },
+    "synthetic": {
+     "n": 80,
+     "pass": 46
+    }
+   }
+  },
+  "rules+pairs": {
+   "n": 95,
+   "pass": 54,
+   "concept_recall": 0.858,
+   "forbidden_required": 32,
+   "seconds_per_question": 0.001,
+   "by_source": {
+    "dev": {
+     "n": 11,
+     "pass": 8
+    },
+    "real": {
+     "n": 4,
+     "pass": 3
+    },
+    "synthetic": {
+     "n": 80,
+     "pass": 43
+    }
+   }
+  },
+  "gliner+mesh+english": {
+   "n": 95,
+   "pass": 79,
+   "concept_recall": 0.916,
+   "forbidden_required": 3,
+   "seconds_per_question": 0.052,
+   "by_source": {
+    "dev": {
+     "n": 11,
+     "pass": 10
+    },
+    "real": {
+     "n": 4,
+     "pass": 4
+    },
+    "synthetic": {
+     "n": 80,
+     "pass": 65
+    }
+   }
+  },
+  "gliner+mesh+english+pairs": {
+   "n": 95,
+   "pass": 86,
+   "concept_recall": 0.963,
+   "forbidden_required": 4,
+   "seconds_per_question": 0.052,
+   "by_source": {
+    "dev": {
+     "n": 11,
+     "pass": 11
+    },
+    "real": {
+     "n": 4,
+     "pass": 4
+    },
+    "synthetic": {
+     "n": 80,
+     "pass": 71
+    }
+   }
+  }
+ },
+ "rows": {
+  "rules": [
+   {
+    "id": "Q001",
+    "source": "real",
+    "query": "How much time does wild type (cantons strain) drosophila take to absorb high sucrose (sugar) diet for first generation to end i",
+    "recall": 0.0,
+    "pass": false,
+    "forbidden": [
+     "time"
+    ],
+    "matched": [
+     false,
+     false
+    ],
+    "blocks": [
+     [
+      "time"
+     ],
+     [
+      "wild",
+      "cantons strain"
+     ]
+    ]
+   },
+   {
+    "id": "Q002",
+    "source": "real",
+    "query": "Assesment of the atrazine biotransformation by aspergillus hortai",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "atrazine biotransformation",
+      "atrazine biodegradation",
+      "atrazine degradation"
+     ],
+     [
+      "aspergillus hortai"
+     ]
+    ]
+   },
+   {
+    "id": "Q003",
+    "source": "real",
+    "query": "Does sleep quality after myocardial infarction predict recurrent cardiovascular events in India?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "sleep quality"
+     ],
+     [
+      "myocardial infarction"
+     ],
+     [
+      "india",
+      "indian",
+      "indians"
+     ]
+    ]
+   },
+   {
+    "id": "Q004",
+    "source": "real",
+    "query": "Is poor sleep quality associated with recurrent cardiovascular events after myocardial infarction in India?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "poor sleep quality"
+     ],
+     [
+      "recurrent cardiovascular events"
+     ],
+     [
+      "india",
+      "indian",
+      "indians"
+     ]
+    ]
+   },
+   {
+    "id": "Q005",
+    "source": "synthetic",
+    "query": "Spatial transcriptomics of the tumour microenvironment in triple-negative breast cancer",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "spatial transcriptomics"
+     ],
+     [
+      "tumour microenvironment"
+     ]
+    ]
+   },
+   {
+    "id": "Q006",
+    "source": "synthetic",
+    "query": "What are the steps for western blot protein extraction from plant leaves",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "steps"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "steps"
+     ],
+     [
+      "western blot protein extraction"
+     ]
+    ]
+   },
+   {
+    "id": "Q007",
+    "source": "synthetic",
+    "query": "how long does it take for zebrafish embryos to hatch at 28 degrees",
+    "recall": 0.0,
+    "pass": false,
+    "forbidden": [
+     "long",
+     "take"
+    ],
+    "matched": [
+     false,
+     false
+    ],
+    "blocks": [
+     [
+      "long"
+     ],
+     [
+      "take"
+     ]
+    ]
+   },
+   {
+    "id": "Q008",
+    "source": "synthetic",
+    "query": "protocol for isolating mitochondria from mouse liver",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "protocol"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "protocol"
+     ],
+     [
+      "isolating mitochondria"
+     ]
+    ]
+   },
+   {
+    "id": "Q009",
+    "source": "dev",
+    "query": "Fluoride toothpastes of different concentrations for preventing dental caries",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "concentrations"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "fluoride toothpastes"
+     ],
+     [
+      "concentrations"
+     ]
+    ]
+   },
+   {
+    "id": "Q010",
+    "source": "dev",
+    "query": "Adjuvant gonadotropin‐releasing hormone analogues for the prevention of chemotherapy‐induced premature ovarian failure in premenopausal women",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "adjuvant gonadotropin-releasing hormone analogues"
+     ],
+     [
+      "chemotherapy premature ovarian failure"
+     ],
+     [
+      "women",
+      "female",
+      "females",
+      "maternal",
+      "pregnant",
+      "pregnancy"
+     ]
+    ]
+   },
+   {
+    "id": "Q011",
+    "source": "dev",
+    "query": "Face‐to‐face interventions for informing or educating parents about early childhood vaccination",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "parents"
+     ],
+     [
+      "early childhood vaccination"
+     ]
+    ]
+   },
+   {
+    "id": "Q012",
+    "source": "dev",
+    "query": "Non‐invasive positive pressure ventilation for prevention of complications after pulmonary resection in lung cancer patients",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "complications"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "non-invasive positive pressure ventilation"
+     ],
+     [
+      "complications"
+     ]
+    ]
+   },
+   {
+    "id": "Q013",
+    "source": "dev",
+    "query": "Dental cavity liners for Class I and Class II resin‐based composite restorations",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "dental cavity liners"
+     ],
+     [
+      "class I",
+      "class II resin composite"
+     ]
+    ]
+   },
+   {
+    "id": "Q014",
+    "source": "dev",
+    "query": "Antidepressants for insomnia in adults",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "antidepressants"
+     ],
+     [
+      "insomnia"
+     ]
+    ]
+   },
+   {
+    "id": "Q015",
+    "source": "dev",
+    "query": "Antistreptococcal interventions for guttate and chronic plaque psoriasis",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "guttate",
+      "chronic plaque psoriasis"
+     ]
+    ]
+   },
+   {
+    "id": "Q016",
+    "source": "dev",
+    "query": "Blue‐light filtering intraocular lenses (IOLs) for protecting macular health",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "blue-light filtering intraocular lenses",
+      "iols"
+     ],
+     [
+      "macular health"
+     ]
+    ]
+   },
+   {
+    "id": "Q017",
+    "source": "dev",
+    "query": "Cyclodestructive procedures for refractory glaucoma",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "cyclodestructive procedures"
+     ],
+     [
+      "refractory glaucoma"
+     ]
+    ]
+   },
+   {
+    "id": "Q018",
+    "source": "dev",
+    "query": "Melatonin for the promotion of sleep in adults in the intensive care unit",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "melatonin"
+     ],
+     [
+      "sleep"
+     ]
+    ]
+   },
+   {
+    "id": "Q019",
+    "source": "dev",
+    "query": "Non‐pharmacological interventions for treating chronic prostatitis/chronic pelvic pain syndrome",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true
+    ],
+    "blocks": [
+     [
+      "chronic prostatitis",
+      "chronic pelvic pain syndrome"
+     ]
+    ]
+   },
+   {
+    "id": "Q020",
+    "source": "synthetic",
+    "query": "Is metformin effective in reducing cancer risk in type 2 diabetes?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "metformin"
+     ],
+     [
+      "cancer risk"
+     ]
+    ]
+   },
+   {
+    "id": "Q021",
+    "source": "synthetic",
+    "query": "Effect of vitamin D supplementation on fracture risk in elderly women",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "vitamin D supplementation"
+     ],
+     [
+      "fracture risk"
+     ],
+     [
+      "older adults",
+      "elderly",
+      "aged",
+      "geriatric",
+      "older people",
+      "older persons",
+      "older individuals",
+      "older women",
+      "older men",
+      "older patients",
+      "older participants",
+      "older subjects",
+      "older population",
+      "seniors",
+      "postmenopausal",
+      "nursing home",
+      "nursing homes",
+      "care home",
+      "care homes",
+      "long-term care",
+      "octogenarians",
+      "nonagenarians"
+     ],
+     [
+      "women",
+      "female",
+      "females",
+      "maternal",
+      "pregnant",
+      "pregnancy"
+     ]
+    ]
+   },
+   {
+    "id": "Q022",
+    "source": "synthetic",
+    "query": "Does early mobilisation after hip surgery reduce length of hospital stay?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "early mobilisation"
+     ],
+     [
+      "hip surgery"
+     ]
+    ]
+   },
+   {
+    "id": "Q023",
+    "source": "synthetic",
+    "query": "Statins versus placebo for primary prevention of cardiovascular disease",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "placebo"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "statins"
+     ],
+     [
+      "placebo"
+     ]
+    ]
+   },
+   {
+    "id": "Q024",
+    "source": "synthetic",
+    "query": "What is the efficacy of ketamine for treatment-resistant depression",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "ketamine"
+     ],
+     [
+      "treatment-resistant depression"
+     ]
+    ]
+   },
+   {
+    "id": "Q025",
+    "source": "synthetic",
+    "query": "Probiotics for prevention of antibiotic-associated diarrhoea in children",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "probiotics"
+     ],
+     [
+      "antibiotic diarrhoea"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "Q026",
+    "source": "synthetic",
+    "query": "Acupuncture compared with sham acupuncture for chronic low back pain",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "acupuncture"
+     ],
+     [
+      "sham acupuncture"
+     ]
+    ]
+   },
+   {
+    "id": "Q027",
+    "source": "synthetic",
+    "query": "SGLT2 inhibitors and risk of diabetic ketoacidosis",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "SGLT2 inhibitors"
+     ],
+     [
+      "diabetic ketoacidosis"
+     ]
+    ]
+   },
+   {
+    "id": "Q028",
+    "source": "synthetic",
+    "query": "How effective is cognitive behavioural therapy for insomnia in older adults?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "cognitive behavioural therapy"
+     ],
+     [
+      "insomnia"
+     ],
+     [
+      "older adults",
+      "elderly",
+      "aged",
+      "geriatric",
+      "older people",
+      "older persons",
+      "older individuals",
+      "older women",
+      "older men",
+      "older patients",
+      "older participants",
+      "older subjects",
+      "older population",
+      "seniors",
+      "postmenopausal",
+      "nursing home",
+      "nursing homes",
+      "care home",
+      "care homes",
+      "long-term care",
+      "octogenarians",
+      "nonagenarians"
+     ]
+    ]
+   },
+   {
+    "id": "Q029",
+    "source": "synthetic",
+    "query": "Mortality outcomes of transcatheter versus surgical aortic valve replacement",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "mortality outcomes"
+     ],
+     [
+      "transcatheter"
+     ]
+    ]
+   },
+   {
+    "id": "Q030",
+    "source": "synthetic",
+    "query": "Tranexamic acid in postpartum haemorrhage",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "tranexamic acid"
+     ],
+     [
+      "postpartum haemorrhage"
+     ]
+    ]
+   },
+   {
+    "id": "Q031",
+    "source": "synthetic",
+    "query": "Exercise training for heart failure with preserved ejection fraction",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "exercise training"
+     ],
+     [
+      "heart failure"
+     ]
+    ]
+   },
+   {
+    "id": "Q032",
+    "source": "synthetic",
+    "query": "What are the side effects of long term proton pump inhibitor use?",
+    "recall": 0.0,
+    "pass": false,
+    "forbidden": [
+     "side"
+    ],
+    "matched": [
+     false
+    ],
+    "blocks": [
+     [
+      "side"
+     ],
+     [
+      "long term proton pump"
+     ]
+    ]
+   },
+   {
+    "id": "Q033",
+    "source": "synthetic",
+    "query": "Risk factors for surgical site infection after caesarean section",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "surgical site infection"
+     ],
+     [
+      "caesarean section"
+     ]
+    ]
+   },
+   {
+    "id": "Q034",
+    "source": "synthetic",
+    "query": "Accuracy of procalcitonin for diagnosing sepsis in neonates",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "accuracy"
+    ],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "accuracy"
+     ],
+     [
+      "procalcitonin"
+     ],
+     [
+      "neonates",
+      "neonatal",
+      "newborns",
+      "newborn",
+      "preterm"
+     ]
+    ]
+   },
+   {
+    "id": "Q035",
+    "source": "synthetic",
+    "query": "Effect of high-fat diet on lifespan in Caenorhabditis elegans",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "lifespan"
+    ],
+    "matched": [
+     false,
+     true
+    ],
+    "blocks": [
+     [
+      "high-fat diet"
+     ],
+     [
+      "lifespan"
+     ]
+    ]
+   },
+   {
+    "id": "Q036",
+    "source": "synthetic",
+    "query": "Does caloric restriction extend lifespan in yeast?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "caloric restriction extend lifespan"
+     ],
+     [
+      "yeast"
+     ]
+    ]
+   },
+   {
+    "id": "Q037",
+    "source": "synthetic",
+    "query": "Circadian clock genes in Drosophila melanogaster",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "circadian clock genes"
+     ],
+     [
+      "drosophila melanogaster"
+     ]
+    ]
+   },
+   {
+    "id": "Q038",
+    "source": "synthetic",
+    "query": "Arabidopsis thaliana root growth under drought stress",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "arabidopsis thaliana root growth"
+     ],
+     [
+      "drought stress"
+     ]
+    ]
+   },
+   {
+    "id": "Q039",
+    "source": "synthetic",
+    "query": "How many days does it take for mouse embryonic stem cells to differentiate into cardiomyocytes",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "take"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "take"
+     ],
+     [
+      "embryonic stem cells"
+     ]
+    ]
+   },
+   {
+    "id": "Q040",
+    "source": "synthetic",
+    "query": "gut microbiome changes in germ-free mice colonised with human faecal microbiota",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "gut microbiome"
+     ],
+     [
+      "germ-free"
+     ]
+    ]
+   },
+   {
+    "id": "Q041",
+    "source": "synthetic",
+    "query": "zebrafish model of fin regeneration and wnt signalling",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "zebrafish"
+     ],
+     [
+      "fin regeneration",
+      "wnt signalling"
+     ]
+    ]
+   },
+   {
+    "id": "Q042",
+    "source": "synthetic",
+    "query": "CRISPR knockout of p53 in human organoids",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "CRISPR knockout"
+     ],
+     [
+      "p53"
+     ]
+    ]
+   },
+   {
+    "id": "Q043",
+    "source": "synthetic",
+    "query": "How does temperature affect development time of Aedes aegypti larvae",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     false,
+     true
+    ],
+    "blocks": [
+     [
+      "temperature"
+     ],
+     [
+      "development time"
+     ]
+    ]
+   },
+   {
+    "id": "Q044",
+    "source": "synthetic",
+    "query": "sucrose preference test in rats exposed to chronic stress",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "exposed"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "sucrose preference test"
+     ],
+     [
+      "exposed"
+     ]
+    ]
+   },
+   {
+    "id": "Q045",
+    "source": "synthetic",
+    "query": "Wolbachia infection and cytoplasmic incompatibility in Drosophila simulans",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "wolbachia infection",
+      "cytoplasmic incompatibility"
+     ],
+     [
+      "drosophila simulans"
+     ]
+    ]
+   },
+   {
+    "id": "Q046",
+    "source": "synthetic",
+    "query": "Role of insulin signalling in Drosophila fat body metabolism",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "insulin signalling"
+     ],
+     [
+      "drosophila fat body metabolism"
+     ]
+    ]
+   },
+   {
+    "id": "Q047",
+    "source": "synthetic",
+    "query": "time course of axon regeneration after sciatic nerve crush in rats",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "time course"
+     ],
+     [
+      "axon regeneration"
+     ]
+    ]
+   },
+   {
+    "id": "Q048",
+    "source": "synthetic",
+    "query": "Biodegradation of glyphosate by soil bacteria",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "biodegradation"
+     ],
+     [
+      "glyphosate"
+     ]
+    ]
+   },
+   {
+    "id": "Q049",
+    "source": "synthetic",
+    "query": "Pseudomonas putida degradation of toluene",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "pseudomonas putida degradation",
+      "pseudomonas putida biodegradation",
+      "pseudomonas putida biotransformation"
+     ],
+     [
+      "toluene"
+     ]
+    ]
+   },
+   {
+    "id": "Q050",
+    "source": "synthetic",
+    "query": "microplastic ingestion by marine fish",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "microplastic ingestion"
+     ],
+     [
+      "marine fish"
+     ]
+    ]
+   },
+   {
+    "id": "Q051",
+    "source": "synthetic",
+    "query": "Heavy metal accumulation in rice grown on contaminated soil",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "heavy metal accumulation"
+     ],
+     [
+      "rice grown"
+     ]
+    ]
+   },
+   {
+    "id": "Q052",
+    "source": "synthetic",
+    "query": "Effect of nitrogen fertiliser on wheat yield",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "nitrogen fertiliser"
+     ],
+     [
+      "wheat yield"
+     ]
+    ]
+   },
+   {
+    "id": "Q053",
+    "source": "synthetic",
+    "query": "Antibiotic resistance genes in hospital wastewater",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "antibiotic resistance genes"
+     ],
+     [
+      "hospital wastewater"
+     ]
+    ]
+   },
+   {
+    "id": "Q054",
+    "source": "synthetic",
+    "query": "What is the half-life of chlorpyrifos in tropical soils?",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "half-life"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "half-life"
+     ],
+     [
+      "chlorpyrifos"
+     ]
+    ]
+   },
+   {
+    "id": "Q055",
+    "source": "synthetic",
+    "query": "Mycorrhizal fungi and phosphorus uptake in maize",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "mycorrhizal fungi",
+      "phosphorus uptake"
+     ],
+     [
+      "maize"
+     ]
+    ]
+   },
+   {
+    "id": "Q056",
+    "source": "synthetic",
+    "query": "Bioremediation of crude oil spills using Bacillus subtilis",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "bioremediation"
+     ],
+     [
+      "crude oil spills"
+     ]
+    ]
+   },
+   {
+    "id": "Q057",
+    "source": "synthetic",
+    "query": "Aflatoxin contamination of groundnuts in storage",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "aflatoxin contamination"
+     ],
+     [
+      "groundnuts"
+     ]
+    ]
+   },
+   {
+    "id": "Q058",
+    "source": "synthetic",
+    "query": "neonicotinoid exposure and honey bee colony collapse",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "neonicotinoid exposure",
+      "honey bee colony collapse"
+     ]
+    ]
+   },
+   {
+    "id": "Q059",
+    "source": "synthetic",
+    "query": "Single-cell RNA sequencing of human pancreatic islets in type 1 diabetes",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "single-cell RNA sequencing"
+     ],
+     [
+      "human pancreatic islets"
+     ]
+    ]
+   },
+   {
+    "id": "Q060",
+    "source": "synthetic",
+    "query": "Machine learning prediction of protein-ligand binding affinity",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "machine learning prediction"
+     ],
+     [
+      "protein-ligand binding affinity"
+     ]
+    ]
+   },
+   {
+    "id": "Q061",
+    "source": "synthetic",
+    "query": "BRCA1 mutations and ovarian cancer risk",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "BRCA1 mutations",
+      "ovarian cancer risk"
+     ]
+    ]
+   },
+   {
+    "id": "Q062",
+    "source": "synthetic",
+    "query": "Role of microRNA-21 in hepatocellular carcinoma progression",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "microrna-21"
+     ],
+     [
+      "hepatocellular carcinoma progression"
+     ]
+    ]
+   },
+   {
+    "id": "Q063",
+    "source": "synthetic",
+    "query": "Long-read sequencing for structural variant detection",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "long-read sequencing"
+     ],
+     [
+      "structural variant detection"
+     ]
+    ]
+   },
+   {
+    "id": "Q064",
+    "source": "synthetic",
+    "query": "AlphaFold accuracy for membrane protein structures",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "alphafold accuracy"
+     ],
+     [
+      "membrane protein structures"
+     ]
+    ]
+   },
+   {
+    "id": "Q065",
+    "source": "synthetic",
+    "query": "DNA methylation changes associated with ageing in blood",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "DNA methylation"
+     ],
+     [
+      "ageing"
+     ]
+    ]
+   },
+   {
+    "id": "Q066",
+    "source": "synthetic",
+    "query": "Exosomes as biomarkers for early detection of pancreatic cancer",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "biomarkers"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "exosomes"
+     ],
+     [
+      "biomarkers"
+     ]
+    ]
+   },
+   {
+    "id": "Q067",
+    "source": "synthetic",
+    "query": "Prevalence of anaemia among adolescent girls in rural India",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "anaemia"
+     ],
+     [
+      "girls"
+     ],
+     [
+      "india",
+      "indian",
+      "indians"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "Q068",
+    "source": "synthetic",
+    "query": "Air pollution and childhood asthma in urban China",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "urban"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "air pollution",
+      "childhood asthma"
+     ],
+     [
+      "urban"
+     ],
+     [
+      "china",
+      "chinese"
+     ]
+    ]
+   },
+   {
+    "id": "Q069",
+    "source": "synthetic",
+    "query": "Barriers to HPV vaccine uptake among parents",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "barriers"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "barriers"
+     ],
+     [
+      "HPV vaccine uptake"
+     ]
+    ]
+   },
+   {
+    "id": "Q070",
+    "source": "synthetic",
+    "query": "Impact of COVID-19 lockdown on mental health of university students",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "covid-19 lockdown"
+     ],
+     [
+      "mental health"
+     ]
+    ]
+   },
+   {
+    "id": "Q071",
+    "source": "synthetic",
+    "query": "Social media use and depressive symptoms in teenagers",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "social media"
+     ],
+     [
+      "depressive symptoms"
+     ]
+    ]
+   },
+   {
+    "id": "Q072",
+    "source": "synthetic",
+    "query": "Cost-effectiveness of tuberculosis screening in migrants",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "cost-effectiveness"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "cost-effectiveness"
+     ],
+     [
+      "tuberculosis screening"
+     ]
+    ]
+   },
+   {
+    "id": "Q073",
+    "source": "synthetic",
+    "query": "Food insecurity and obesity in low-income households",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "food insecurity",
+      "obesity"
+     ],
+     [
+      "low-income households"
+     ]
+    ]
+   },
+   {
+    "id": "Q074",
+    "source": "synthetic",
+    "query": "Deep learning for diabetic retinopathy screening from fundus photographs",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     false,
+     true
+    ],
+    "blocks": [
+     [
+      "diabetic retinopathy screening"
+     ],
+     [
+      "fundus photographs"
+     ]
+    ]
+   },
+   {
+    "id": "Q075",
+    "source": "synthetic",
+    "query": "Graphene oxide nanoparticles for drug delivery to tumours",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "graphene oxide nanoparticles"
+     ],
+     [
+      "drug delivery"
+     ]
+    ]
+   },
+   {
+    "id": "Q076",
+    "source": "synthetic",
+    "query": "Lithium-ion battery degradation mechanisms at high temperature",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "temperature"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "lithium-ion battery degradation",
+      "lithium-ion battery biodegradation",
+      "lithium-ion battery biotransformation"
+     ],
+     [
+      "temperature"
+     ]
+    ]
+   },
+   {
+    "id": "Q077",
+    "source": "synthetic",
+    "query": "Natural language processing for adverse drug event detection in clinical notes",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "natural language processing"
+     ],
+     [
+      "adverse drug event detection"
+     ]
+    ]
+   },
+   {
+    "id": "Q078",
+    "source": "synthetic",
+    "query": "Hydrogel scaffolds for cartilage tissue engineering",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "hydrogel scaffolds"
+     ],
+     [
+      "cartilage tissue engineering"
+     ]
+    ]
+   },
+   {
+    "id": "Q079",
+    "source": "synthetic",
+    "query": "steps to perform chromatin immunoprecipitation sequencing",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "steps"
+    ],
+    "matched": [
+     true
+    ],
+    "blocks": [
+     [
+      "steps"
+     ],
+     [
+      "perform chromatin immunoprecipitation sequencing"
+     ]
+    ]
+   },
+   {
+    "id": "Q080",
+    "source": "synthetic",
+    "query": "Optimal PCR annealing temperature for GC-rich templates",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "optimal PCR annealing temperature"
+     ],
+     [
+      "gc-rich templates"
+     ]
+    ]
+   },
+   {
+    "id": "Q081",
+    "source": "synthetic",
+    "query": "How is Bradford assay used to measure protein concentration",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "bradford assay"
+     ],
+     [
+      "measure protein concentration"
+     ]
+    ]
+   },
+   {
+    "id": "Q082",
+    "source": "synthetic",
+    "query": "what happens to blood sugar levels when someone with diabetis eats bananas",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "happens"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "happens"
+     ],
+     [
+      "blood sugar"
+     ]
+    ]
+   },
+   {
+    "id": "Q083",
+    "source": "synthetic",
+    "query": "Is there any link between coffee and parkinsons",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "coffee",
+      "parkinsons"
+     ]
+    ]
+   },
+   {
+    "id": "Q084",
+    "source": "synthetic",
+    "query": "why do some people get migraines after eating chocolate",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "migraines"
+     ],
+     [
+      "eating chocolate"
+     ]
+    ]
+   },
+   {
+    "id": "Q085",
+    "source": "synthetic",
+    "query": "turmeric curcumin anti inflammatory effects in arthritis patients",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "turmeric curcumin anti inflammatory"
+     ],
+     [
+      "arthritis"
+     ]
+    ]
+   },
+   {
+    "id": "Q086",
+    "source": "synthetic",
+    "query": "how much protein should athletes eat per day for muscle growth",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "protein"
+     ],
+     [
+      "athletes eat"
+     ]
+    ]
+   },
+   {
+    "id": "Q087",
+    "source": "synthetic",
+    "query": "best treatment for plantar fasciitis",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "treatment"
+    ],
+    "matched": [
+     true
+    ],
+    "blocks": [
+     [
+      "treatment"
+     ],
+     [
+      "plantar fasciitis"
+     ]
+    ]
+   },
+   {
+    "id": "Q088",
+    "source": "synthetic",
+    "query": "effect of intermittent fasting on weight loss and insulin resistanc",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "intermittent fasting"
+     ],
+     [
+      "weight loss",
+      "insulin resistanc"
+     ]
+    ]
+   },
+   {
+    "id": "Q089",
+    "source": "synthetic",
+    "query": "does green tea reduce cholestrol",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "green tea"
+     ],
+     [
+      "cholestrol"
+     ]
+    ]
+   },
+   {
+    "id": "Q090",
+    "source": "synthetic",
+    "query": "kidney stones and how much water you need to drink to prevent them",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "kidney stones"
+     ],
+     [
+      "water"
+     ]
+    ]
+   },
+   {
+    "id": "Q091",
+    "source": "synthetic",
+    "query": "mechanism of action of ivermectin against SARS-CoV-2",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "action"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "action"
+     ],
+     [
+      "ivermectin"
+     ]
+    ]
+   },
+   {
+    "id": "Q092",
+    "source": "synthetic",
+    "query": "How long does immunity last after measles vaccination",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "long"
+    ],
+    "matched": [
+     false,
+     true
+    ],
+    "blocks": [
+     [
+      "long"
+     ],
+     [
+      "immunity"
+     ]
+    ]
+   },
+   {
+    "id": "Q093",
+    "source": "synthetic",
+    "query": "what dose of aspirin is used for preeclampsia prevention in pregnant women",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "dose"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "dose"
+     ],
+     [
+      "aspirin"
+     ],
+     [
+      "pregnant women",
+      "pregnant",
+      "pregnancy",
+      "maternal",
+      "antenatal"
+     ]
+    ]
+   },
+   {
+    "id": "Q094",
+    "source": "synthetic",
+    "query": "Comparison of the wild-type and mutant strains of E. coli in biofilm formation",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "wild-type",
+      "mutant strains"
+     ],
+     [
+      "coli"
+     ]
+    ]
+   },
+   {
+    "id": "Q095",
+    "source": "synthetic",
+    "query": "time taken for wound healing in diabetic foot ulcers treated with honey",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "time taken"
+     ],
+     [
+      "wound healing"
+     ]
+    ]
+   }
+  ],
+  "rules+pairs": [
+   {
+    "id": "Q001",
+    "source": "real",
+    "query": "How much time does wild type (cantons strain) drosophila take to absorb high sucrose (sugar) diet for first generation to end i",
+    "recall": 0.0,
+    "pass": false,
+    "forbidden": [
+     "time"
+    ],
+    "matched": [
+     false,
+     false
+    ],
+    "blocks": [
+     [
+      "time"
+     ],
+     [
+      "wild",
+      "cantons strain"
+     ]
+    ]
+   },
+   {
+    "id": "Q002",
+    "source": "real",
+    "query": "Assesment of the atrazine biotransformation by aspergillus hortai",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "atrazine biotransformation",
+      "atrazine biodegradation",
+      "atrazine degradation"
+     ],
+     [
+      "aspergillus hortai"
+     ]
+    ]
+   },
+   {
+    "id": "Q003",
+    "source": "real",
+    "query": "Does sleep quality after myocardial infarction predict recurrent cardiovascular events in India?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "sleep quality"
+     ],
+     [
+      "myocardial infarction"
+     ],
+     [
+      "recurrent cardiovascular events"
+     ],
+     [
+      "india",
+      "indian",
+      "indians"
+     ]
+    ]
+   },
+   {
+    "id": "Q004",
+    "source": "real",
+    "query": "Is poor sleep quality associated with recurrent cardiovascular events after myocardial infarction in India?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "poor sleep quality"
+     ],
+     [
+      "recurrent cardiovascular events"
+     ],
+     [
+      "myocardial infarction"
+     ],
+     [
+      "india",
+      "indian",
+      "indians"
+     ]
+    ]
+   },
+   {
+    "id": "Q005",
+    "source": "synthetic",
+    "query": "Spatial transcriptomics of the tumour microenvironment in triple-negative breast cancer",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "spatial transcriptomics"
+     ],
+     [
+      "tumour microenvironment"
+     ],
+     [
+      "triple-negative breast cancer"
+     ]
+    ]
+   },
+   {
+    "id": "Q006",
+    "source": "synthetic",
+    "query": "What are the steps for western blot protein extraction from plant leaves",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "steps"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "steps"
+     ],
+     [
+      "western blot protein extraction"
+     ],
+     [
+      "plant leaves"
+     ]
+    ]
+   },
+   {
+    "id": "Q007",
+    "source": "synthetic",
+    "query": "how long does it take for zebrafish embryos to hatch at 28 degrees",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "long",
+     "take"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "long"
+     ],
+     [
+      "take"
+     ],
+     [
+      "zebrafish embryos"
+     ]
+    ]
+   },
+   {
+    "id": "Q008",
+    "source": "synthetic",
+    "query": "protocol for isolating mitochondria from mouse liver",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "protocol"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "protocol"
+     ],
+     [
+      "isolating mitochondria"
+     ],
+     [
+      "liver"
+     ]
+    ]
+   },
+   {
+    "id": "Q009",
+    "source": "dev",
+    "query": "Fluoride toothpastes of different concentrations for preventing dental caries",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "concentrations"
+    ],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "fluoride toothpastes"
+     ],
+     [
+      "concentrations"
+     ],
+     [
+      "dental caries"
+     ]
+    ]
+   },
+   {
+    "id": "Q010",
+    "source": "dev",
+    "query": "Adjuvant gonadotropin‐releasing hormone analogues for the prevention of chemotherapy‐induced premature ovarian failure in premenopausal women",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "adjuvant gonadotropin-releasing hormone analogues"
+     ],
+     [
+      "chemotherapy premature ovarian failure"
+     ],
+     [
+      "premenopausal"
+     ],
+     [
+      "women",
+      "female",
+      "females",
+      "maternal",
+      "pregnant",
+      "pregnancy"
+     ]
+    ]
+   },
+   {
+    "id": "Q011",
+    "source": "dev",
+    "query": "Face‐to‐face interventions for informing or educating parents about early childhood vaccination",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "parents"
+     ],
+     [
+      "early childhood vaccination"
+     ]
+    ]
+   },
+   {
+    "id": "Q012",
+    "source": "dev",
+    "query": "Non‐invasive positive pressure ventilation for prevention of complications after pulmonary resection in lung cancer patients",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "complications"
+    ],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "non-invasive positive pressure ventilation"
+     ],
+     [
+      "complications"
+     ],
+     [
+      "pulmonary resection"
+     ]
+    ]
+   },
+   {
+    "id": "Q013",
+    "source": "dev",
+    "query": "Dental cavity liners for Class I and Class II resin‐based composite restorations",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "dental cavity liners"
+     ],
+     [
+      "class I",
+      "class II resin composite"
+     ],
+     [
+      "restorations"
+     ]
+    ]
+   },
+   {
+    "id": "Q014",
+    "source": "dev",
+    "query": "Antidepressants for insomnia in adults",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "antidepressants"
+     ],
+     [
+      "insomnia"
+     ]
+    ]
+   },
+   {
+    "id": "Q015",
+    "source": "dev",
+    "query": "Antistreptococcal interventions for guttate and chronic plaque psoriasis",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "guttate",
+      "chronic plaque psoriasis"
+     ]
+    ]
+   },
+   {
+    "id": "Q016",
+    "source": "dev",
+    "query": "Blue‐light filtering intraocular lenses (IOLs) for protecting macular health",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "blue-light filtering intraocular lenses",
+      "iols"
+     ],
+     [
+      "macular health"
+     ]
+    ]
+   },
+   {
+    "id": "Q017",
+    "source": "dev",
+    "query": "Cyclodestructive procedures for refractory glaucoma",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "cyclodestructive procedures"
+     ],
+     [
+      "refractory glaucoma"
+     ]
+    ]
+   },
+   {
+    "id": "Q018",
+    "source": "dev",
+    "query": "Melatonin for the promotion of sleep in adults in the intensive care unit",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "melatonin"
+     ],
+     [
+      "sleep"
+     ],
+     [
+      "intensive care unit"
+     ]
+    ]
+   },
+   {
+    "id": "Q019",
+    "source": "dev",
+    "query": "Non‐pharmacological interventions for treating chronic prostatitis/chronic pelvic pain syndrome",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true
+    ],
+    "blocks": [
+     [
+      "chronic prostatitis",
+      "chronic pelvic pain syndrome"
+     ]
+    ]
+   },
+   {
+    "id": "Q020",
+    "source": "synthetic",
+    "query": "Is metformin effective in reducing cancer risk in type 2 diabetes?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "metformin"
+     ],
+     [
+      "cancer risk"
+     ],
+     [
+      "diabetes"
+     ]
+    ]
+   },
+   {
+    "id": "Q021",
+    "source": "synthetic",
+    "query": "Effect of vitamin D supplementation on fracture risk in elderly women",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "vitamin D supplementation"
+     ],
+     [
+      "fracture risk"
+     ],
+     [
+      "older adults",
+      "elderly",
+      "aged",
+      "geriatric",
+      "older people",
+      "older persons",
+      "older individuals",
+      "older women",
+      "older men",
+      "older patients",
+      "older participants",
+      "older subjects",
+      "older population",
+      "seniors",
+      "postmenopausal",
+      "nursing home",
+      "nursing homes",
+      "care home",
+      "care homes",
+      "long-term care",
+      "octogenarians",
+      "nonagenarians"
+     ],
+     [
+      "women",
+      "female",
+      "females",
+      "maternal",
+      "pregnant",
+      "pregnancy"
+     ]
+    ]
+   },
+   {
+    "id": "Q022",
+    "source": "synthetic",
+    "query": "Does early mobilisation after hip surgery reduce length of hospital stay?",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "length"
+    ],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "early mobilisation"
+     ],
+     [
+      "hip surgery"
+     ],
+     [
+      "length"
+     ]
+    ]
+   },
+   {
+    "id": "Q023",
+    "source": "synthetic",
+    "query": "Statins versus placebo for primary prevention of cardiovascular disease",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "placebo"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "statins"
+     ],
+     [
+      "placebo"
+     ],
+     [
+      "primary"
+     ]
+    ]
+   },
+   {
+    "id": "Q024",
+    "source": "synthetic",
+    "query": "What is the efficacy of ketamine for treatment-resistant depression",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "ketamine"
+     ],
+     [
+      "treatment-resistant depression"
+     ]
+    ]
+   },
+   {
+    "id": "Q025",
+    "source": "synthetic",
+    "query": "Probiotics for prevention of antibiotic-associated diarrhoea in children",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "probiotics"
+     ],
+     [
+      "antibiotic diarrhoea"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "Q026",
+    "source": "synthetic",
+    "query": "Acupuncture compared with sham acupuncture for chronic low back pain",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "chronic"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "acupuncture"
+     ],
+     [
+      "sham acupuncture"
+     ],
+     [
+      "chronic"
+     ]
+    ]
+   },
+   {
+    "id": "Q027",
+    "source": "synthetic",
+    "query": "SGLT2 inhibitors and risk of diabetic ketoacidosis",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "SGLT2 inhibitors"
+     ],
+     [
+      "diabetic ketoacidosis"
+     ]
+    ]
+   },
+   {
+    "id": "Q028",
+    "source": "synthetic",
+    "query": "How effective is cognitive behavioural therapy for insomnia in older adults?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "cognitive behavioural therapy"
+     ],
+     [
+      "insomnia"
+     ],
+     [
+      "older adults",
+      "elderly",
+      "aged",
+      "geriatric",
+      "older people",
+      "older persons",
+      "older individuals",
+      "older women",
+      "older men",
+      "older patients",
+      "older participants",
+      "older subjects",
+      "older population",
+      "seniors",
+      "postmenopausal",
+      "nursing home",
+      "nursing homes",
+      "care home",
+      "care homes",
+      "long-term care",
+      "octogenarians",
+      "nonagenarians"
+     ]
+    ]
+   },
+   {
+    "id": "Q029",
+    "source": "synthetic",
+    "query": "Mortality outcomes of transcatheter versus surgical aortic valve replacement",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "mortality outcomes"
+     ],
+     [
+      "transcatheter"
+     ],
+     [
+      "surgical aortic valve replacement"
+     ]
+    ]
+   },
+   {
+    "id": "Q030",
+    "source": "synthetic",
+    "query": "Tranexamic acid in postpartum haemorrhage",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "tranexamic acid"
+     ],
+     [
+      "postpartum haemorrhage"
+     ]
+    ]
+   },
+   {
+    "id": "Q031",
+    "source": "synthetic",
+    "query": "Exercise training for heart failure with preserved ejection fraction",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "exercise training"
+     ],
+     [
+      "heart failure"
+     ],
+     [
+      "preserved ejection fraction"
+     ]
+    ]
+   },
+   {
+    "id": "Q032",
+    "source": "synthetic",
+    "query": "What are the side effects of long term proton pump inhibitor use?",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "side"
+    ],
+    "matched": [
+     true
+    ],
+    "blocks": [
+     [
+      "side"
+     ],
+     [
+      "long term proton pump"
+     ],
+     [
+      "inhibitor"
+     ]
+    ]
+   },
+   {
+    "id": "Q033",
+    "source": "synthetic",
+    "query": "Risk factors for surgical site infection after caesarean section",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "surgical site infection"
+     ],
+     [
+      "caesarean section"
+     ]
+    ]
+   },
+   {
+    "id": "Q034",
+    "source": "synthetic",
+    "query": "Accuracy of procalcitonin for diagnosing sepsis in neonates",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "accuracy"
+    ],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "accuracy"
+     ],
+     [
+      "procalcitonin"
+     ],
+     [
+      "diagnosing sepsis"
+     ],
+     [
+      "neonates",
+      "neonatal",
+      "newborns",
+      "newborn",
+      "preterm"
+     ]
+    ]
+   },
+   {
+    "id": "Q035",
+    "source": "synthetic",
+    "query": "Effect of high-fat diet on lifespan in Caenorhabditis elegans",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "lifespan"
+    ],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "high-fat diet"
+     ],
+     [
+      "lifespan"
+     ],
+     [
+      "caenorhabditis elegans"
+     ]
+    ]
+   },
+   {
+    "id": "Q036",
+    "source": "synthetic",
+    "query": "Does caloric restriction extend lifespan in yeast?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "caloric restriction extend lifespan"
+     ],
+     [
+      "yeast"
+     ]
+    ]
+   },
+   {
+    "id": "Q037",
+    "source": "synthetic",
+    "query": "Circadian clock genes in Drosophila melanogaster",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "circadian clock genes"
+     ],
+     [
+      "drosophila melanogaster"
+     ]
+    ]
+   },
+   {
+    "id": "Q038",
+    "source": "synthetic",
+    "query": "Arabidopsis thaliana root growth under drought stress",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "arabidopsis thaliana root growth"
+     ],
+     [
+      "drought stress"
+     ]
+    ]
+   },
+   {
+    "id": "Q039",
+    "source": "synthetic",
+    "query": "How many days does it take for mouse embryonic stem cells to differentiate into cardiomyocytes",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "take"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "take"
+     ],
+     [
+      "embryonic stem cells"
+     ],
+     [
+      "differentiate"
+     ]
+    ]
+   },
+   {
+    "id": "Q040",
+    "source": "synthetic",
+    "query": "gut microbiome changes in germ-free mice colonised with human faecal microbiota",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "gut microbiome"
+     ],
+     [
+      "germ-free"
+     ],
+     [
+      "colonised"
+     ]
+    ]
+   },
+   {
+    "id": "Q041",
+    "source": "synthetic",
+    "query": "zebrafish model of fin regeneration and wnt signalling",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "zebrafish"
+     ],
+     [
+      "fin regeneration",
+      "wnt signalling"
+     ]
+    ]
+   },
+   {
+    "id": "Q042",
+    "source": "synthetic",
+    "query": "CRISPR knockout of p53 in human organoids",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "CRISPR knockout"
+     ],
+     [
+      "p53"
+     ]
+    ]
+   },
+   {
+    "id": "Q043",
+    "source": "synthetic",
+    "query": "How does temperature affect development time of Aedes aegypti larvae",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "temperature"
+     ],
+     [
+      "development time"
+     ],
+     [
+      "aedes aegypti larvae"
+     ]
+    ]
+   },
+   {
+    "id": "Q044",
+    "source": "synthetic",
+    "query": "sucrose preference test in rats exposed to chronic stress",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "exposed"
+    ],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "sucrose preference test"
+     ],
+     [
+      "exposed"
+     ],
+     [
+      "chronic stress"
+     ]
+    ]
+   },
+   {
+    "id": "Q045",
+    "source": "synthetic",
+    "query": "Wolbachia infection and cytoplasmic incompatibility in Drosophila simulans",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "wolbachia infection",
+      "cytoplasmic incompatibility"
+     ],
+     [
+      "drosophila simulans"
+     ]
+    ]
+   },
+   {
+    "id": "Q046",
+    "source": "synthetic",
+    "query": "Role of insulin signalling in Drosophila fat body metabolism",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "insulin signalling"
+     ],
+     [
+      "drosophila fat body metabolism"
+     ]
+    ]
+   },
+   {
+    "id": "Q047",
+    "source": "synthetic",
+    "query": "time course of axon regeneration after sciatic nerve crush in rats",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "time course"
+     ],
+     [
+      "axon regeneration"
+     ],
+     [
+      "sciatic nerve crush"
+     ]
+    ]
+   },
+   {
+    "id": "Q048",
+    "source": "synthetic",
+    "query": "Biodegradation of glyphosate by soil bacteria",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "biodegradation"
+     ],
+     [
+      "glyphosate"
+     ],
+     [
+      "soil bacteria"
+     ]
+    ]
+   },
+   {
+    "id": "Q049",
+    "source": "synthetic",
+    "query": "Pseudomonas putida degradation of toluene",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "pseudomonas putida degradation",
+      "pseudomonas putida biodegradation",
+      "pseudomonas putida biotransformation"
+     ],
+     [
+      "toluene"
+     ]
+    ]
+   },
+   {
+    "id": "Q050",
+    "source": "synthetic",
+    "query": "microplastic ingestion by marine fish",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "microplastic ingestion"
+     ],
+     [
+      "marine fish"
+     ]
+    ]
+   },
+   {
+    "id": "Q051",
+    "source": "synthetic",
+    "query": "Heavy metal accumulation in rice grown on contaminated soil",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "heavy metal accumulation"
+     ],
+     [
+      "rice grown"
+     ],
+     [
+      "contaminated soil"
+     ]
+    ]
+   },
+   {
+    "id": "Q052",
+    "source": "synthetic",
+    "query": "Effect of nitrogen fertiliser on wheat yield",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "nitrogen fertiliser"
+     ],
+     [
+      "wheat yield"
+     ]
+    ]
+   },
+   {
+    "id": "Q053",
+    "source": "synthetic",
+    "query": "Antibiotic resistance genes in hospital wastewater",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "antibiotic resistance genes"
+     ],
+     [
+      "hospital wastewater"
+     ]
+    ]
+   },
+   {
+    "id": "Q054",
+    "source": "synthetic",
+    "query": "What is the half-life of chlorpyrifos in tropical soils?",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "half-life"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "half-life"
+     ],
+     [
+      "chlorpyrifos"
+     ],
+     [
+      "tropical soils"
+     ]
+    ]
+   },
+   {
+    "id": "Q055",
+    "source": "synthetic",
+    "query": "Mycorrhizal fungi and phosphorus uptake in maize",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "mycorrhizal fungi",
+      "phosphorus uptake"
+     ],
+     [
+      "maize"
+     ]
+    ]
+   },
+   {
+    "id": "Q056",
+    "source": "synthetic",
+    "query": "Bioremediation of crude oil spills using Bacillus subtilis",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "bioremediation"
+     ],
+     [
+      "crude oil spills"
+     ],
+     [
+      "bacillus subtilis"
+     ]
+    ]
+   },
+   {
+    "id": "Q057",
+    "source": "synthetic",
+    "query": "Aflatoxin contamination of groundnuts in storage",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "storage"
+    ],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "aflatoxin contamination"
+     ],
+     [
+      "groundnuts"
+     ],
+     [
+      "storage"
+     ]
+    ]
+   },
+   {
+    "id": "Q058",
+    "source": "synthetic",
+    "query": "neonicotinoid exposure and honey bee colony collapse",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "neonicotinoid exposure",
+      "honey bee colony collapse"
+     ]
+    ]
+   },
+   {
+    "id": "Q059",
+    "source": "synthetic",
+    "query": "Single-cell RNA sequencing of human pancreatic islets in type 1 diabetes",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "single-cell RNA sequencing"
+     ],
+     [
+      "human pancreatic islets"
+     ],
+     [
+      "diabetes"
+     ]
+    ]
+   },
+   {
+    "id": "Q060",
+    "source": "synthetic",
+    "query": "Machine learning prediction of protein-ligand binding affinity",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "machine learning prediction"
+     ],
+     [
+      "protein-ligand binding affinity"
+     ]
+    ]
+   },
+   {
+    "id": "Q061",
+    "source": "synthetic",
+    "query": "BRCA1 mutations and ovarian cancer risk",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "BRCA1 mutations",
+      "ovarian cancer risk"
+     ]
+    ]
+   },
+   {
+    "id": "Q062",
+    "source": "synthetic",
+    "query": "Role of microRNA-21 in hepatocellular carcinoma progression",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "microrna-21"
+     ],
+     [
+      "hepatocellular carcinoma progression"
+     ]
+    ]
+   },
+   {
+    "id": "Q063",
+    "source": "synthetic",
+    "query": "Long-read sequencing for structural variant detection",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "long-read sequencing"
+     ],
+     [
+      "structural variant detection"
+     ]
+    ]
+   },
+   {
+    "id": "Q064",
+    "source": "synthetic",
+    "query": "AlphaFold accuracy for membrane protein structures",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "alphafold accuracy"
+     ],
+     [
+      "membrane protein structures"
+     ]
+    ]
+   },
+   {
+    "id": "Q065",
+    "source": "synthetic",
+    "query": "DNA methylation changes associated with ageing in blood",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "blood"
+    ],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "DNA methylation"
+     ],
+     [
+      "ageing"
+     ],
+     [
+      "blood"
+     ]
+    ]
+   },
+   {
+    "id": "Q066",
+    "source": "synthetic",
+    "query": "Exosomes as biomarkers for early detection of pancreatic cancer",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "biomarkers"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "exosomes"
+     ],
+     [
+      "biomarkers"
+     ],
+     [
+      "early detection"
+     ]
+    ]
+   },
+   {
+    "id": "Q067",
+    "source": "synthetic",
+    "query": "Prevalence of anaemia among adolescent girls in rural India",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "rural"
+    ],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "anaemia"
+     ],
+     [
+      "girls"
+     ],
+     [
+      "rural"
+     ],
+     [
+      "india",
+      "indian",
+      "indians"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "Q068",
+    "source": "synthetic",
+    "query": "Air pollution and childhood asthma in urban China",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "urban"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "air pollution",
+      "childhood asthma"
+     ],
+     [
+      "urban"
+     ],
+     [
+      "china",
+      "chinese"
+     ]
+    ]
+   },
+   {
+    "id": "Q069",
+    "source": "synthetic",
+    "query": "Barriers to HPV vaccine uptake among parents",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "barriers"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "barriers"
+     ],
+     [
+      "HPV vaccine uptake"
+     ],
+     [
+      "parents"
+     ]
+    ]
+   },
+   {
+    "id": "Q070",
+    "source": "synthetic",
+    "query": "Impact of COVID-19 lockdown on mental health of university students",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "covid-19 lockdown"
+     ],
+     [
+      "mental health"
+     ],
+     [
+      "university students"
+     ]
+    ]
+   },
+   {
+    "id": "Q071",
+    "source": "synthetic",
+    "query": "Social media use and depressive symptoms in teenagers",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "teenagers"
+    ],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "social media"
+     ],
+     [
+      "depressive symptoms"
+     ],
+     [
+      "teenagers"
+     ]
+    ]
+   },
+   {
+    "id": "Q072",
+    "source": "synthetic",
+    "query": "Cost-effectiveness of tuberculosis screening in migrants",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "cost-effectiveness"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "cost-effectiveness"
+     ],
+     [
+      "tuberculosis screening"
+     ],
+     [
+      "migrants"
+     ]
+    ]
+   },
+   {
+    "id": "Q073",
+    "source": "synthetic",
+    "query": "Food insecurity and obesity in low-income households",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "food insecurity",
+      "obesity"
+     ],
+     [
+      "low-income households"
+     ]
+    ]
+   },
+   {
+    "id": "Q074",
+    "source": "synthetic",
+    "query": "Deep learning for diabetic retinopathy screening from fundus photographs",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "diabetic retinopathy screening"
+     ],
+     [
+      "fundus photographs"
+     ],
+     [
+      "deep learning"
+     ]
+    ]
+   },
+   {
+    "id": "Q075",
+    "source": "synthetic",
+    "query": "Graphene oxide nanoparticles for drug delivery to tumours",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "tumours"
+    ],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "graphene oxide nanoparticles"
+     ],
+     [
+      "drug delivery"
+     ],
+     [
+      "tumours"
+     ]
+    ]
+   },
+   {
+    "id": "Q076",
+    "source": "synthetic",
+    "query": "Lithium-ion battery degradation mechanisms at high temperature",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "temperature"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "lithium-ion battery degradation",
+      "lithium-ion battery biodegradation",
+      "lithium-ion battery biotransformation"
+     ],
+     [
+      "temperature"
+     ]
+    ]
+   },
+   {
+    "id": "Q077",
+    "source": "synthetic",
+    "query": "Natural language processing for adverse drug event detection in clinical notes",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "natural language processing"
+     ],
+     [
+      "adverse drug event detection"
+     ],
+     [
+      "clinical notes"
+     ]
+    ]
+   },
+   {
+    "id": "Q078",
+    "source": "synthetic",
+    "query": "Hydrogel scaffolds for cartilage tissue engineering",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "hydrogel scaffolds"
+     ],
+     [
+      "cartilage tissue engineering"
+     ]
+    ]
+   },
+   {
+    "id": "Q079",
+    "source": "synthetic",
+    "query": "steps to perform chromatin immunoprecipitation sequencing",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "steps"
+    ],
+    "matched": [
+     true
+    ],
+    "blocks": [
+     [
+      "steps"
+     ],
+     [
+      "perform chromatin immunoprecipitation sequencing"
+     ]
+    ]
+   },
+   {
+    "id": "Q080",
+    "source": "synthetic",
+    "query": "Optimal PCR annealing temperature for GC-rich templates",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "optimal PCR annealing temperature"
+     ],
+     [
+      "gc-rich templates"
+     ]
+    ]
+   },
+   {
+    "id": "Q081",
+    "source": "synthetic",
+    "query": "How is Bradford assay used to measure protein concentration",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "bradford assay"
+     ],
+     [
+      "measure protein concentration"
+     ]
+    ]
+   },
+   {
+    "id": "Q082",
+    "source": "synthetic",
+    "query": "what happens to blood sugar levels when someone with diabetis eats bananas",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "happens",
+     "someone"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "happens"
+     ],
+     [
+      "blood sugar"
+     ],
+     [
+      "someone"
+     ]
+    ]
+   },
+   {
+    "id": "Q083",
+    "source": "synthetic",
+    "query": "Is there any link between coffee and parkinsons",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "coffee",
+      "parkinsons"
+     ]
+    ]
+   },
+   {
+    "id": "Q084",
+    "source": "synthetic",
+    "query": "why do some people get migraines after eating chocolate",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "migraines"
+     ],
+     [
+      "eating chocolate"
+     ]
+    ]
+   },
+   {
+    "id": "Q085",
+    "source": "synthetic",
+    "query": "turmeric curcumin anti inflammatory effects in arthritis patients",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "turmeric curcumin anti inflammatory"
+     ],
+     [
+      "arthritis"
+     ]
+    ]
+   },
+   {
+    "id": "Q086",
+    "source": "synthetic",
+    "query": "how much protein should athletes eat per day for muscle growth",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "protein"
+     ],
+     [
+      "athletes eat"
+     ],
+     [
+      "muscle growth"
+     ]
+    ]
+   },
+   {
+    "id": "Q087",
+    "source": "synthetic",
+    "query": "best treatment for plantar fasciitis",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "treatment"
+    ],
+    "matched": [
+     true
+    ],
+    "blocks": [
+     [
+      "treatment"
+     ],
+     [
+      "plantar fasciitis"
+     ]
+    ]
+   },
+   {
+    "id": "Q088",
+    "source": "synthetic",
+    "query": "effect of intermittent fasting on weight loss and insulin resistanc",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "intermittent fasting"
+     ],
+     [
+      "weight loss",
+      "insulin resistanc"
+     ]
+    ]
+   },
+   {
+    "id": "Q089",
+    "source": "synthetic",
+    "query": "does green tea reduce cholestrol",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "green tea"
+     ],
+     [
+      "cholestrol"
+     ]
+    ]
+   },
+   {
+    "id": "Q090",
+    "source": "synthetic",
+    "query": "kidney stones and how much water you need to drink to prevent them",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "drink"
+    ],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "kidney stones"
+     ],
+     [
+      "water"
+     ],
+     [
+      "drink"
+     ]
+    ]
+   },
+   {
+    "id": "Q091",
+    "source": "synthetic",
+    "query": "mechanism of action of ivermectin against SARS-CoV-2",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "action"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "action"
+     ],
+     [
+      "ivermectin"
+     ],
+     [
+      "sars-cov-2"
+     ]
+    ]
+   },
+   {
+    "id": "Q092",
+    "source": "synthetic",
+    "query": "How long does immunity last after measles vaccination",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "long"
+    ],
+    "matched": [
+     false,
+     true
+    ],
+    "blocks": [
+     [
+      "long"
+     ],
+     [
+      "immunity"
+     ],
+     [
+      "measles vaccination"
+     ]
+    ]
+   },
+   {
+    "id": "Q093",
+    "source": "synthetic",
+    "query": "what dose of aspirin is used for preeclampsia prevention in pregnant women",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "dose"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "dose"
+     ],
+     [
+      "aspirin"
+     ],
+     [
+      "preeclampsia prevention"
+     ],
+     [
+      "pregnant women",
+      "pregnant",
+      "pregnancy",
+      "maternal",
+      "antenatal"
+     ]
+    ]
+   },
+   {
+    "id": "Q094",
+    "source": "synthetic",
+    "query": "Comparison of the wild-type and mutant strains of E. coli in biofilm formation",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "wild-type",
+      "mutant strains"
+     ],
+     [
+      "coli"
+     ],
+     [
+      "biofilm formation"
+     ]
+    ]
+   },
+   {
+    "id": "Q095",
+    "source": "synthetic",
+    "query": "time taken for wound healing in diabetic foot ulcers treated with honey",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "time taken"
+     ],
+     [
+      "wound healing"
+     ],
+     [
+      "diabetic foot ulcers treated"
+     ]
+    ]
+   }
+  ],
+  "gliner+mesh+english": [
+   {
+    "id": "Q001",
+    "source": "real",
+    "query": "How much time does wild type (cantons strain) drosophila take to absorb high sucrose (sugar) diet for first generation to end i",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "drosophila"
+     ],
+     [
+      "high sucrose",
+      "sugar"
+     ]
+    ]
+   },
+   {
+    "id": "Q002",
+    "source": "real",
+    "query": "Assesment of the atrazine biotransformation by aspergillus hortai",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "atrazine biotransformation"
+     ],
+     [
+      "aspergillus hortai"
+     ]
+    ]
+   },
+   {
+    "id": "Q003",
+    "source": "real",
+    "query": "Does sleep quality after myocardial infarction predict recurrent cardiovascular events in India?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "sleep quality"
+     ],
+     [
+      "myocardial infarction"
+     ],
+     [
+      "india",
+      "indian",
+      "indians"
+     ]
+    ]
+   },
+   {
+    "id": "Q004",
+    "source": "real",
+    "query": "Is poor sleep quality associated with recurrent cardiovascular events after myocardial infarction in India?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "poor sleep quality"
+     ],
+     [
+      "cardiovascular events"
+     ],
+     [
+      "india",
+      "indian",
+      "indians"
+     ]
+    ]
+   },
+   {
+    "id": "Q005",
+    "source": "synthetic",
+    "query": "Spatial transcriptomics of the tumour microenvironment in triple-negative breast cancer",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "Spatial transcriptomics",
+      "transcriptomics"
+     ],
+     [
+      "tumour microenvironment"
+     ]
+    ]
+   },
+   {
+    "id": "Q006",
+    "source": "synthetic",
+    "query": "What are the steps for western blot protein extraction from plant leaves",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "western blot protein extraction",
+      "Blotting, Western",
+      "Proteins"
+     ],
+     [
+      "plant leaves"
+     ]
+    ]
+   },
+   {
+    "id": "Q007",
+    "source": "synthetic",
+    "query": "how long does it take for zebrafish embryos to hatch at 28 degrees",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "zebrafish embryos",
+      "Embryonic Structures"
+     ],
+     [
+      "hatch"
+     ]
+    ]
+   },
+   {
+    "id": "Q008",
+    "source": "synthetic",
+    "query": "protocol for isolating mitochondria from mouse liver",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "isolating mitochondria"
+     ],
+     [
+      "mouse liver",
+      "Mice"
+     ]
+    ]
+   },
+   {
+    "id": "Q009",
+    "source": "dev",
+    "query": "Fluoride toothpastes of different concentrations for preventing dental caries",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Fluoride toothpastes",
+      "Fluorides"
+     ],
+     [
+      "dental caries"
+     ]
+    ]
+   },
+   {
+    "id": "Q010",
+    "source": "dev",
+    "query": "Adjuvant gonadotropin‐releasing hormone analogues for the prevention of chemotherapy‐induced premature ovarian failure in premenopausal women",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Adjuvant gonadotropin-releasing hormone analogues"
+     ],
+     [
+      "chemotherapy-induced premature ovarian failure",
+      "Primary Ovarian Insufficiency"
+     ],
+     [
+      "women",
+      "female",
+      "females",
+      "maternal",
+      "pregnant",
+      "pregnancy"
+     ]
+    ]
+   },
+   {
+    "id": "Q011",
+    "source": "dev",
+    "query": "Face‐to‐face interventions for informing or educating parents about early childhood vaccination",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Face-to-face interventions"
+     ],
+     [
+      "vaccination"
+     ]
+    ]
+   },
+   {
+    "id": "Q012",
+    "source": "dev",
+    "query": "Non‐invasive positive pressure ventilation for prevention of complications after pulmonary resection in lung cancer patients",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Non-invasive positive pressure ventilation"
+     ],
+     [
+      "pulmonary resection"
+     ]
+    ]
+   },
+   {
+    "id": "Q013",
+    "source": "dev",
+    "query": "Dental cavity liners for Class I and Class II resin‐based composite restorations",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Dental cavity liners",
+      "Dental Cavity Lining"
+     ],
+     [
+      "resin-based composite"
+     ]
+    ]
+   },
+   {
+    "id": "Q014",
+    "source": "dev",
+    "query": "Antidepressants for insomnia in adults",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Antidepressants",
+      "Antidepressive Agents"
+     ],
+     [
+      "insomnia",
+      "Sleep Initiation and Maintenance Disorders"
+     ]
+    ]
+   },
+   {
+    "id": "Q015",
+    "source": "dev",
+    "query": "Antistreptococcal interventions for guttate and chronic plaque psoriasis",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Antistreptococcal interventions"
+     ],
+     [
+      "guttate"
+     ]
+    ]
+   },
+   {
+    "id": "Q016",
+    "source": "dev",
+    "query": "Blue‐light filtering intraocular lenses (IOLs) for protecting macular health",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "Blue-light",
+      "Blue Light"
+     ],
+     [
+      "intraocular lenses",
+      "IOLs"
+     ]
+    ]
+   },
+   {
+    "id": "Q017",
+    "source": "dev",
+    "query": "Cyclodestructive procedures for refractory glaucoma",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Cyclodestructive procedures"
+     ],
+     [
+      "refractory glaucoma"
+     ]
+    ]
+   },
+   {
+    "id": "Q018",
+    "source": "dev",
+    "query": "Melatonin for the promotion of sleep in adults in the intensive care unit",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Melatonin"
+     ],
+     [
+      "sleep"
+     ]
+    ]
+   },
+   {
+    "id": "Q019",
+    "source": "dev",
+    "query": "Non‐pharmacological interventions for treating chronic prostatitis/chronic pelvic pain syndrome",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true
+    ],
+    "blocks": [
+     [
+      "Non-pharmacological interventions"
+     ],
+     [
+      "chronic prostatitis"
+     ]
+    ]
+   },
+   {
+    "id": "Q020",
+    "source": "synthetic",
+    "query": "Is metformin effective in reducing cancer risk in type 2 diabetes?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "metformin"
+     ],
+     [
+      "cancer risk",
+      "Neoplasms"
+     ]
+    ]
+   },
+   {
+    "id": "Q021",
+    "source": "synthetic",
+    "query": "Effect of vitamin D supplementation on fracture risk in elderly women",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "vitamin D supplementation"
+     ],
+     [
+      "fracture risk"
+     ],
+     [
+      "older adults",
+      "elderly",
+      "aged",
+      "geriatric",
+      "older people",
+      "older persons",
+      "older individuals",
+      "older women",
+      "older men",
+      "older patients",
+      "older participants",
+      "older subjects",
+      "older population",
+      "seniors",
+      "postmenopausal",
+      "nursing home",
+      "nursing homes",
+      "care home",
+      "care homes",
+      "long-term care",
+      "octogenarians",
+      "nonagenarians"
+     ],
+     [
+      "women",
+      "female",
+      "females",
+      "maternal",
+      "pregnant",
+      "pregnancy"
+     ]
+    ]
+   },
+   {
+    "id": "Q022",
+    "source": "synthetic",
+    "query": "Does early mobilisation after hip surgery reduce length of hospital stay?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "mobilisation"
+     ],
+     [
+      "hip surgery",
+      "General Surgery"
+     ]
+    ]
+   },
+   {
+    "id": "Q023",
+    "source": "synthetic",
+    "query": "Statins versus placebo for primary prevention of cardiovascular disease",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Statins",
+      "Hydroxymethylglutaryl-CoA Reductase Inhibitors"
+     ],
+     [
+      "cardiovascular disease",
+      "Cardiovascular Diseases"
+     ]
+    ]
+   },
+   {
+    "id": "Q024",
+    "source": "synthetic",
+    "query": "What is the efficacy of ketamine for treatment-resistant depression",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "ketamine"
+     ],
+     [
+      "treatment-resistant depression"
+     ]
+    ]
+   },
+   {
+    "id": "Q025",
+    "source": "synthetic",
+    "query": "Probiotics for prevention of antibiotic-associated diarrhoea in children",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Probiotics"
+     ],
+     [
+      "antibiotic-associated diarrhoea"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "Q026",
+    "source": "synthetic",
+    "query": "Acupuncture compared with sham acupuncture for chronic low back pain",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Acupuncture"
+     ],
+     [
+      "chronic low back pain"
+     ]
+    ]
+   },
+   {
+    "id": "Q027",
+    "source": "synthetic",
+    "query": "SGLT2 inhibitors and risk of diabetic ketoacidosis",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "SGLT2 inhibitors",
+      "Sodium-Glucose Transporter 2 Inhibitors"
+     ],
+     [
+      "diabetic ketoacidosis"
+     ]
+    ]
+   },
+   {
+    "id": "Q028",
+    "source": "synthetic",
+    "query": "How effective is cognitive behavioural therapy for insomnia in older adults?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "cognitive behavioural"
+     ],
+     [
+      "insomnia",
+      "Sleep Initiation and Maintenance Disorders"
+     ],
+     [
+      "older adults",
+      "elderly",
+      "aged",
+      "geriatric",
+      "older people",
+      "older persons",
+      "older individuals",
+      "older women",
+      "older men",
+      "older patients",
+      "older participants",
+      "older subjects",
+      "older population",
+      "seniors",
+      "postmenopausal",
+      "nursing home",
+      "nursing homes",
+      "care home",
+      "care homes",
+      "long-term care",
+      "octogenarians",
+      "nonagenarians"
+     ]
+    ]
+   },
+   {
+    "id": "Q029",
+    "source": "synthetic",
+    "query": "Mortality outcomes of transcatheter versus surgical aortic valve replacement",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "transcatheter"
+     ],
+     [
+      "surgical aortic valve replacement"
+     ]
+    ]
+   },
+   {
+    "id": "Q030",
+    "source": "synthetic",
+    "query": "Tranexamic acid in postpartum haemorrhage",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Tranexamic acid"
+     ],
+     [
+      "postpartum haemorrhage"
+     ]
+    ]
+   },
+   {
+    "id": "Q031",
+    "source": "synthetic",
+    "query": "Exercise training for heart failure with preserved ejection fraction",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Exercise training",
+      "Exercise"
+     ],
+     [
+      "heart failure"
+     ]
+    ]
+   },
+   {
+    "id": "Q032",
+    "source": "synthetic",
+    "query": "What are the side effects of long term proton pump inhibitor use?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true
+    ],
+    "blocks": [
+     [
+      "proton pump inhibitor",
+      "Proton Pump Inhibitors"
+     ]
+    ]
+   },
+   {
+    "id": "Q033",
+    "source": "synthetic",
+    "query": "Risk factors for surgical site infection after caesarean section",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "surgical site infection",
+      "Surgical Wound Infection"
+     ],
+     [
+      "caesarean section",
+      "Cesarean Section"
+     ]
+    ]
+   },
+   {
+    "id": "Q034",
+    "source": "synthetic",
+    "query": "Accuracy of procalcitonin for diagnosing sepsis in neonates",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "procalcitonin"
+     ],
+     [
+      "sepsis"
+     ],
+     [
+      "neonates",
+      "neonatal",
+      "newborns",
+      "newborn",
+      "preterm"
+     ]
+    ]
+   },
+   {
+    "id": "Q035",
+    "source": "synthetic",
+    "query": "Effect of high-fat diet on lifespan in Caenorhabditis elegans",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     false,
+     true
+    ],
+    "blocks": [
+     [
+      "high-fat diet",
+      "Diet, High-Fat"
+     ],
+     [
+      "lifespan",
+      "Longevity"
+     ]
+    ]
+   },
+   {
+    "id": "Q036",
+    "source": "synthetic",
+    "query": "Does caloric restriction extend lifespan in yeast?",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "caloric restriction"
+     ],
+     [
+      "lifespan",
+      "Longevity"
+     ]
+    ]
+   },
+   {
+    "id": "Q037",
+    "source": "synthetic",
+    "query": "Circadian clock genes in Drosophila melanogaster",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Circadian clock genes"
+     ],
+     [
+      "Drosophila melanogaster"
+     ]
+    ]
+   },
+   {
+    "id": "Q038",
+    "source": "synthetic",
+    "query": "Arabidopsis thaliana root growth under drought stress",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Arabidopsis thaliana root growth",
+      "Arabidopsis"
+     ],
+     [
+      "drought stress"
+     ]
+    ]
+   },
+   {
+    "id": "Q039",
+    "source": "synthetic",
+    "query": "How many days does it take for mouse embryonic stem cells to differentiate into cardiomyocytes",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "mouse embryonic stem cells",
+      "mouse"
+     ],
+     [
+      "cardiomyocytes",
+      "Myocytes, Cardiac"
+     ]
+    ]
+   },
+   {
+    "id": "Q040",
+    "source": "synthetic",
+    "query": "gut microbiome changes in germ-free mice colonised with human faecal microbiota",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Gut microbiome changes",
+      "Gastrointestinal Microbiome"
+     ],
+     [
+      "germ-free mice"
+     ]
+    ]
+   },
+   {
+    "id": "Q041",
+    "source": "synthetic",
+    "query": "zebrafish model of fin regeneration and wnt signalling",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Zebrafish"
+     ],
+     [
+      "fin regeneration"
+     ]
+    ]
+   },
+   {
+    "id": "Q042",
+    "source": "synthetic",
+    "query": "CRISPR knockout of p53 in human organoids",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "CRISPR knockout",
+      "Clustered Regularly Interspaced Short Palindromic Repeats"
+     ],
+     [
+      "p53"
+     ]
+    ]
+   },
+   {
+    "id": "Q043",
+    "source": "synthetic",
+    "query": "How does temperature affect development time of Aedes aegypti larvae",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "temperature affect development"
+     ],
+     [
+      "Aedes aegypti larvae",
+      "Larva"
+     ]
+    ]
+   },
+   {
+    "id": "Q044",
+    "source": "synthetic",
+    "query": "sucrose preference test in rats exposed to chronic stress",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Sucrose"
+     ],
+     [
+      "chronic stress"
+     ]
+    ]
+   },
+   {
+    "id": "Q045",
+    "source": "synthetic",
+    "query": "Wolbachia infection and cytoplasmic incompatibility in Drosophila simulans",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Wolbachia infection"
+     ],
+     [
+      "cytoplasmic incompatibility"
+     ]
+    ]
+   },
+   {
+    "id": "Q046",
+    "source": "synthetic",
+    "query": "Role of insulin signalling in Drosophila fat body metabolism",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "insulin signalling"
+     ],
+     [
+      "Drosophila fat body metabolism"
+     ]
+    ]
+   },
+   {
+    "id": "Q047",
+    "source": "synthetic",
+    "query": "time course of axon regeneration after sciatic nerve crush in rats",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "axon regeneration"
+     ],
+     [
+      "sciatic nerve"
+     ]
+    ]
+   },
+   {
+    "id": "Q048",
+    "source": "synthetic",
+    "query": "Biodegradation of glyphosate by soil bacteria",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Biodegradation"
+     ],
+     [
+      "glyphosate"
+     ]
+    ]
+   },
+   {
+    "id": "Q049",
+    "source": "synthetic",
+    "query": "Pseudomonas putida degradation of toluene",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Pseudomonas putida degradation"
+     ],
+     [
+      "toluene"
+     ]
+    ]
+   },
+   {
+    "id": "Q050",
+    "source": "synthetic",
+    "query": "microplastic ingestion by marine fish",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Microplastic ingestion",
+      "Microplastics",
+      "Eating"
+     ],
+     [
+      "marine fish"
+     ]
+    ]
+   },
+   {
+    "id": "Q051",
+    "source": "synthetic",
+    "query": "Heavy metal accumulation in rice grown on contaminated soil",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "Heavy metal accumulation",
+      "Metals, Heavy"
+     ],
+     [
+      "soil"
+     ]
+    ]
+   },
+   {
+    "id": "Q052",
+    "source": "synthetic",
+    "query": "Effect of nitrogen fertiliser on wheat yield",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "nitrogen fertiliser"
+     ],
+     [
+      "wheat yield",
+      "Triticum"
+     ]
+    ]
+   },
+   {
+    "id": "Q053",
+    "source": "synthetic",
+    "query": "Antibiotic resistance genes in hospital wastewater",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Antibiotic resistance genes"
+     ],
+     [
+      "hospital wastewater"
+     ]
+    ]
+   },
+   {
+    "id": "Q054",
+    "source": "synthetic",
+    "query": "What is the half-life of chlorpyrifos in tropical soils?",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "half-life"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "half-life"
+     ],
+     [
+      "chlorpyrifos"
+     ]
+    ]
+   },
+   {
+    "id": "Q055",
+    "source": "synthetic",
+    "query": "Mycorrhizal fungi and phosphorus uptake in maize",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Mycorrhizal fungi"
+     ],
+     [
+      "phosphorus uptake"
+     ]
+    ]
+   },
+   {
+    "id": "Q056",
+    "source": "synthetic",
+    "query": "Bioremediation of crude oil spills using Bacillus subtilis",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "Bioremediation",
+      "Biodegradation, Environmental"
+     ],
+     [
+      "crude oil spills",
+      "Petroleum"
+     ]
+    ]
+   },
+   {
+    "id": "Q057",
+    "source": "synthetic",
+    "query": "Aflatoxin contamination of groundnuts in storage",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Aflatoxin",
+      "Aflatoxins"
+     ],
+     [
+      "groundnuts"
+     ]
+    ]
+   },
+   {
+    "id": "Q058",
+    "source": "synthetic",
+    "query": "neonicotinoid exposure and honey bee colony collapse",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Neonicotinoid",
+      "Neonicotinoids"
+     ],
+     [
+      "honey bee colony collapse"
+     ]
+    ]
+   },
+   {
+    "id": "Q059",
+    "source": "synthetic",
+    "query": "Single-cell RNA sequencing of human pancreatic islets in type 1 diabetes",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "cell RNA sequencing",
+      "Cells"
+     ],
+     [
+      "pancreatic islets",
+      "Humans",
+      "Islets of Langerhans"
+     ]
+    ]
+   },
+   {
+    "id": "Q060",
+    "source": "synthetic",
+    "query": "Machine learning prediction of protein-ligand binding affinity",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Machine learning prediction"
+     ],
+     [
+      "protein-ligand"
+     ]
+    ]
+   },
+   {
+    "id": "Q061",
+    "source": "synthetic",
+    "query": "BRCA1 mutations and ovarian cancer risk",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "BRCA1",
+      "Mutation"
+     ],
+     [
+      "ovarian cancer risk",
+      "Ovarian Neoplasms"
+     ]
+    ]
+   },
+   {
+    "id": "Q062",
+    "source": "synthetic",
+    "query": "Role of microRNA-21 in hepatocellular carcinoma progression",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "microRNA-21"
+     ],
+     [
+      "hepatocellular carcinoma progression",
+      "Carcinoma, Hepatocellular"
+     ]
+    ]
+   },
+   {
+    "id": "Q063",
+    "source": "synthetic",
+    "query": "Long-read sequencing for structural variant detection",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "Long-read sequencing"
+     ]
+    ]
+   },
+   {
+    "id": "Q064",
+    "source": "synthetic",
+    "query": "AlphaFold accuracy for membrane protein structures",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     false,
+     true
+    ],
+    "blocks": [
+     [
+      "membrane protein"
+     ]
+    ]
+   },
+   {
+    "id": "Q065",
+    "source": "synthetic",
+    "query": "DNA methylation changes associated with ageing in blood",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "DNA methylation changes"
+     ],
+     [
+      "ageing"
+     ]
+    ]
+   },
+   {
+    "id": "Q066",
+    "source": "synthetic",
+    "query": "Exosomes as biomarkers for early detection of pancreatic cancer",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "biomarkers"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "Exosomes"
+     ],
+     [
+      "biomarkers"
+     ]
+    ]
+   },
+   {
+    "id": "Q067",
+    "source": "synthetic",
+    "query": "Prevalence of anaemia among adolescent girls in rural India",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "anaemia"
+     ],
+     [
+      "adolescent girls"
+     ],
+     [
+      "india",
+      "indian",
+      "indians"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "Q068",
+    "source": "synthetic",
+    "query": "Air pollution and childhood asthma in urban China",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Air pollution"
+     ],
+     [
+      "childhood asthma"
+     ],
+     [
+      "china",
+      "chinese"
+     ]
+    ]
+   },
+   {
+    "id": "Q069",
+    "source": "synthetic",
+    "query": "Barriers to HPV vaccine uptake among parents",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "HPV vaccine"
+     ],
+     [
+      "parents"
+     ]
+    ]
+   },
+   {
+    "id": "Q070",
+    "source": "synthetic",
+    "query": "Impact of COVID-19 lockdown on mental health of university students",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "COVID-19 lockdown"
+     ],
+     [
+      "mental health"
+     ]
+    ]
+   },
+   {
+    "id": "Q071",
+    "source": "synthetic",
+    "query": "Social media use and depressive symptoms in teenagers",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Social media use"
+     ],
+     [
+      "depressive symptoms",
+      "Depression"
+     ]
+    ]
+   },
+   {
+    "id": "Q072",
+    "source": "synthetic",
+    "query": "Cost-effectiveness of tuberculosis screening in migrants",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "tuberculosis",
+      "Mass Screening"
+     ]
+    ]
+   },
+   {
+    "id": "Q073",
+    "source": "synthetic",
+    "query": "Food insecurity and obesity in low-income households",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Food insecurity"
+     ],
+     [
+      "obesity"
+     ]
+    ]
+   },
+   {
+    "id": "Q074",
+    "source": "synthetic",
+    "query": "Deep learning for diabetic retinopathy screening from fundus photographs",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Deep learning"
+     ],
+     [
+      "diabetic retinopathy",
+      "Mass Screening"
+     ]
+    ]
+   },
+   {
+    "id": "Q075",
+    "source": "synthetic",
+    "query": "Graphene oxide nanoparticles for drug delivery to tumours",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Graphene oxide nanoparticles"
+     ],
+     [
+      "drug delivery",
+      "Pharmaceutical Preparations"
+     ]
+    ]
+   },
+   {
+    "id": "Q076",
+    "source": "synthetic",
+    "query": "Lithium-ion battery degradation mechanisms at high temperature",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "temperature"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "Lithium-ion battery degradation"
+     ],
+     [
+      "temperature"
+     ]
+    ]
+   },
+   {
+    "id": "Q077",
+    "source": "synthetic",
+    "query": "Natural language processing for adverse drug event detection in clinical notes",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Natural language processing"
+     ],
+     [
+      "adverse drug event",
+      "drug",
+      "Drug-Related Side Effects and Adverse Reactions"
+     ]
+    ]
+   },
+   {
+    "id": "Q078",
+    "source": "synthetic",
+    "query": "Hydrogel scaffolds for cartilage tissue engineering",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Hydrogel scaffolds"
+     ],
+     [
+      "cartilage tissue engineering"
+     ]
+    ]
+   },
+   {
+    "id": "Q079",
+    "source": "synthetic",
+    "query": "steps to perform chromatin immunoprecipitation sequencing",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true
+    ],
+    "blocks": [
+     [
+      "chromatin immunoprecipitation sequencing"
+     ]
+    ]
+   },
+   {
+    "id": "Q080",
+    "source": "synthetic",
+    "query": "Optimal PCR annealing temperature for GC-rich templates",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "PCR",
+      "Polymerase Chain Reaction"
+     ],
+     [
+      "GC-rich templates"
+     ]
+    ]
+   },
+   {
+    "id": "Q081",
+    "source": "synthetic",
+    "query": "How is Bradford assay used to measure protein concentration",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Bradford assay"
+     ],
+     [
+      "protein",
+      "Weights and Measures",
+      "Proteins"
+     ]
+    ]
+   },
+   {
+    "id": "Q082",
+    "source": "synthetic",
+    "query": "what happens to blood sugar levels when someone with diabetis eats bananas",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "blood sugar"
+     ],
+     [
+      "diabetis"
+     ]
+    ]
+   },
+   {
+    "id": "Q083",
+    "source": "synthetic",
+    "query": "Is there any link between coffee and parkinsons",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "parkinsons"
+     ],
+     [
+      "coffee"
+     ]
+    ]
+   },
+   {
+    "id": "Q084",
+    "source": "synthetic",
+    "query": "why do some people get migraines after eating chocolate",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "migraines",
+      "Migraine Disorders"
+     ],
+     [
+      "chocolate"
+     ]
+    ]
+   },
+   {
+    "id": "Q085",
+    "source": "synthetic",
+    "query": "turmeric curcumin anti inflammatory effects in arthritis patients",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "Turmeric curcumin",
+      "Curcuma"
+     ],
+     [
+      "inflammatory"
+     ]
+    ]
+   },
+   {
+    "id": "Q086",
+    "source": "synthetic",
+    "query": "how much protein should athletes eat per day for muscle growth",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     false,
+     true
+    ],
+    "blocks": [
+     [
+      "athletes"
+     ],
+     [
+      "muscle growth",
+      "Muscles"
+     ]
+    ]
+   },
+   {
+    "id": "Q087",
+    "source": "synthetic",
+    "query": "best treatment for plantar fasciitis",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true
+    ],
+    "blocks": [
+     [
+      "plantar fasciitis",
+      "Fasciitis, Plantar"
+     ]
+    ]
+   },
+   {
+    "id": "Q088",
+    "source": "synthetic",
+    "query": "effect of intermittent fasting on weight loss and insulin resistanc",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "intermittent fasting"
+     ],
+     [
+      "weight loss"
+     ]
+    ]
+   },
+   {
+    "id": "Q089",
+    "source": "synthetic",
+    "query": "does green tea reduce cholestrol",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "green tea",
+      "Tea"
+     ],
+     [
+      "cholestrol"
+     ]
+    ]
+   },
+   {
+    "id": "Q090",
+    "source": "synthetic",
+    "query": "kidney stones and how much water you need to drink to prevent them",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Kidney stones",
+      "Kidney Calculi"
+     ],
+     [
+      "water"
+     ]
+    ]
+   },
+   {
+    "id": "Q091",
+    "source": "synthetic",
+    "query": "mechanism of action of ivermectin against SARS-CoV-2",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "ivermectin"
+     ],
+     [
+      "SARS-CoV-2"
+     ]
+    ]
+   },
+   {
+    "id": "Q092",
+    "source": "synthetic",
+    "query": "How long does immunity last after measles vaccination",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "immunity"
+     ],
+     [
+      "measles vaccination"
+     ]
+    ]
+   },
+   {
+    "id": "Q093",
+    "source": "synthetic",
+    "query": "what dose of aspirin is used for preeclampsia prevention in pregnant women",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "aspirin"
+     ],
+     [
+      "preeclampsia",
+      "Pre-Eclampsia"
+     ],
+     [
+      "pregnant women",
+      "pregnant",
+      "pregnancy",
+      "maternal",
+      "antenatal"
+     ]
+    ]
+   },
+   {
+    "id": "Q094",
+    "source": "synthetic",
+    "query": "Comparison of the wild-type and mutant strains of E. coli in biofilm formation",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "E. coli",
+      "Escherichia coli"
+     ],
+     [
+      "biofilm formation",
+      "Biofilms"
+     ]
+    ]
+   },
+   {
+    "id": "Q095",
+    "source": "synthetic",
+    "query": "time taken for wound healing in diabetic foot ulcers treated with honey",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "wound healing"
+     ],
+     [
+      "diabetic foot ulcers"
+     ]
+    ]
+   }
+  ],
+  "gliner+mesh+english+pairs": [
+   {
+    "id": "Q001",
+    "source": "real",
+    "query": "How much time does wild type (cantons strain) drosophila take to absorb high sucrose (sugar) diet for first generation to end i",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "drosophila"
+     ],
+     [
+      "high sucrose",
+      "sugar"
+     ]
+    ]
+   },
+   {
+    "id": "Q002",
+    "source": "real",
+    "query": "Assesment of the atrazine biotransformation by aspergillus hortai",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "atrazine biotransformation"
+     ],
+     [
+      "aspergillus hortai"
+     ]
+    ]
+   },
+   {
+    "id": "Q003",
+    "source": "real",
+    "query": "Does sleep quality after myocardial infarction predict recurrent cardiovascular events in India?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "sleep quality"
+     ],
+     [
+      "myocardial infarction"
+     ],
+     [
+      "cardiovascular events"
+     ],
+     [
+      "india",
+      "indian",
+      "indians"
+     ]
+    ]
+   },
+   {
+    "id": "Q004",
+    "source": "real",
+    "query": "Is poor sleep quality associated with recurrent cardiovascular events after myocardial infarction in India?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "poor sleep quality"
+     ],
+     [
+      "cardiovascular events"
+     ],
+     [
+      "myocardial infarction"
+     ],
+     [
+      "india",
+      "indian",
+      "indians"
+     ]
+    ]
+   },
+   {
+    "id": "Q005",
+    "source": "synthetic",
+    "query": "Spatial transcriptomics of the tumour microenvironment in triple-negative breast cancer",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Spatial transcriptomics",
+      "transcriptomics"
+     ],
+     [
+      "tumour microenvironment"
+     ],
+     [
+      "triple-negative breast cancer",
+      "Triple Negative Breast Neoplasms"
+     ]
+    ]
+   },
+   {
+    "id": "Q006",
+    "source": "synthetic",
+    "query": "What are the steps for western blot protein extraction from plant leaves",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "western blot protein extraction",
+      "Blotting, Western",
+      "Proteins"
+     ],
+     [
+      "plant leaves"
+     ]
+    ]
+   },
+   {
+    "id": "Q007",
+    "source": "synthetic",
+    "query": "how long does it take for zebrafish embryos to hatch at 28 degrees",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "zebrafish embryos",
+      "Embryonic Structures"
+     ],
+     [
+      "hatch"
+     ]
+    ]
+   },
+   {
+    "id": "Q008",
+    "source": "synthetic",
+    "query": "protocol for isolating mitochondria from mouse liver",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "isolating mitochondria"
+     ],
+     [
+      "mouse liver",
+      "Mice"
+     ]
+    ]
+   },
+   {
+    "id": "Q009",
+    "source": "dev",
+    "query": "Fluoride toothpastes of different concentrations for preventing dental caries",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Fluoride toothpastes",
+      "Fluorides"
+     ],
+     [
+      "dental caries"
+     ]
+    ]
+   },
+   {
+    "id": "Q010",
+    "source": "dev",
+    "query": "Adjuvant gonadotropin‐releasing hormone analogues for the prevention of chemotherapy‐induced premature ovarian failure in premenopausal women",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Adjuvant gonadotropin-releasing hormone analogues"
+     ],
+     [
+      "chemotherapy-induced premature ovarian failure",
+      "Primary Ovarian Insufficiency"
+     ],
+     [
+      "women",
+      "female",
+      "females",
+      "maternal",
+      "pregnant",
+      "pregnancy"
+     ]
+    ]
+   },
+   {
+    "id": "Q011",
+    "source": "dev",
+    "query": "Face‐to‐face interventions for informing or educating parents about early childhood vaccination",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Face-to-face interventions"
+     ],
+     [
+      "vaccination"
+     ]
+    ]
+   },
+   {
+    "id": "Q012",
+    "source": "dev",
+    "query": "Non‐invasive positive pressure ventilation for prevention of complications after pulmonary resection in lung cancer patients",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Non-invasive positive pressure ventilation"
+     ],
+     [
+      "pulmonary resection"
+     ],
+     [
+      "lung cancer",
+      "Lung Neoplasms"
+     ]
+    ]
+   },
+   {
+    "id": "Q013",
+    "source": "dev",
+    "query": "Dental cavity liners for Class I and Class II resin‐based composite restorations",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Dental cavity liners",
+      "Dental Cavity Lining"
+     ],
+     [
+      "resin-based composite"
+     ]
+    ]
+   },
+   {
+    "id": "Q014",
+    "source": "dev",
+    "query": "Antidepressants for insomnia in adults",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Antidepressants",
+      "Antidepressive Agents"
+     ],
+     [
+      "insomnia",
+      "Sleep Initiation and Maintenance Disorders"
+     ]
+    ]
+   },
+   {
+    "id": "Q015",
+    "source": "dev",
+    "query": "Antistreptococcal interventions for guttate and chronic plaque psoriasis",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Antistreptococcal interventions"
+     ],
+     [
+      "guttate"
+     ],
+     [
+      "chronic plaque psoriasis"
+     ]
+    ]
+   },
+   {
+    "id": "Q016",
+    "source": "dev",
+    "query": "Blue‐light filtering intraocular lenses (IOLs) for protecting macular health",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Blue-light",
+      "Blue Light"
+     ],
+     [
+      "intraocular lenses",
+      "IOLs"
+     ],
+     [
+      "macular health"
+     ]
+    ]
+   },
+   {
+    "id": "Q017",
+    "source": "dev",
+    "query": "Cyclodestructive procedures for refractory glaucoma",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Cyclodestructive procedures"
+     ],
+     [
+      "refractory glaucoma"
+     ]
+    ]
+   },
+   {
+    "id": "Q018",
+    "source": "dev",
+    "query": "Melatonin for the promotion of sleep in adults in the intensive care unit",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Melatonin"
+     ],
+     [
+      "sleep"
+     ]
+    ]
+   },
+   {
+    "id": "Q019",
+    "source": "dev",
+    "query": "Non‐pharmacological interventions for treating chronic prostatitis/chronic pelvic pain syndrome",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true
+    ],
+    "blocks": [
+     [
+      "Non-pharmacological interventions"
+     ],
+     [
+      "chronic prostatitis"
+     ],
+     [
+      "chronic pelvic pain syndrome"
+     ]
+    ]
+   },
+   {
+    "id": "Q020",
+    "source": "synthetic",
+    "query": "Is metformin effective in reducing cancer risk in type 2 diabetes?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "metformin"
+     ],
+     [
+      "cancer risk",
+      "Neoplasms"
+     ],
+     [
+      "2 diabetes",
+      "Diabetes Mellitus, Type 2"
+     ]
+    ]
+   },
+   {
+    "id": "Q021",
+    "source": "synthetic",
+    "query": "Effect of vitamin D supplementation on fracture risk in elderly women",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "vitamin D supplementation"
+     ],
+     [
+      "fracture risk"
+     ],
+     [
+      "older adults",
+      "elderly",
+      "aged",
+      "geriatric",
+      "older people",
+      "older persons",
+      "older individuals",
+      "older women",
+      "older men",
+      "older patients",
+      "older participants",
+      "older subjects",
+      "older population",
+      "seniors",
+      "postmenopausal",
+      "nursing home",
+      "nursing homes",
+      "care home",
+      "care homes",
+      "long-term care",
+      "octogenarians",
+      "nonagenarians"
+     ],
+     [
+      "women",
+      "female",
+      "females",
+      "maternal",
+      "pregnant",
+      "pregnancy"
+     ]
+    ]
+   },
+   {
+    "id": "Q022",
+    "source": "synthetic",
+    "query": "Does early mobilisation after hip surgery reduce length of hospital stay?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "mobilisation"
+     ],
+     [
+      "hip surgery",
+      "General Surgery"
+     ],
+     [
+      "hospital stay",
+      "Length of Stay"
+     ]
+    ]
+   },
+   {
+    "id": "Q023",
+    "source": "synthetic",
+    "query": "Statins versus placebo for primary prevention of cardiovascular disease",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Statins",
+      "Hydroxymethylglutaryl-CoA Reductase Inhibitors"
+     ],
+     [
+      "cardiovascular disease",
+      "Cardiovascular Diseases"
+     ]
+    ]
+   },
+   {
+    "id": "Q024",
+    "source": "synthetic",
+    "query": "What is the efficacy of ketamine for treatment-resistant depression",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "ketamine"
+     ],
+     [
+      "treatment-resistant depression"
+     ]
+    ]
+   },
+   {
+    "id": "Q025",
+    "source": "synthetic",
+    "query": "Probiotics for prevention of antibiotic-associated diarrhoea in children",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Probiotics"
+     ],
+     [
+      "antibiotic-associated diarrhoea"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "Q026",
+    "source": "synthetic",
+    "query": "Acupuncture compared with sham acupuncture for chronic low back pain",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Acupuncture"
+     ],
+     [
+      "chronic low back pain"
+     ]
+    ]
+   },
+   {
+    "id": "Q027",
+    "source": "synthetic",
+    "query": "SGLT2 inhibitors and risk of diabetic ketoacidosis",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "SGLT2 inhibitors",
+      "Sodium-Glucose Transporter 2 Inhibitors"
+     ],
+     [
+      "diabetic ketoacidosis"
+     ]
+    ]
+   },
+   {
+    "id": "Q028",
+    "source": "synthetic",
+    "query": "How effective is cognitive behavioural therapy for insomnia in older adults?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "cognitive behavioural"
+     ],
+     [
+      "insomnia",
+      "Sleep Initiation and Maintenance Disorders"
+     ],
+     [
+      "older adults",
+      "elderly",
+      "aged",
+      "geriatric",
+      "older people",
+      "older persons",
+      "older individuals",
+      "older women",
+      "older men",
+      "older patients",
+      "older participants",
+      "older subjects",
+      "older population",
+      "seniors",
+      "postmenopausal",
+      "nursing home",
+      "nursing homes",
+      "care home",
+      "care homes",
+      "long-term care",
+      "octogenarians",
+      "nonagenarians"
+     ]
+    ]
+   },
+   {
+    "id": "Q029",
+    "source": "synthetic",
+    "query": "Mortality outcomes of transcatheter versus surgical aortic valve replacement",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "transcatheter"
+     ],
+     [
+      "surgical aortic valve replacement"
+     ]
+    ]
+   },
+   {
+    "id": "Q030",
+    "source": "synthetic",
+    "query": "Tranexamic acid in postpartum haemorrhage",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Tranexamic acid"
+     ],
+     [
+      "postpartum haemorrhage"
+     ]
+    ]
+   },
+   {
+    "id": "Q031",
+    "source": "synthetic",
+    "query": "Exercise training for heart failure with preserved ejection fraction",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Exercise training",
+      "Exercise"
+     ],
+     [
+      "heart failure"
+     ]
+    ]
+   },
+   {
+    "id": "Q032",
+    "source": "synthetic",
+    "query": "What are the side effects of long term proton pump inhibitor use?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true
+    ],
+    "blocks": [
+     [
+      "proton pump inhibitor",
+      "Proton Pump Inhibitors"
+     ]
+    ]
+   },
+   {
+    "id": "Q033",
+    "source": "synthetic",
+    "query": "Risk factors for surgical site infection after caesarean section",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "surgical site infection",
+      "Surgical Wound Infection"
+     ],
+     [
+      "caesarean section",
+      "Cesarean Section"
+     ]
+    ]
+   },
+   {
+    "id": "Q034",
+    "source": "synthetic",
+    "query": "Accuracy of procalcitonin for diagnosing sepsis in neonates",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "procalcitonin"
+     ],
+     [
+      "sepsis"
+     ],
+     [
+      "neonates",
+      "neonatal",
+      "newborns",
+      "newborn",
+      "preterm"
+     ]
+    ]
+   },
+   {
+    "id": "Q035",
+    "source": "synthetic",
+    "query": "Effect of high-fat diet on lifespan in Caenorhabditis elegans",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "high-fat diet",
+      "Diet, High-Fat"
+     ],
+     [
+      "lifespan",
+      "Longevity"
+     ],
+     [
+      "Caenorhabditis elegans"
+     ]
+    ]
+   },
+   {
+    "id": "Q036",
+    "source": "synthetic",
+    "query": "Does caloric restriction extend lifespan in yeast?",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "caloric restriction"
+     ],
+     [
+      "lifespan",
+      "Longevity"
+     ],
+     [
+      "yeast",
+      "Yeasts"
+     ]
+    ]
+   },
+   {
+    "id": "Q037",
+    "source": "synthetic",
+    "query": "Circadian clock genes in Drosophila melanogaster",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Circadian clock genes"
+     ],
+     [
+      "Drosophila melanogaster"
+     ]
+    ]
+   },
+   {
+    "id": "Q038",
+    "source": "synthetic",
+    "query": "Arabidopsis thaliana root growth under drought stress",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Arabidopsis thaliana root growth",
+      "Arabidopsis"
+     ],
+     [
+      "drought stress"
+     ]
+    ]
+   },
+   {
+    "id": "Q039",
+    "source": "synthetic",
+    "query": "How many days does it take for mouse embryonic stem cells to differentiate into cardiomyocytes",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "mouse embryonic stem cells",
+      "mouse"
+     ],
+     [
+      "cardiomyocytes",
+      "Myocytes, Cardiac"
+     ]
+    ]
+   },
+   {
+    "id": "Q040",
+    "source": "synthetic",
+    "query": "gut microbiome changes in germ-free mice colonised with human faecal microbiota",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Gut microbiome changes",
+      "Gastrointestinal Microbiome"
+     ],
+     [
+      "germ-free mice"
+     ],
+     [
+      "microbiota"
+     ]
+    ]
+   },
+   {
+    "id": "Q041",
+    "source": "synthetic",
+    "query": "zebrafish model of fin regeneration and wnt signalling",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Zebrafish"
+     ],
+     [
+      "fin regeneration"
+     ],
+     [
+      "wnt signalling"
+     ]
+    ]
+   },
+   {
+    "id": "Q042",
+    "source": "synthetic",
+    "query": "CRISPR knockout of p53 in human organoids",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "CRISPR knockout",
+      "Clustered Regularly Interspaced Short Palindromic Repeats"
+     ],
+     [
+      "p53"
+     ],
+     [
+      "organoids",
+      "Humans"
+     ]
+    ]
+   },
+   {
+    "id": "Q043",
+    "source": "synthetic",
+    "query": "How does temperature affect development time of Aedes aegypti larvae",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "temperature affect development"
+     ],
+     [
+      "Aedes aegypti larvae",
+      "Larva"
+     ]
+    ]
+   },
+   {
+    "id": "Q044",
+    "source": "synthetic",
+    "query": "sucrose preference test in rats exposed to chronic stress",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Sucrose"
+     ],
+     [
+      "chronic stress"
+     ]
+    ]
+   },
+   {
+    "id": "Q045",
+    "source": "synthetic",
+    "query": "Wolbachia infection and cytoplasmic incompatibility in Drosophila simulans",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Wolbachia infection"
+     ],
+     [
+      "cytoplasmic incompatibility"
+     ],
+     [
+      "Drosophila simulans"
+     ]
+    ]
+   },
+   {
+    "id": "Q046",
+    "source": "synthetic",
+    "query": "Role of insulin signalling in Drosophila fat body metabolism",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "insulin signalling"
+     ],
+     [
+      "Drosophila fat body metabolism"
+     ]
+    ]
+   },
+   {
+    "id": "Q047",
+    "source": "synthetic",
+    "query": "time course of axon regeneration after sciatic nerve crush in rats",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "axon regeneration"
+     ],
+     [
+      "sciatic nerve"
+     ]
+    ]
+   },
+   {
+    "id": "Q048",
+    "source": "synthetic",
+    "query": "Biodegradation of glyphosate by soil bacteria",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Biodegradation"
+     ],
+     [
+      "glyphosate"
+     ],
+     [
+      "soil bacteria"
+     ]
+    ]
+   },
+   {
+    "id": "Q049",
+    "source": "synthetic",
+    "query": "Pseudomonas putida degradation of toluene",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Pseudomonas putida degradation"
+     ],
+     [
+      "toluene"
+     ]
+    ]
+   },
+   {
+    "id": "Q050",
+    "source": "synthetic",
+    "query": "microplastic ingestion by marine fish",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Microplastic ingestion",
+      "Microplastics",
+      "Eating"
+     ],
+     [
+      "marine fish"
+     ]
+    ]
+   },
+   {
+    "id": "Q051",
+    "source": "synthetic",
+    "query": "Heavy metal accumulation in rice grown on contaminated soil",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "Heavy metal accumulation",
+      "Metals, Heavy"
+     ],
+     [
+      "soil"
+     ]
+    ]
+   },
+   {
+    "id": "Q052",
+    "source": "synthetic",
+    "query": "Effect of nitrogen fertiliser on wheat yield",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "nitrogen fertiliser"
+     ],
+     [
+      "wheat yield",
+      "Triticum"
+     ]
+    ]
+   },
+   {
+    "id": "Q053",
+    "source": "synthetic",
+    "query": "Antibiotic resistance genes in hospital wastewater",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Antibiotic resistance genes"
+     ],
+     [
+      "hospital wastewater"
+     ]
+    ]
+   },
+   {
+    "id": "Q054",
+    "source": "synthetic",
+    "query": "What is the half-life of chlorpyrifos in tropical soils?",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "half-life"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "half-life"
+     ],
+     [
+      "chlorpyrifos"
+     ],
+     [
+      "tropical soils"
+     ]
+    ]
+   },
+   {
+    "id": "Q055",
+    "source": "synthetic",
+    "query": "Mycorrhizal fungi and phosphorus uptake in maize",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Mycorrhizal fungi"
+     ],
+     [
+      "phosphorus uptake"
+     ],
+     [
+      "maize",
+      "Zea mays"
+     ]
+    ]
+   },
+   {
+    "id": "Q056",
+    "source": "synthetic",
+    "query": "Bioremediation of crude oil spills using Bacillus subtilis",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Bioremediation",
+      "Biodegradation, Environmental"
+     ],
+     [
+      "crude oil spills",
+      "Petroleum"
+     ],
+     [
+      "Bacillus subtilis"
+     ]
+    ]
+   },
+   {
+    "id": "Q057",
+    "source": "synthetic",
+    "query": "Aflatoxin contamination of groundnuts in storage",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Aflatoxin",
+      "Aflatoxins"
+     ],
+     [
+      "groundnuts"
+     ]
+    ]
+   },
+   {
+    "id": "Q058",
+    "source": "synthetic",
+    "query": "neonicotinoid exposure and honey bee colony collapse",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Neonicotinoid",
+      "Neonicotinoids"
+     ],
+     [
+      "honey bee colony collapse"
+     ]
+    ]
+   },
+   {
+    "id": "Q059",
+    "source": "synthetic",
+    "query": "Single-cell RNA sequencing of human pancreatic islets in type 1 diabetes",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "cell RNA sequencing",
+      "Cells"
+     ],
+     [
+      "pancreatic islets",
+      "Humans",
+      "Islets of Langerhans"
+     ],
+     [
+      "1 diabetes",
+      "Diabetes Mellitus, Type 1"
+     ]
+    ]
+   },
+   {
+    "id": "Q060",
+    "source": "synthetic",
+    "query": "Machine learning prediction of protein-ligand binding affinity",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Machine learning prediction"
+     ],
+     [
+      "protein-ligand"
+     ]
+    ]
+   },
+   {
+    "id": "Q061",
+    "source": "synthetic",
+    "query": "BRCA1 mutations and ovarian cancer risk",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "BRCA1",
+      "Mutation"
+     ],
+     [
+      "ovarian cancer risk",
+      "Ovarian Neoplasms"
+     ]
+    ]
+   },
+   {
+    "id": "Q062",
+    "source": "synthetic",
+    "query": "Role of microRNA-21 in hepatocellular carcinoma progression",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "microRNA-21"
+     ],
+     [
+      "hepatocellular carcinoma progression",
+      "Carcinoma, Hepatocellular"
+     ]
+    ]
+   },
+   {
+    "id": "Q063",
+    "source": "synthetic",
+    "query": "Long-read sequencing for structural variant detection",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "Long-read sequencing"
+     ]
+    ]
+   },
+   {
+    "id": "Q064",
+    "source": "synthetic",
+    "query": "AlphaFold accuracy for membrane protein structures",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     false,
+     true
+    ],
+    "blocks": [
+     [
+      "membrane protein"
+     ]
+    ]
+   },
+   {
+    "id": "Q065",
+    "source": "synthetic",
+    "query": "DNA methylation changes associated with ageing in blood",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "DNA methylation changes"
+     ],
+     [
+      "ageing"
+     ]
+    ]
+   },
+   {
+    "id": "Q066",
+    "source": "synthetic",
+    "query": "Exosomes as biomarkers for early detection of pancreatic cancer",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "biomarkers"
+    ],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Exosomes"
+     ],
+     [
+      "biomarkers"
+     ],
+     [
+      "pancreatic cancer",
+      "Pancreatic Neoplasms"
+     ]
+    ]
+   },
+   {
+    "id": "Q067",
+    "source": "synthetic",
+    "query": "Prevalence of anaemia among adolescent girls in rural India",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "anaemia"
+     ],
+     [
+      "adolescent girls"
+     ],
+     [
+      "india",
+      "indian",
+      "indians"
+     ],
+     [
+      "children",
+      "child",
+      "pediatric",
+      "paediatric",
+      "infants",
+      "infant",
+      "adolescents",
+      "adolescent"
+     ]
+    ]
+   },
+   {
+    "id": "Q068",
+    "source": "synthetic",
+    "query": "Air pollution and childhood asthma in urban China",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Air pollution"
+     ],
+     [
+      "childhood asthma"
+     ],
+     [
+      "china",
+      "chinese"
+     ]
+    ]
+   },
+   {
+    "id": "Q069",
+    "source": "synthetic",
+    "query": "Barriers to HPV vaccine uptake among parents",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "HPV vaccine"
+     ],
+     [
+      "parents"
+     ]
+    ]
+   },
+   {
+    "id": "Q070",
+    "source": "synthetic",
+    "query": "Impact of COVID-19 lockdown on mental health of university students",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "COVID-19 lockdown"
+     ],
+     [
+      "mental health"
+     ],
+     [
+      "university students"
+     ]
+    ]
+   },
+   {
+    "id": "Q071",
+    "source": "synthetic",
+    "query": "Social media use and depressive symptoms in teenagers",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Social media use"
+     ],
+     [
+      "depressive symptoms",
+      "Depression"
+     ]
+    ]
+   },
+   {
+    "id": "Q072",
+    "source": "synthetic",
+    "query": "Cost-effectiveness of tuberculosis screening in migrants",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "tuberculosis",
+      "Mass Screening"
+     ]
+    ]
+   },
+   {
+    "id": "Q073",
+    "source": "synthetic",
+    "query": "Food insecurity and obesity in low-income households",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Food insecurity"
+     ],
+     [
+      "obesity"
+     ],
+     [
+      "low-income households"
+     ]
+    ]
+   },
+   {
+    "id": "Q074",
+    "source": "synthetic",
+    "query": "Deep learning for diabetic retinopathy screening from fundus photographs",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Deep learning"
+     ],
+     [
+      "diabetic retinopathy",
+      "Mass Screening"
+     ],
+     [
+      "fundus photographs"
+     ]
+    ]
+   },
+   {
+    "id": "Q075",
+    "source": "synthetic",
+    "query": "Graphene oxide nanoparticles for drug delivery to tumours",
+    "recall": 1.0,
+    "pass": false,
+    "forbidden": [
+     "tumours"
+    ],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Graphene oxide nanoparticles"
+     ],
+     [
+      "drug delivery",
+      "Pharmaceutical Preparations"
+     ],
+     [
+      "tumours"
+     ]
+    ]
+   },
+   {
+    "id": "Q076",
+    "source": "synthetic",
+    "query": "Lithium-ion battery degradation mechanisms at high temperature",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [
+     "temperature"
+    ],
+    "matched": [
+     true,
+     false
+    ],
+    "blocks": [
+     [
+      "Lithium-ion battery degradation"
+     ],
+     [
+      "temperature"
+     ]
+    ]
+   },
+   {
+    "id": "Q077",
+    "source": "synthetic",
+    "query": "Natural language processing for adverse drug event detection in clinical notes",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Natural language processing"
+     ],
+     [
+      "adverse drug event",
+      "drug",
+      "Drug-Related Side Effects and Adverse Reactions"
+     ],
+     [
+      "clinical notes",
+      "Medical Records"
+     ]
+    ]
+   },
+   {
+    "id": "Q078",
+    "source": "synthetic",
+    "query": "Hydrogel scaffolds for cartilage tissue engineering",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Hydrogel scaffolds"
+     ],
+     [
+      "cartilage tissue engineering"
+     ]
+    ]
+   },
+   {
+    "id": "Q079",
+    "source": "synthetic",
+    "query": "steps to perform chromatin immunoprecipitation sequencing",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true
+    ],
+    "blocks": [
+     [
+      "chromatin immunoprecipitation sequencing"
+     ]
+    ]
+   },
+   {
+    "id": "Q080",
+    "source": "synthetic",
+    "query": "Optimal PCR annealing temperature for GC-rich templates",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "PCR",
+      "Polymerase Chain Reaction"
+     ],
+     [
+      "GC-rich templates"
+     ]
+    ]
+   },
+   {
+    "id": "Q081",
+    "source": "synthetic",
+    "query": "How is Bradford assay used to measure protein concentration",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Bradford assay"
+     ],
+     [
+      "protein",
+      "Weights and Measures",
+      "Proteins"
+     ]
+    ]
+   },
+   {
+    "id": "Q082",
+    "source": "synthetic",
+    "query": "what happens to blood sugar levels when someone with diabetis eats bananas",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "blood sugar"
+     ],
+     [
+      "diabetis"
+     ],
+     [
+      "bananas",
+      "Musa"
+     ]
+    ]
+   },
+   {
+    "id": "Q083",
+    "source": "synthetic",
+    "query": "Is there any link between coffee and parkinsons",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "parkinsons"
+     ],
+     [
+      "coffee"
+     ]
+    ]
+   },
+   {
+    "id": "Q084",
+    "source": "synthetic",
+    "query": "why do some people get migraines after eating chocolate",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "migraines",
+      "Migraine Disorders"
+     ],
+     [
+      "chocolate"
+     ]
+    ]
+   },
+   {
+    "id": "Q085",
+    "source": "synthetic",
+    "query": "turmeric curcumin anti inflammatory effects in arthritis patients",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Turmeric curcumin",
+      "Curcuma"
+     ],
+     [
+      "inflammatory"
+     ],
+     [
+      "arthritis"
+     ]
+    ]
+   },
+   {
+    "id": "Q086",
+    "source": "synthetic",
+    "query": "how much protein should athletes eat per day for muscle growth",
+    "recall": 0.5,
+    "pass": false,
+    "forbidden": [],
+    "matched": [
+     false,
+     true
+    ],
+    "blocks": [
+     [
+      "athletes"
+     ],
+     [
+      "muscle growth",
+      "Muscles"
+     ]
+    ]
+   },
+   {
+    "id": "Q087",
+    "source": "synthetic",
+    "query": "best treatment for plantar fasciitis",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true
+    ],
+    "blocks": [
+     [
+      "plantar fasciitis",
+      "Fasciitis, Plantar"
+     ]
+    ]
+   },
+   {
+    "id": "Q088",
+    "source": "synthetic",
+    "query": "effect of intermittent fasting on weight loss and insulin resistanc",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "intermittent fasting"
+     ],
+     [
+      "weight loss"
+     ],
+     [
+      "insulin resistanc"
+     ]
+    ]
+   },
+   {
+    "id": "Q089",
+    "source": "synthetic",
+    "query": "does green tea reduce cholestrol",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "green tea",
+      "Tea"
+     ],
+     [
+      "cholestrol"
+     ]
+    ]
+   },
+   {
+    "id": "Q090",
+    "source": "synthetic",
+    "query": "kidney stones and how much water you need to drink to prevent them",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "Kidney stones",
+      "Kidney Calculi"
+     ],
+     [
+      "water"
+     ]
+    ]
+   },
+   {
+    "id": "Q091",
+    "source": "synthetic",
+    "query": "mechanism of action of ivermectin against SARS-CoV-2",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "ivermectin"
+     ],
+     [
+      "SARS-CoV-2"
+     ]
+    ]
+   },
+   {
+    "id": "Q092",
+    "source": "synthetic",
+    "query": "How long does immunity last after measles vaccination",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "immunity"
+     ],
+     [
+      "measles vaccination"
+     ]
+    ]
+   },
+   {
+    "id": "Q093",
+    "source": "synthetic",
+    "query": "what dose of aspirin is used for preeclampsia prevention in pregnant women",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "aspirin"
+     ],
+     [
+      "preeclampsia",
+      "Pre-Eclampsia"
+     ],
+     [
+      "pregnant women",
+      "pregnant",
+      "pregnancy",
+      "maternal",
+      "antenatal"
+     ]
+    ]
+   },
+   {
+    "id": "Q094",
+    "source": "synthetic",
+    "query": "Comparison of the wild-type and mutant strains of E. coli in biofilm formation",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "E. coli",
+      "Escherichia coli"
+     ],
+     [
+      "biofilm formation",
+      "Biofilms"
+     ]
+    ]
+   },
+   {
+    "id": "Q095",
+    "source": "synthetic",
+    "query": "time taken for wound healing in diabetic foot ulcers treated with honey",
+    "recall": 1.0,
+    "pass": true,
+    "forbidden": [],
+    "matched": [
+     true,
+     true
+    ],
+    "blocks": [
+     [
+      "wound healing"
+     ],
+     [
+      "diabetic foot ulcers"
+     ],
+     [
+      "honey"
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -2,11 +2,11 @@
  "frozen": "2026-11-23",
  "commit": "47e40ef",
  "tag": "eval-freeze-2.5",
- "protocol_version": "citelume-selection/2.9",
+ "protocol_version": "citelume-selection/2.10",
  "note": "Search and selection code measured in Session 6.",
  "hashes": {
-  "services/paper_selection.py": "7bfad5588d6b40c4a38d6a6c7f221fe151af7b3ccc88355acc23fcaec257d2c0",
-  "services/query_planning.py": "a9bb2b8f768325e3c9ab0913d2b15dd42f5e026eb6878cce22adb785b1cd1efc",
+  "services/paper_selection.py": "9ad344250e2621ea6efdad2a6cf10cf7fe398585dc87aea5e13171b98215254c",
+  "services/query_planning.py": "f907a3f55c95c8b1547f10ea1f34c5cdece0c4fa6a61c22858bdb620933374f0",
   "services/question_parsing.py": "19f4311743788005d3f880cf8b370d3f57352df72be3f0fbdcc8d96463f82cbd",
   "services/query_utils.py": "0ffe5b6d55db9da58cdfb1bf3f7baa070ca263b230aa11c07f6dd813606184f1",
   "services/mesh_terms.py": "f9d922a1be1d3f082da365c6207b68ddcce7afea8fe20b2733efba9705ecdc7b",
@@ -98,6 +98,20 @@
    },
    "change": "Fixes from an independent review of the source clients. (1) bioRxiv and medRxiv preprints registered under the newer DOI prefix 10.64898 (most preprints since late 2025) are recognised as preprints, for full text, PDF links and merging with the published version; 10.1101 DOIs of CSHL Press journals (Genome Research, Genes & Development, ...) are no longer taken for preprints (models.is_rxiv_preprint_doi). (2) The arXiv year limit is part of the query (submittedDate), including the broadened retry, instead of only filtering the returned records. Outside the frozen files: OpenAlex retries rate limits and server errors like the other clients, and its API-key hint now shows; full-text retrieval retries once, caches a miss only when every source answered definitely, lets cached misses expire after 30 days, and uses the export.arxiv.org mirror. PROTOCOL_VERSION in services/paper_selection.py records 2.9.",
    "effect_on_results": "None on the reported results (protocol 2.5). Merging still uses the same identity keys, so which records enter a pool is unchanged; only the DOI kept for a merged preprint and its preprint label can differ. The arXiv change affects searches with a year limit only; the benchmark counts included studies by PubMed ID, which arXiv records rarely carry."
+  },
+  {
+   "date": "2026-12-21",
+   "protocol_version": "citelume-selection/2.10",
+   "files": [
+    "services/query_planning.py",
+    "services/paper_selection.py"
+   ],
+   "previous_hashes": {
+    "services/query_planning.py": "a9bb2b8f768325e3c9ab0913d2b15dd42f5e026eb6878cce22adb785b1cd1efc",
+    "services/paper_selection.py": "7bfad5588d6b40c4a38d6a6c7f221fe151af7b3ccc88355acc23fcaec257d2c0"
+   },
+   "change": "Searches planned without a language model keep the rule parser's concepts unless they look wrong: when a concept the searches would require is a general word (research vocabulary or question framing such as time, wild, steps, dose, concentrations), when the rules give none, or when the rules give one concept block where typed concepts find two or more, typed concepts plan the search instead (services/concept_ner.py: GLiNER-BioMed base tags each phrase with a type; MeSH 2027 headings and entry terms add missed phrases, correct the type and add the heading as a synonym when it names the whole phrase; a very common single English word is chosen after specific terms; research vocabulary is never required; a third concept, searched with the first as in 2.6, only when it names a specific topic; a label for a class of interventions is not required when another concept exists; concepts listed with a slash or 'or' are one concept). For a question about wild-type Drosophila on a high-sucrose diet the rules required 'time' AND 'wild'. Opt-in (CITELUME_TYPED_CONCEPTS=1, set in the container); without it, or when the model is unavailable or fails, the rule parser plans as in 2.9. PROTOCOL_VERSION in services/paper_selection.py records 2.10.",
+   "effect_on_results": "None on the reported results (protocol 2.5): searches planned by a model are unchanged, and without CITELUME_TYPED_CONCEPTS=1 the rule parser is used as before. Development reviews (no model): 8 of 11 plan exactly as 2.9; over three runs of the 3 that switch, pool recall about 3 points lower over the 11 and selected about 3 points higher (eval/results/2.10_dev_check.md). Query test sets, every core search run: 77/95 and 30/40 against 54/95 and 21/40 for the rule parser (expected concepts drafted by Claude, not yet checked by the author). Typed concepts for every question were tried first and rejected: pool recall 34% mean against 52% on the development reviews."
   }
  ],
  "measured_protocol_version": "citelume-selection/2.5"

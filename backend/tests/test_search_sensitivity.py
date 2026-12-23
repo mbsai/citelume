@@ -28,6 +28,7 @@ class TestQuestionParsing(unittest.TestCase):
                          "Non-pharmacological care for prostatitis or chronic pelvic pain")
         self.assertEqual(normalize_question_text("dose in mg/kg and/or weight"), "dose in mg/kg or weight")
 
+    @mock.patch.dict("os.environ", {"CITELUME_TYPED_CONCEPTS": "0"})  # the rule parser's reading (2.9)
     def test_review_titles(self):
         self.assertEqual(concepts("Non-pharmacological interventions for treating chronic prostatitis/chronic pelvic "
                                   "pain syndrome"), [("chronic prostatitis", ["chronic pelvic pain syndrome"])])

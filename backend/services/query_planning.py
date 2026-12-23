@@ -331,6 +331,38 @@ def concepts_from_question(understanding: UniversalQuestionUnderstanding) -> Lis
     return concepts
 
 
+def _typed_available() -> bool:
+    from services.concept_ner import enabled
+    return enabled()
+
+
+def _use_typed(rule: Sequence[SearchConcept], typed: Sequence[SearchConcept]) -> bool:
+    """Typed concepts replace the rule parser's when the rules give none, when a concept the searches would require
+    is a general word ("time", "wild", "steps"; the third concept is searched too), or when the rules found a
+    single concept block where typed concepts find two or more (two concepts read as alternatives)."""
+    from services.concept_ner import rules_look_wrong
+    if not rule:
+        return True
+    if rules_look_wrong([c.name for c in rule], len(rule)):
+        return True
+    return len(rule) == 1 and len(typed) >= 2
+
+
+def typed_concepts_from_question(understanding: UniversalQuestionUnderstanding) -> List[SearchConcept]:
+    """Required concepts chosen by type (services/concept_ner.py, protocol 2.10); [] when unavailable."""
+    from services.concept_ner import typed_concepts
+    concepts = [SearchConcept(name=c[0], synonyms=list(dict.fromkeys(c[1:])))
+                for c in typed_concepts(understanding.raw_query or "") if c and c[0].strip()]
+    # As for the rule parser: a label for a class of interventions ("non-pharmacological interventions") is not how
+    # trials describe themselves, so it is not required when the question names another concept
+    specific = [c for c in concepts if not _is_category_label(c.name)]
+    if specific:
+        concepts = specific
+    for c in concepts:
+        c.synonyms = list(dict.fromkeys(c.synonyms + process_alternatives(c.name)))
+    return concepts
+
+
 # The same process under the names studies use for it (protocol 2.6): "atrazine biotransformation" alone found no
 # study of atrazine degradation by Aspergillus, which PubMed holds under "degradation" and "biodegradation"
 PROCESS_ALTERNATIVES = {
@@ -593,7 +625,15 @@ def build_search_plan(
     the core search, the reviews search, then one per aspect.
     """
     n_aspects = ASPECTS_BY_MODE.get(mode, 4)
-    concepts = concepts or concepts_from_question(understanding)
+    typed = False
+    if not concepts:
+        # Without a model's concepts, the rule parser's; when one it would require is a general word ("time",
+        # "wild", "steps"), typed concepts from a biomedical entity model and MeSH instead (protocol 2.10)
+        concepts = concepts_from_question(understanding)
+        if _typed_available():
+            typed_list = typed_concepts_from_question(understanding)
+            if typed_list and _use_typed(concepts, typed_list):
+                concepts, typed = typed_list, True
     if not concepts:
         fallback = " ".join(understanding.concepts.main_entities[:3]) or understanding.normalized_query[:80]
         concepts = [SearchConcept(name=fallback)]
@@ -606,6 +646,9 @@ def build_search_plan(
     if len(aspects) < 2:
         aspects = default_aspects(understanding, topic, n_aspects)
         planned_by = "rules" if planned_by == "rules" else "model (concepts) and rules (aspects)"
+    if typed:
+        from services.concept_ner import LABEL as TYPED_LABEL
+        planned_by = TYPED_LABEL if planned_by == "rules" else f"{planned_by}; {TYPED_LABEL}"
     for a in aspects:
         a.question = a.question or f"What is known about {a.label.lower()} of {topic}?"
 

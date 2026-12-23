@@ -1,0 +1,309 @@
+{
+ "summary": {
+  "reviews": 11,
+  "pool_recall_mean": {
+   "v25": 0.519,
+   "v26": 0.335
+  },
+  "pool_recall_median": {
+   "v25": 0.462,
+   "v26": 0.4
+  },
+  "selected_recall_mean": {
+   "v25": 0.325,
+   "v26": 0.311
+  },
+  "concepts_changed": 10
+ },
+ "rows": [
+  {
+   "review": "CD007868",
+   "included": 3,
+   "v25": {
+    "version": "citelume-selection/2.10",
+    "records": 1185,
+    "pool": 2,
+    "eligible_selected": 0,
+    "concepts": [
+     "fluoride toothpastes",
+     "concentrations",
+     "dental caries"
+    ],
+    "status": "done"
+   },
+   "v26": {
+    "version": "citelume-selection/2.10",
+    "records": 745,
+    "pool": 0,
+    "eligible_selected": 0,
+    "concepts": [
+     "Fluoride toothpastes",
+     "dental caries"
+    ],
+    "status": "done"
+   }
+  },
+  {
+   "review": "CD008018",
+   "included": 13,
+   "v25": {
+    "version": "citelume-selection/2.10",
+    "records": 726,
+    "pool": 6,
+    "eligible_selected": 4,
+    "concepts": [
+     "adjuvant gonadotropin-releasing hormone analogues",
+     "chemotherapy premature ovarian failure",
+     "premenopausal"
+    ],
+    "status": "done"
+   },
+   "v26": {
+    "version": "citelume-selection/2.10",
+    "records": 230,
+    "pool": 6,
+    "eligible_selected": 4,
+    "concepts": [
+     "Adjuvant gonadotropin-releasing hormone analogues",
+     "chemotherapy-induced premature ovarian failure"
+    ],
+    "status": "done"
+   }
+  },
+  {
+   "review": "CD010038",
+   "included": 9,
+   "v25": {
+    "version": "citelume-selection/2.10",
+    "records": 1229,
+    "pool": 3,
+    "eligible_selected": 1,
+    "concepts": [
+     "parents",
+     "early childhood vaccination"
+    ],
+    "status": "done"
+   },
+   "v26": {
+    "version": "citelume-selection/2.10",
+    "records": 1202,
+    "pool": 0,
+    "eligible_selected": 0,
+    "concepts": [
+     "vaccination"
+    ],
+    "status": "done"
+   }
+  },
+  {
+   "review": "CD010355",
+   "included": 6,
+   "v25": {
+    "version": "citelume-selection/2.10",
+    "records": 1144,
+    "pool": 3,
+    "eligible_selected": 2,
+    "concepts": [
+     "non-invasive positive pressure ventilation",
+     "complications",
+     "pulmonary resection"
+    ],
+    "status": "done"
+   },
+   "v26": {
+    "version": "citelume-selection/2.10",
+    "records": 216,
+    "pool": 3,
+    "eligible_selected": 3,
+    "concepts": [
+     "Non-invasive positive pressure ventilation",
+     "pulmonary resection",
+     "lung cancer"
+    ],
+    "status": "done"
+   }
+  },
+  {
+   "review": "CD010526",
+   "included": 8,
+   "v25": {
+    "version": "citelume-selection/2.10",
+    "records": 1207,
+    "pool": 8,
+    "eligible_selected": 3,
+    "concepts": [
+     "dental cavity liners",
+     "class I",
+     "restorations"
+    ],
+    "status": "done"
+   },
+   "v26": {
+    "version": "citelume-selection/2.10",
+    "records": 142,
+    "pool": 2,
+    "eligible_selected": 2,
+    "concepts": [
+     "Dental cavity liners",
+     "resin-based composite"
+    ],
+    "status": "done"
+   }
+  },
+  {
+   "review": "CD010753",
+   "included": 20,
+   "v25": {
+    "version": "citelume-selection/2.10",
+    "records": 925,
+    "pool": 11,
+    "eligible_selected": 10,
+    "concepts": [
+     "antidepressants",
+     "insomnia"
+    ],
+    "status": "done"
+   },
+   "v26": {
+    "version": "citelume-selection/2.10",
+    "records": 654,
+    "pool": 10,
+    "eligible_selected": 10,
+    "concepts": [
+     "Antidepressants",
+     "insomnia"
+    ],
+    "status": "done"
+   }
+  },
+  {
+   "review": "CD011571",
+   "included": 6,
+   "v25": {
+    "version": "citelume-selection/2.10",
+    "records": 755,
+    "pool": 1,
+    "eligible_selected": 1,
+    "concepts": [
+     "guttate"
+    ],
+    "status": "done"
+   },
+   "v26": {
+    "version": "citelume-selection/2.10",
+    "records": 395,
+    "pool": 2,
+    "eligible_selected": 2,
+    "concepts": [
+     "guttate",
+     "chronic plaque psoriasis"
+    ],
+    "status": "done"
+   }
+  },
+  {
+   "review": "CD011977",
+   "included": 37,
+   "v25": {
+    "version": "citelume-selection/2.10",
+    "records": 955,
+    "pool": 14,
+    "eligible_selected": 6,
+    "concepts": [
+     "blue-light filtering intraocular lenses",
+     "macular health"
+    ],
+    "status": "done"
+   },
+   "v26": {
+    "version": "citelume-selection/2.10",
+    "records": 1116,
+    "pool": 22,
+    "eligible_selected": 19,
+    "concepts": [
+     "Blue-light",
+     "intraocular lenses",
+     "macular health"
+    ],
+    "status": "done"
+   }
+  },
+  {
+   "review": "CD012223",
+   "included": 5,
+   "v25": {
+    "version": "citelume-selection/2.10",
+    "records": 144,
+    "pool": 1,
+    "eligible_selected": 1,
+    "concepts": [
+     "cyclodestructive procedures",
+     "refractory glaucoma"
+    ],
+    "status": "done"
+   },
+   "v26": {
+    "version": "citelume-selection/2.10",
+    "records": 103,
+    "pool": 1,
+    "eligible_selected": 1,
+    "concepts": [
+     "Cyclodestructive procedures",
+     "refractory glaucoma"
+    ],
+    "status": "done"
+   }
+  },
+  {
+   "review": "CD012455",
+   "included": 5,
+   "v25": {
+    "version": "citelume-selection/2.10",
+    "records": 968,
+    "pool": 5,
+    "eligible_selected": 5,
+    "concepts": [
+     "melatonin",
+     "sleep",
+     "intensive care unit"
+    ],
+    "status": "done"
+   },
+   "v26": {
+    "version": "citelume-selection/2.10",
+    "records": 725,
+    "pool": 2,
+    "eligible_selected": 2,
+    "concepts": [
+     "Melatonin",
+     "sleep"
+    ],
+    "status": "done"
+   }
+  },
+  {
+   "review": "CD012551",
+   "included": 29,
+   "v25": {
+    "version": "citelume-selection/2.10",
+    "records": 675,
+    "pool": 13,
+    "eligible_selected": 12,
+    "concepts": [
+     "chronic prostatitis"
+    ],
+    "status": "done"
+   },
+   "v26": {
+    "version": "citelume-selection/2.10",
+    "records": 644,
+    "pool": 13,
+    "eligible_selected": 12,
+    "concepts": [
+     "chronic prostatitis"
+    ],
+    "status": "done"
+   }
+  }
+ ]
+}

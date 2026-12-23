@@ -177,8 +177,14 @@ _mcp_http = mcp_server.streamable_http_app(streamable_http_path="/mcp", json_res
 
 @asynccontextmanager
 async def _lifespan(_app):
+    # The typed-concept model (protocol 2.10) loads in the background, so the server answers at once and the first
+    # search planned without a model does not wait for it
+    from services import concept_ner
+    warm = asyncio.create_task(asyncio.to_thread(concept_ner.warm_up))
     async with mcp_server.session_manager.run():
         yield
+    if not warm.done():
+        warm.cancel()
 
 
 app = FastAPI(
